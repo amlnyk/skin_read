@@ -21,22 +21,21 @@
   animation: logo-in 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
 }
 
-/* The purple bar of the logo (x 131-273, y 47-51 in the 284 x 76 mark): it sweeps down and up
-   over "read" inside the corner frame, then stops where the logo has it. */
+/* The scan bar runs inside the brackets of [READ] (x 168-369, y 22-100 of the 383 x 123 logo):
+   it sweeps down and up over the word and fades out. */
 .scanBar {
   position: absolute;
-  left: calc(131 / 284 * 100%);
-  width: calc(142 / 284 * 100%);
-  height: calc(4 / 76 * 100%);
-  border-radius: 2px;
-  background: var(--color-purple);
-  box-shadow: 0 0 12px var(--color-purple);
+  left: calc(172 / 383 * 100%);
+  width: calc(193 / 383 * 100%);
+  height: calc(5 / 123 * 100%);
+  border-radius: var(--radius-xs);
+  background: var(--color-ink);
   animation: scan 3s ease-in-out 1.2s both;
 }
 
 @keyframes scan {
   0% {
-    top: 12%;
+    top: calc(24 / 123 * 100%);
     opacity: 0;
   }
 
@@ -45,16 +44,17 @@
   }
 
   45% {
-    top: 84%;
+    top: calc(94 / 123 * 100%);
   }
 
-  75% {
-    top: 12%;
+  85% {
+    top: calc(24 / 123 * 100%);
+    opacity: 1;
   }
 
   100% {
-    top: calc(47 / 76 * 100%);
-    box-shadow: none;
+    top: calc(24 / 123 * 100%);
+    opacity: 0;
   }
 }
 

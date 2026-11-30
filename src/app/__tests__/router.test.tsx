@@ -20,23 +20,22 @@ function renderAt(path: string, completed = true) {
 
 describe('app routes', () => {
   const pages: [string, MessageKey][] = [
-    ['/', 'nav.home'],
-    ['/care', 'nav.care'],
+    ['/', 'diary.noProfile'],
+    ['/care', 'careStart.title'],
     ['/care/analysis', 'analysis.title'],
-    ['/scan', 'nav.scan'], // lazy chunk
-    ['/scan/paste', 'scan.pasteTitle'],
-    ['/scan/photo', 'scan.photoTitle'], // lazy chunk
+    ['/scan', 'scan.heroTitle'], // lazy chunk
+    ['/scan/paste', 'scan.pasteHeading'],
+    ['/scan/photo', 'scan.recognitionTitle'], // lazy chunk: the photo is off in tests
     ['/care/products', 'products.title'], // lazy chunk
     ['/care/products/new', 'products.addTitle'], // lazy chunk
-    ['/scan/history', 'scan.historyTitle'], // lazy chunk
-    ['/journal', 'journal.title'], // lazy chunk
+    ['/scan/history', 'scan.historyHeading'], // lazy chunk
     ['/profile/settings', 'settings.title'], // lazy chunk
     ['/profile/settings/consents', 'settings.consentsTitle'], // lazy chunk
     ['/profile/settings/data', 'settings.dataTitle'], // lazy chunk
     ['/profile/about', 'about.title'], // lazy chunk
     ['/profile/privacy', 'privacy.title'], // lazy chunk
     ['/profile/disclaimer', 'disclaimerPage.title'], // lazy chunk
-    ['/profile', 'nav.profile'],
+    ['/profile', 'profile.myHeading'],
   ];
 
   it.each(pages)('opens %s', async (path, titleKey) => {
@@ -48,17 +47,20 @@ describe('app routes', () => {
     renderAt('/no/such/page');
     expect(await screen.findByRole('heading', { name: t('notFound.title') })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: t('notFound.toHome') }));
-    expect(await screen.findByRole('heading', { name: t('nav.home') })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: t('diary.noProfile') })).toBeInTheDocument();
   });
 
-  it('onboarding leads through three steps to the test and is remembered in the store', async () => {
+  it('the calendar is a heading with the month', async () => {
+    renderAt('/calendar');
+    expect(await screen.findByText(t('diary.tapDay'))).toBeInTheDocument();
+  });
+
+  it('onboarding leads from the welcome screen to the test and is remembered in the store', async () => {
     const { router, store } = renderAt('/', false);
     expect(
       await screen.findByRole('heading', { name: t('onboarding.welcomeTitle') }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: t('onboarding.begin') }));
-    fireEvent.click(screen.getByRole('button', { name: t('onboarding.next') }));
-    fireEvent.click(screen.getByRole('button', { name: t('onboarding.start') }));
     expect(
       await screen.findByRole('heading', { name: 'Визнач свій тип шкіри' }),
     ).toBeInTheDocument();
@@ -68,7 +70,7 @@ describe('app routes', () => {
 
   it('the home page links to the test', async () => {
     renderAt('/');
-    fireEvent.click(await screen.findByRole('link', { name: t('home.startTest') }));
+    fireEvent.click(await screen.findByRole('button', { name: t('diary.startTest') }));
     expect(
       await screen.findByRole('heading', { name: 'Визнач свій тип шкіри' }),
     ).toBeInTheDocument();

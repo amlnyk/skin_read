@@ -1,138 +1,119 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
 import { useServices } from '@/lib/services';
-import { answersFromProfile } from '@/logic/profile';
-import { QUESTION_IDS } from '@/schemas';
+import { analyzeSavedProfile } from '@/logic/profile';
 import { useAppStore, useAppStoreApi } from '@/store';
-import { Button, Modal } from '@/ui';
-import { AccountCard } from '../components/AccountCard';
-import { ValueGroup } from '../components/ValueGroup';
-import { groupValues, PROFILE_GROUPS, type ProfileGroup } from '../utils/describeProfile';
+import { ActionCard, Button, Card, EmptyState, Tag } from '@/ui';
+import { ProfileCard } from '../components/ProfileCard';
+import { shortDate, summarizeProfile } from '../utils/profileSummary';
 import styles from './ProfilePage.module.css';
 
-const SENSITIVE_QUESTIONS: string[] = [
-  QUESTION_IDS.sex,
-  QUESTION_IDS.cycle,
-  QUESTION_IDS.cycleEffects,
-];
-
+// Figma 23 «Профіль»: the skin by the test, «Головне зараз», the components to look for and to
+// avoid, the local account and the ways to the test and the settings.
 export function ProfilePage() {
   const { content, clock } = useServices();
   const store = useAppStoreApi();
   const profile = useAppStore((state) => state.profile);
+  const answers = useAppStore((state) => state.testDraft.answers);
+  const email = useAppStore((state) => state.onboarding.accountEmail);
+  const setOnboarding = useAppStore((state) => state.actions.onboarding.set);
   const navigate = useNavigate();
-  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const bundle = content.bundle;
 
-  if (!profile) {
-    return (
-      <section className={styles.page}>
-        <h1>{t('nav.profile')}</h1>
-        <AccountCard />
-        <p>{t('profile.empty')}</p>
-        <Link to="/test">{t('profile.startTest')}</Link>
-        <nav className={styles.links} aria-label={t('profile.moreLabel')}>
-          <Link to="/profile/settings">{t('profile.settingsLink')}</Link>
-          <Link to="/profile/about">{t('profile.aboutLink')}</Link>
-          <Link to="/profile/privacy">{t('profile.privacyLink')}</Link>
-          <Link to="/profile/disclaimer">{t('profile.disclaimerLink')}</Link>
-        </nav>
-      </section>
-    );
-  }
-
-  const questions = content.bundle.questionnaire;
-  const nowIso = () => new Date(clock.now()).toISOString();
-
-  // "Change": the profile becomes the answers again and only this group of questions is asked.
-  const change = (group: ProfileGroup) => {
-    const { actions } = store.getState();
-    actions.testDraft.set({
-      answers: answersFromProfile(profile),
-      currentQuestionId: group.questionIds[0] ?? null,
-      startedAt: nowIso(),
-      updatedAt: nowIso(),
-    });
-    navigate(`/test?only=${group.questionIds.join(',')}`);
-  };
+  const summary = useMemo(() => {
+    if (!profile) return null;
+    const analysis = analyzeSavedProfile(profile, answers, bundle, clock.now());
+    return summarizeProfile(profile, analysis, bundle);
+  }, [profile, answers, bundle, clock]);
 
   const retake = () => {
     store.getState().actions.testDraft.clear();
     navigate('/test');
   };
 
-  // Sex and cycle are sensitive: they leave the profile and the saved answers.
-  const deleteSensitive = () => {
-    const { actions, testDraft } = store.getState();
-    actions.profile.update({
-      sex: null,
-      cycle: { status: null, phases: [], effects: [] },
-      revision: profile.revision + 1,
-      updatedAt: nowIso(),
-    });
-    actions.testDraft.update({
-      answers: Object.fromEntries(
-        Object.entries(testDraft.answers).filter(([key]) => !SENSITIVE_QUESTIONS.includes(key)),
-      ),
-    });
-    setConfirmingDelete(false);
-  };
-
   return (
     <section className={styles.page}>
-      <h1>{t('nav.profile')}</h1>
-      <AccountCard />
-      <p className={styles.updated}>
-        {t('profile.updatedAt', { date: new Date(profile.updatedAt).toLocaleDateString('uk-UA') })}
-      </p>
+      <span className="caps">{t('profile.pageLabel')}</span>
+      <h1 className="display-l">{t('profile.myHeading')}</h1>
 
-      {PROFILE_GROUPS.map((group) => (
-        <ValueGroup
-          key={group.id}
-          title={t(group.titleKey)}
-          values={groupValues(group.id, profile, questions)}
-          action={
-            <Button variant="text" onClick={() => change(group)}>
-              {t('profile.changeGroup', { group: t(group.titleKey) })}
-            </Button>
-          }
-        />
-      ))}
+      {profile && summary ? (
+        <>
+          <ProfileCard
+            summary={summary}
+            look="profile"
+            heading={t('profile.byTest', { date: shortDate(profile.updatedAt, false) })}
+          />
+          <ActionCard
+            tone="ink"
+            size="m"
+            eyebrow={t('profile.priorityLabel')}
+            title={t(summary.priorityKey)}
+            onClick={() => navigate('/profile/skin')}
+          />
+          {summary.lookFor.length + summary.avoid.length > 0 ? (
+            <Card title={t('profile.componentsTitle')} tone="apricot">
+              <ChipsLine title={t('profile.lookForTitle')} labels={summary.lookFor} />
+              <ChipsLine title={t('profile.avoidTitle')} labels={summary.avoid} filled />
+            </Card>
+          ) : null}
+        </>
+      ) : (
+        <EmptyState title={t('profile.empty')}>
+          <Button onClick={() => navigate('/test')}>{t('profile.startTest')}</Button>
+        </EmptyState>
+      )}
 
-      <nav className={styles.links} aria-label={t('profile.moreLabel')}>
-        <Link to="/profile/settings">{t('profile.settingsLink')}</Link>
-        <Link to="/profile/about">{t('profile.aboutLink')}</Link>
-        <Link to="/profile/privacy">{t('profile.privacyLink')}</Link>
-        <Link to="/profile/disclaimer">{t('profile.disclaimerLink')}</Link>
-      </nav>
+      <Card title={t('profile.accountTitle')} tone="lavender">
+        <p className={styles.text}>
+          {email ? t('profile.accountText', { email }) : t('profile.guestText')}
+        </p>
+        {email ? (
+          <Button
+            fullWidth
+            variant="secondary"
+            onClick={() => setOnboarding({ accountEmail: undefined })}
+          >
+            {t('account.signOut')}
+          </Button>
+        ) : (
+          <Button fullWidth variant="secondary" onClick={() => navigate('/login')}>
+            {t('profile.createAccount')}
+          </Button>
+        )}
+      </Card>
 
-      <div className={styles.actions}>
-        <Button variant="secondary" fullWidth onClick={retake}>
-          {t('profile.retake')}
-        </Button>
-        <Button variant="secondary" fullWidth onClick={() => setConfirmingDelete(true)}>
-          {t('profile.deleteSensitive')}
-        </Button>
-      </div>
-
-      {confirmingDelete ? (
-        <Modal
-          title={t('profile.deleteTitle')}
-          onClose={() => setConfirmingDelete(false)}
-          actions={
-            <>
-              <Button fullWidth onClick={deleteSensitive}>
-                {t('profile.deleteConfirm')}
-              </Button>
-              <Button fullWidth variant="secondary" onClick={() => setConfirmingDelete(false)}>
-                {t('profile.deleteCancel')}
-              </Button>
-            </>
-          }
-        >
-          <p>{t('profile.deleteText')}</p>
-        </Modal>
-      ) : null}
+      <ActionCard icon="edit" size="m" title={t('profile.retakeLink')} onClick={retake} />
+      <ActionCard
+        icon="lock"
+        size="m"
+        title={t('profile.settingsLink')}
+        onClick={() => navigate('/profile/settings')}
+      />
     </section>
+  );
+}
+
+function ChipsLine({
+  title,
+  labels,
+  filled = false,
+}: {
+  title: string;
+  labels: readonly string[];
+  filled?: boolean;
+}) {
+  if (labels.length === 0) return null;
+  return (
+    <div className={styles.chipsLine}>
+      <span className="caps">{title}</span>
+      <ul className={styles.tags}>
+        {labels.map((label) => (
+          <li key={label}>
+            <Tag tone={filled ? 'apricot' : 'outline'}>{label}</Tag>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

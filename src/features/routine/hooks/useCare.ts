@@ -8,6 +8,7 @@ import {
   doneStepIds,
   markStep,
   moveStep,
+  moveStepTo,
   removeStep,
   ROUTINE_IDS,
 } from '@/logic/routine';
@@ -91,6 +92,8 @@ export function useCare() {
     rebuild,
     move: (slot: Slot, stepId: string, direction: 'up' | 'down') =>
       replace(slot, (routine) => moveStep(routine, stepId, direction)),
+    moveTo: (slot: Slot, stepId: string, target: number) =>
+      replace(slot, (routine) => moveStepTo(routine, stepId, target)),
     remove: (slot: Slot, stepId: string) => replace(slot, (routine) => removeStep(routine, stepId)),
     add: (slot: Slot, category: ProductCategory) =>
       replace(slot, (routine) => addStep(routine, `user-${ids.next()}`, category)),

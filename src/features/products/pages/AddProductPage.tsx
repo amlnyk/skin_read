@@ -89,7 +89,7 @@ export function AddProductPage() {
       <Link to="/care/products" className={styles.back}>
         {t('products.title')}
       </Link>
-      <h1>{t('products.addTitle')}</h1>
+      <h1 className="display-l">{t('products.addTitle')}</h1>
 
       <TextInput label={t('products.nameLabel')} value={name} maxLength={120} onChange={setName} />
       {showError && name.trim() === '' ? <p role="alert">{t('products.nameRequired')}</p> : null}

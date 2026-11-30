@@ -7,19 +7,30 @@
 }
 
 .back {
-  min-height: var(--tap-target);
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
-  color: var(--color-link);
-  font-weight: var(--font-weight-semibold);
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  color: var(--color-ink);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-label);
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
-/* an iOS-like chevron; the alternative text after / keeps screen readers quiet */
+/* the round back mark of the design; the text after / keeps screen readers quiet */
 .back::before {
   content: '\2039' / '';
-  margin-right: 6px;
-  font-size: var(--font-size-lg);
-  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-accent-l);
   line-height: 1;
 }
 
@@ -31,16 +42,16 @@
 .none {
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  background: var(--color-notice-bg);
+  background: var(--color-paper);
 }
 
 .empty {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 1px dashed var(--color-control-border);
+  border: var(--border-width) dashed var(--color-line);
   border-radius: var(--radius-md);
-  background: var(--color-notice-bg);
+  background: var(--color-paper);
 }
 
 .linkButton {
@@ -51,8 +62,8 @@
   padding: 0 var(--space-5);
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--color-primary-soft);
-  color: var(--color-link);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-weight: var(--font-weight-semibold);
   text-align: center;
 }
@@ -68,9 +79,8 @@
   display: grid;
   gap: var(--space-2);
   padding: var(--space-4);
-  border: 0;
-  box-shadow: var(--shadow-card);
-  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
 }
 
@@ -88,7 +98,7 @@
 
 .products a {
   min-height: var(--tap-target);
-  color: var(--color-link);
+  color: var(--color-ink);
   font-weight: var(--font-weight-semibold);
 }
 

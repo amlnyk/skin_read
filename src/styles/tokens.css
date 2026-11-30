@@ -1,126 +1,141 @@
-/* Design tokens of Skinread, taken from the Figma file "skin_read" and the author's design brief.
-   The design system is still in progress: change values here, never in modules.
-   This is the only file allowed to contain raw color values.
+/* Design tokens of Skinread, design «Ранковий туман» (Figma "Skinread · Плакат", variables of the
+   collection "колір", mode «Ранковий туман»; type styles of the page "Стилі").
+   This is the only file allowed to contain raw color values. Change values here, never in modules.
    Every token and its origin is listed in docs/design/DESIGN_SYSTEM.md.
    Contrast is checked by src/styles/__tests__/tokens.test.ts (text 4.5:1, controls 3:1). */
 :root {
   color-scheme: light;
 
-  /* palette from the brief (Figma variables: black, purple) */
-  --color-black: #0b0b0c;
-  --color-white: #ffffff;
-  --color-purple: #7b61ff; /* brand, radio dot, accents; not for small text */
+  /* ── palette: five colors, nothing else ─────────────────────────────── */
+  --color-paper: #eef0eb; /* background of every screen */
+  --color-ink: #1f2b33; /* text, filled buttons, 2px borders */
+  --color-eucalyptus: #3e6b60; /* Diary, "may fit"; text on it is paper */
+  --color-apricot: #e0a46f; /* Scanner, "caution"; plate background only, text on it is ink */
+  --color-lavender: #b9b0dc; /* Profile, accents; plate background only, text on it is ink */
 
-  /* surfaces */
-  --color-bg: #ffffff; /* screen background, under the blurred blobs */
-  --color-surface: #ffffff; /* sheets, cards */
-  --color-surface-muted: #f3f3f1; /* brief "surface": selected row, quiet blocks */
-  --color-notice-bg: #f3f3f1; /* calm highlight: notes, banners */
-  --color-primary-soft: #f3f3f1; /* tinted buttons, the active tab */
-  --color-tabbar: rgb(255 255 255 / 92%); /* translucent bottom bar */
-  --color-glass: rgb(255 255 255 / 70%); /* back button, progress track (Figma: white 70%) */
-  --color-overlay: rgb(0 0 0 / 40%);
+  /* derived from ink (Figma: ink 68%, ink 55%) */
+  --color-ink-muted: rgb(31 43 51 / 68%); /* secondary text on paper only */
+  --color-overlay: rgb(31 43 51 / 55%); /* dim layer under sheets and dialogs */
+  --color-decor: rgb(224 164 111 / 24%); /* apricot 24%: faint background patterns only */
 
-  /* text */
-  --color-text: #0b0b0c;
-  --color-text-secondary: #3a3a37; /* subtitles */
-  --color-text-muted: #5e5e5a; /* brief "textTertiary": option descriptions */
-  --color-link: #5a3fe0; /* brief "purpleText": links, "Обрано 3" */
-  --color-primary: #0b0b0c; /* primary button, selected state */
-  --color-on-primary: #ffffff;
+  /* ── roles: modules use these names ─────────────────────────────────── */
+  --color-bg: var(--color-paper);
+  --color-surface: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-ink-muted);
+  --color-on-ink: var(--color-paper);
+  --color-on-eucalyptus: var(--color-paper);
+  --color-on-apricot: var(--color-ink);
+  --color-on-lavender: var(--color-ink);
+  --color-line: var(--color-ink); /* borders and rules are full ink, 2px */
+  --color-focus: var(--color-ink);
 
-  /* lines */
-  --color-border: #e6e6e3; /* brief "line" */
-  --color-divider: #efefec; /* separators inside lists */
-  /* Borders of interactive controls: >= 3:1 against white and surface-muted (WCAG 1.4.11).
-     Figma uses #cfcfcb (1.56:1); the author approved #8a8a85 on 2026-11-26. */
-  --color-control-border: #8a8a85;
-  --color-focus: #7b61ff;
+  /* section colors: the active tab and the section bars take the color of their section */
+  --color-section-diary: var(--color-eucalyptus);
+  --color-section-scan: var(--color-apricot);
+  --color-section-profile: var(--color-lavender);
 
-  /* result screen (Figma "result") */
-  --color-purple-soft: #eeeaff; /* "look for" chips */
-  --color-purple-ink: #4b32c9; /* text on purple-soft */
-  --color-purple-light: #b7a8ff; /* small label on black ("Головне зараз") */
-  --color-coral-soft: rgb(255 241 237 / 82%); /* "avoid for now" card */
-  --color-coral-ink: #7a2410; /* text in the "avoid" card */
-  --color-card-glass: rgb(255 255 255 / 82%); /* result cards over the blobs */
+  /* no shadows in the poster style: flat shapes and 2px ink borders */
 
-  /* indicators: only for marks, bars and fills, never for text */
-  --color-hydration: #3e7bfa;
-  --color-oil: #f2b33d;
-  --color-sensitivity: #ff6a4d;
+  /* ── lines ──────────────────────────────────────────────────────────── */
+  --border-width: 2px;
+  --border-width-thin: 1px; /* dashed cards, rules inside lists */
+  --control-border-width: 2px;
 
-  /* background blobs (Figma: fill 75%, layer blur 96) */
-  --color-blob-blue: rgb(62 123 250 / 75%);
-  --color-blob-purple: rgb(123 97 255 / 75%);
-  --color-blob-coral: rgb(255 106 77 / 75%);
-  --color-veil: rgb(255 255 255 / 8%); /* the "noise" layer of the splash screen */
-  --blob-blur: 48px; /* CSS blur radius = Figma layer blur / 2 */
-
-  /* shadows */
-  --shadow-button: 0 4px 10px rgb(0 0 0 / 25%); /* Figma effect style "01" */
-  --shadow-float: 0 6px 20px rgb(0 0 0 / 6%); /* result cards */
-  --shadow-card: 0 4px 16px rgb(0 0 0 / 6%); /* cards on the white screen, softer than the sheet */
-  --shadow-sheet: 0 4px 16px rgb(0 0 0 / 8%); /* Figma sheet: drop shadow 0 4 8, black 8% */
-  --shadow-glow: 0 0 18px 4px rgb(123 97 255 / 35%); /* analysis line */
-
-  /* spacing: rhythm of 4 (brief: 4 8 12 16 20 24 32) */
+  /* ── spacing: rhythm of 4 ───────────────────────────────────────────── */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-page: 20px; /* side margins of a screen (grid "main": offset 20) */
+  --space-page: 20px; /* side margins of a screen */
   --space-5: 24px;
   --space-6: 32px;
+  --space-7: 48px;
   --grid-gutter: 11px;
 
-  /* radii */
-  --radius-xs: 7px; /* checkbox */
-  --radius-sm: 10px;
-  --radius-md: 16px; /* buttons, option rows */
-  --radius-lg: 20px;
-  --radius-card: 22px; /* result cards */
+  /* ── radii (Figma: plate 4–8, button 10, card 14, sheet 28) ─────────── */
+  --radius-xs: 4px; /* tags, checkbox */
+  --radius-plate: 8px;
+  --radius-sm: 8px;
+  --radius-button: 10px;
+  --radius-md: 10px; /* option rows and fields */
+  --radius-card: 14px;
+  --radius-lg: 14px;
   --radius-sheet: 28px; /* top corners of a sheet */
   --radius-pill: 999px;
 
-  /* type: Fixel Display only, no system font as a substitute */
-  --font-family: 'Fixel Display', sans-serif;
-  --font-family-logo: 'Geologica', sans-serif;
+  /* ── type ───────────────────────────────────────────────────────────── */
+  --font-display: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --font-accent: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --font-text: 'Wix Madefor Text', system-ui, sans-serif;
+  --font-family: var(--font-text);
+  --font-family-logo: var(--font-accent);
+
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-extrabold: 800;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
 
-  /* Sizes below 16px are allowed only for secondary text (decision 2026-11-26). */
-  --font-size-caption: 0.75rem; /* 12: section labels, CAPS */
-  --font-size-footnote: 0.8125rem; /* 13: option descriptions */
-  --font-size-link: 0.9375rem; /* 15: links */
+  /* display: Sofia Sans Extra Condensed Black, upper case */
+  --font-size-display-xl: 5.25rem; /* 84 / 76 */
+  --line-height-display-xl: 0.905;
+  --font-size-display-l: 3.5rem; /* 56 / 52 */
+  --line-height-display-l: 0.929;
+  --font-size-display-m: 2.125rem; /* 34 / 34 */
+  --line-height-display-m: 1;
+  /* accent: Dela Gothic One */
+  --font-size-accent-l: 1.5rem; /* 24 / 28 */
+  --line-height-accent-l: 1.167;
+  --font-size-accent-m: 1rem; /* 16 / 20 */
+  --line-height-accent-m: 1.25;
+  --font-size-accent-s: 0.75rem; /* 12 / 16: tags and stamps */
+  --line-height-accent-s: 1.333;
+  /* text: Wix Madefor Text */
+  --font-size-text-l: 1.0625rem; /* 17 / 24 */
+  --line-height-text-l: 1.412;
+  --font-size-text-m: 0.9375rem; /* 15 / 22 */
+  --line-height-text-m: 1.467;
+  --font-size-text-s: 0.8125rem; /* 13 / 18 */
+  --line-height-text-s: 1.385;
+  --font-size-button: 1rem; /* 16 / 20, SemiBold */
+  --line-height-button: 1.25;
+  /* labels: Wix Madefor Text Medium, upper case */
+  --font-size-label: 0.6875rem; /* 11, tracking 0.8 */
+  --letter-spacing-label: 0.8px;
+  --font-size-ornament: 0.5625rem; /* 9 / 13: decorative "newspaper" text, aria-hidden only */
+  --line-height-ornament: 1.444;
+
+  /* plain sizes for text that has no named style (lists, notes) */
+  --font-size-caption: 0.75rem; /* 12 */
+  --font-size-footnote: 0.8125rem; /* 13 */
+  --font-size-link: 0.9375rem; /* 15 */
   --font-size-sm: 1rem; /* 16 */
-  --font-size-md: 1rem; /* 16: body text, subtitles */
-  --font-size-option: 1.0625rem; /* 17: option title in a sheet row */
-  --font-size-lg: 1.25rem; /* 20: section titles in older screens */
-  --font-size-title: 1.375rem; /* 22: routine card title */
-  --font-size-xl: 2rem; /* 32: screen title */
-  --font-size-hero: 3.25rem; /* 52: Welcome */
-  --line-height: 1.375; /* 22 / 16 */
-  --line-height-footnote: 1.385; /* 18 / 13 */
-  --line-height-title: 1.125; /* 36 / 32 */
-  --line-height-hero: 0.92;
-  --letter-spacing-title: -0.5px;
-  --font-size-display: 6rem; /* 96: analysis percent */
-  --font-size-unit: 3rem; /* 48: the percent sign */
-  --letter-spacing-caption: 1px;
+  --font-size-md: 1rem; /* 16 */
+  --font-size-option: 1.0625rem; /* 17 */
+  --font-size-lg: 1.25rem; /* 20 */
+  --font-size-title: 1.375rem; /* 22 */
+  --font-size-xl: 2.125rem; /* 34: screen title, now display M */
+  --font-size-hero: 3.5rem; /* 56: display L */
+  --font-size-display: 5.25rem; /* 84: analysis percent, display XL */
+  --font-size-unit: 2.125rem; /* 34 */
+  --line-height: 1.375;
+  --line-height-footnote: 1.385;
+  --line-height-title: 1;
+  --line-height-hero: 0.929;
+  --letter-spacing-title: 0;
+  --letter-spacing-caption: 0.8px;
 
-  /* sizes */
+  /* ── sizes ──────────────────────────────────────────────────────────── */
   --tap-target: 44px;
   --button-height: 52px;
   --nav-height: 64px;
   --content-width: 42rem;
-  --screen-width: 393px; /* the Figma frame (iPhone 16) */
-  --control-size: 24px; /* radio in a row */
-  --checkbox-size: 22px;
-  --control-border-width: 1.5px;
+  --screen-width: 393px; /* the Figma frame */
+  --control-size: 24px;
+  --checkbox-size: 24px;
+  --icon-size: 24px;
+  --icon-stroke: 2.2;
   --progress-width: 182px;
-  --progress-height: 6px;
-  --glass-blur: 10px; /* back button: backdrop blur 10 in Figma */
+  --progress-height: 8px;
 }

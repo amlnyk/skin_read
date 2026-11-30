@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
+import { Header } from '@/ui';
 import { useServices } from '@/lib/services';
 import { pickPersisted, useAppStore } from '@/store';
 import { DeleteSection } from '../components/DeleteSection';
@@ -11,6 +12,7 @@ import styles from '../styles/settings.module.css';
 
 // "My data": what is stored, a copy to a file, restoring from a file, deleting.
 export function DataPage() {
+  const navigate = useNavigate();
   // The whole state is read on purpose: the counts must follow every change. The saved part is
   // picked outside of the selector, so no new object is made on every read.
   const state = useAppStore((current) => current);
@@ -32,10 +34,11 @@ export function DataPage() {
 
   return (
     <section className={styles.page}>
-      <Link className={styles.back} to="/profile/settings">
-        {t('settings.back')}
-      </Link>
-      <h1>{t('settings.dataTitle')}</h1>
+      <Header
+        back={{ onClick: () => navigate('/profile/settings'), label: t('settings.back') }}
+        label={t('settings.label')}
+      />
+      <h1 className="display-l">{t('settings.dataTitle')}</h1>
       <StoredList data={data} photoCount={photoCount} />
       <ExportSection />
       <ImportSection />

@@ -5,7 +5,7 @@ import styles from './NotFoundPage.module.css';
 export function NotFoundPage() {
   return (
     <section className={styles.page}>
-      <h1>{t('notFound.title')}</h1>
+      <h1 className="display-l">{t('notFound.title')}</h1>
       <p>{t('notFound.text')}</p>
       <Link to="/" className={styles.link}>
         {t('notFound.toHome')}

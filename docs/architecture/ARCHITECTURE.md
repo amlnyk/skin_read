@@ -99,7 +99,7 @@ skin-barrier/
       data/           усі *.json контенту (форма { "items": [...] }) і version.json
       import/         імпорт таблиць косметолога
     schemas/  types/  store/ (migrations/)  lib/ (ai, idb, image, ...)  ui/<Компонент>/  i18n/  styles/
-    styles/fonts/     файли шрифтів (Fixel Display *.woff2, Geologica *.ttf) і їхні ліцензії OFL.txt
+    styles/fonts/     файли шрифтів *.woff2 (Sofia Sans Extra Condensed, Dela Gothic One, Wix Madefor Text) і їхні ліцензії OFL.txt
     test/             setup.ts (vitest), helpers/ (TestProviders, appHarness, fakes),
                       data/ (персони й тестовий контент), __tests__/ (наскрізні тести)
   tests/fixtures/     JSON-фікстури (аліас @fixtures)

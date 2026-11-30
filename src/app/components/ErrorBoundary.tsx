@@ -1,6 +1,6 @@
 import { Component, type ReactNode } from 'react';
 import { t } from '@/i18n';
-import styles from './ErrorBoundary.module.css';
+import { Button, StateView } from '@/ui';
 
 type Props = { children: ReactNode };
 type State = { hasError: boolean };
@@ -21,13 +21,17 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className={styles.box} role="alert">
-          <h1 className={styles.title}>{t('errors.title')}</h1>
-          <p>{t('errors.hint')}</p>
-          <button type="button" className={styles.button} onClick={this.reset}>
-            {t('errors.retry')}
-          </button>
-        </div>
+        <StateView
+          role="alert"
+          tone="apricot"
+          title={t('errors.title')}
+          text={t('errors.hint')}
+          action={
+            <Button fullWidth variant="secondary" onClick={this.reset}>
+              {t('errors.retry')}
+            </Button>
+          }
+        />
       );
     }
     return this.props.children;

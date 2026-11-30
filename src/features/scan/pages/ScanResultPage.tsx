@@ -1,32 +1,55 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { disclaimer } from '@/content';
 import { t } from '@/i18n';
 import { usePhoto, useServices } from '@/lib/services';
 import { ingredientName } from '@/logic/analyze';
 import { attachProduct, canAttach } from '@/logic/routine';
-import { frequencySchema, slotSchema } from '@/schemas';
+import { frequencySchema } from '@/schemas';
 import { useAppStore, useAppStoreApi } from '@/store';
 import type { Frequency, ParsedIngredient, Product, ScanResult, Slot } from '@/types';
-import { Button, MedicalDisclaimer, Modal, PhotoPreview, Select } from '@/ui';
+import {
+  Button,
+  Card,
+  EmptyState,
+  Header,
+  Icon,
+  MedicalDisclaimer,
+  PhotoPreview,
+  Pill,
+  Segmented,
+  Sheet,
+  StatusStamp,
+  Tag,
+  type Tone,
+} from '@/ui';
 import { IngredientSheet } from '../components/IngredientSheet';
 import { ObservationList } from '../components/ObservationList';
-import { ScanStatusIcon } from '../components/ScanStatusIcon';
 import type { DescribeContext } from '../utils/describe';
 import { useChecks } from '../hooks/useChecks';
+import { shortDay } from '../utils/dates';
 import { goalLabel, namesOf } from '../utils/labels';
 import styles from '../styles/scan.module.css';
 
+const WHY_TONE: Record<ScanResult['status'], Tone> = {
+  may_fit: 'eucalyptus',
+  caution: 'apricot',
+  personal_warnings: 'ink',
+  insufficient_info: 'lavender',
+};
+
 export function ScanResultPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const scan = useAppStore((state) => state.scans.find((entry) => entry.id === id));
   if (!scan) {
     return (
       <section className={styles.page}>
-        <p role="status">{t('scan.notFound')}</p>
-        <Link to="/scan" className={styles.back}>
-          {t('scan.back')}
-        </Link>
+        <Header
+          back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
+          label={t('scan.resultLabel')}
+        />
+        <EmptyState title={t('scan.notFound')} />
       </section>
     );
   }
@@ -76,13 +99,32 @@ function ResultView({ scan }: { scan: ScanResult }) {
   const openCard = bundle.ingredients.find((entry) => entry.id === openIngredient) ?? null;
   const possible = scan.matched.filter((item) => !item.confirmed);
 
+  const observations = [
+    ...of('personal_restriction', 'doctor_note', 'ingredient_caution'),
+    ...of('conflict'),
+    ...of('duplicate_active'),
+    ...of('preference_mismatch'),
+  ];
+  const matchOf = (id: string) => {
+    const item = product.ingredients.find((entry) => entry.ingredientId === id);
+    return item ? t(`scan.match.${howKey(item.matchType, item.confirmed)}`) : t('scan.match.exact');
+  };
+
   return (
     <section className={styles.page}>
-      <Link to="/scan" className={styles.back}>
-        {t('scan.back')}
-      </Link>
-      <h1>{product.name}</h1>
-      <p className={styles.hint}>{t(`category.${product.category}`)}</p>
+      <Header
+        back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
+        label={t('scan.resultLabel')}
+      />
+      <span className="caps">
+        {`${t(`category.${product.category}`)} · ${shortDay(scan.checkedAt)}`}
+      </span>
+      <h1 className="display-l">{product.name}</h1>
+      <div className={styles.stamp}>
+        <StatusStamp status={scan.status} label={t(`scan.stamp.${scan.status}`)} />
+      </div>
+      <p className={styles.text}>{t(`scan.status.${scan.status}.text`)}</p>
+
       {photo.url ? (
         <PhotoPreview
           src={photo.url}
@@ -93,55 +135,43 @@ function ResultView({ scan }: { scan: ScanResult }) {
       ) : null}
 
       {old ? (
-        <div className={styles.banner} role="status">
-          <p>
-            <strong>{t('scan.oldBannerTitle')}</strong>
-          </p>
-          <p>{t('scan.oldBannerText')}</p>
+        <Card title={t('scan.oldBannerTitle')} tone="lavender" variant="dashed">
+          <p className={styles.text}>{t('scan.oldBannerText')}</p>
           <Button variant="secondary" onClick={recheck}>
             {t('scan.recheck')}
           </Button>
-        </div>
+        </Card>
       ) : null}
 
-      <div
-        className={styles.status}
-        role="group"
-        aria-label={t(`scan.status.${scan.status}.title`)}
-      >
-        <ScanStatusIcon status={scan.status} />
-        <div>
-          <p className={styles.statusTitle}>{t(`scan.status.${scan.status}.title`)}</p>
-          <p>{t(`scan.status.${scan.status}.text`)}</p>
-        </div>
-      </div>
-
-      <ObservationList
-        title={t('scan.personalTitle')}
-        observations={of('personal_restriction', 'doctor_note', 'ingredient_caution')}
-        context={context}
-      />
-      <ObservationList
-        title={t('scan.conflictsTitle')}
-        observations={of('conflict')}
-        context={context}
-      />
-      <ObservationList
-        title={t('scan.duplicatesTitle')}
-        observations={of('duplicate_active')}
-        context={context}
-      />
-      <ObservationList
-        title={t('scan.wishTitle')}
-        observations={of('preference_mismatch')}
-        context={context}
-      />
+      {observations.length > 0 ? (
+        <Card title={t('scan.whyTitle')} tone={WHY_TONE[scan.status]}>
+          <ObservationList
+            title={t('scan.personalTitle')}
+            observations={of('personal_restriction', 'doctor_note', 'ingredient_caution')}
+            context={context}
+          />
+          <ObservationList
+            title={t('scan.conflictsTitle')}
+            observations={of('conflict')}
+            context={context}
+          />
+          <ObservationList
+            title={t('scan.duplicatesTitle')}
+            observations={of('duplicate_active')}
+            context={context}
+          />
+          <ObservationList
+            title={t('scan.wishTitle')}
+            observations={of('preference_mismatch')}
+            context={context}
+          />
+        </Card>
+      ) : null}
 
       {scan.benefits.length > 0 ? (
-        <section className={styles.section} aria-label={t('scan.benefitsTitle')}>
-          <h2>{t('scan.benefitsTitle')}</h2>
-          <p className={styles.hint}>{t('scan.benefitsHint')}</p>
-          <ul>
+        <Card title={t('scan.benefitsTitle')} tone="eucalyptus">
+          <p className={styles.small}>{t('scan.benefitsHint')}</p>
+          <ul className={styles.bullets}>
             {scan.benefits.map((benefit) => (
               <li key={`${benefit.ingredientId}-${benefit.goal}`}>
                 {t('scan.benefitLine', {
@@ -151,17 +181,16 @@ function ResultView({ scan }: { scan: ScanResult }) {
               </li>
             ))}
           </ul>
-        </section>
+        </Card>
       ) : null}
 
-      <section className={styles.section} aria-label={t('scan.keyTitle')}>
-        <h2>{t('scan.keyTitle')}</h2>
+      <Card title={t('scan.compositionCard')} tone="ink">
         {keyComponents.length === 0 ? (
-          <p>{t('scan.keyEmpty')}</p>
+          <p className={styles.text}>{t('scan.keyEmpty')}</p>
         ) : (
-          <p className={styles.hint}>{t('scan.keyHint')}</p>
+          <p className={styles.small}>{t('scan.keyHint')}</p>
         )}
-        <ul className={styles.composition}>
+        <ul className={styles.components}>
           {keyComponents.map((item) => {
             const id = item.ingredientId as string;
             const personal = personalIds.has(id);
@@ -169,102 +198,106 @@ function ResultView({ scan }: { scan: ScanResult }) {
               <li key={id}>
                 <button
                   type="button"
-                  className={personal ? `${styles.component} ${styles.personal}` : styles.component}
+                  className={styles.component}
                   onClick={() => setOpenIngredient(id)}
-                  aria-describedby={personal ? 'scan-personal-note' : undefined}
                 >
-                  {ingredientName(id, bundle.ingredients)}
+                  <span className={styles.componentName}>
+                    {ingredientName(id, bundle.ingredients)}
+                    {personal ? (
+                      <span className={styles.personalLine}>
+                        <Icon name="alert" size={14} />
+                        {t('scan.personalTag')}
+                      </span>
+                    ) : null}
+                  </span>
+                  <Tag>{matchOf(id)}</Tag>
+                  <Icon name="next" size={20} />
                 </button>
               </li>
             );
           })}
         </ul>
-        {personalIds.size > 0 ? (
-          <p id="scan-personal-note" className={styles.personalNote}>
-            <span className={styles.personalDot} aria-hidden="true" />
-            {t('scan.keyPersonal')}
-          </p>
+        {product.ingredients.length > 0 ? (
+          <details className={styles.details}>
+            <summary className="caps">
+              {t('scan.compositionAll', { count: product.ingredients.length })}
+            </summary>
+            <ol>
+              {product.ingredients.map((item) => (
+                <li key={item.position}>
+                  {t('scan.fullLine', {
+                    position: item.position,
+                    raw: item.raw,
+                    how: t(`scan.how.${howKey(item.matchType, item.confirmed)}`),
+                  })}
+                </li>
+              ))}
+            </ol>
+          </details>
         ) : null}
-      </section>
+      </Card>
 
-      {possible.length > 0 ? (
-        <section className={styles.section} aria-label={t('scan.possibleTitle')}>
-          <h2>{t('scan.possibleTitle')}</h2>
-          <ul>
-            {possible.map((item) => (
-              <li key={item.position}>
-                {t('scan.possibleLine', {
-                  raw: item.raw,
-                  name: item.ingredientId ? namesOf([item.ingredientId], bundle) : item.raw,
-                })}
-              </li>
+      {possible.length + scan.unknown.length + scan.insufficientInfo.length > 0 ? (
+        <Card title={t('scan.unknownCard')} tone="ink" variant="dashed">
+          {possible.length > 0 ? (
+            <ul className={styles.bullets} aria-label={t('scan.possibleTitle')}>
+              {possible.map((item) => (
+                <li key={item.position}>
+                  {t('scan.possibleLine', {
+                    raw: item.raw,
+                    name: item.ingredientId ? namesOf([item.ingredientId], bundle) : item.raw,
+                  })}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {scan.unknown.length > 0 ? (
+            <p className={styles.small}>
+              {`${t('scan.unknownCount', { count: scan.unknown.length })} ${scan.unknown.join(', ')}`}
+            </p>
+          ) : null}
+          <ul className={styles.bullets} aria-label={t('scan.missingTitle')}>
+            {scan.insufficientInfo.map((entry) => (
+              <li key={entry.id}>{limitText(entry.key)}</li>
             ))}
           </ul>
-        </section>
+        </Card>
       ) : null}
 
-      {scan.unknown.length > 0 ? (
-        <section className={styles.section} aria-label={t('scan.unknownTitle')}>
-          <h2>{t('scan.unknownTitle')}</h2>
-          <p>{t('scan.unknownCount', { count: scan.unknown.length })}</p>
-          <ul>
-            {scan.unknown.map((raw, index) => (
-              <li key={`${index}-${raw}`}>{raw}</li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section className={styles.section} aria-label={t('scan.missingTitle')}>
-        <h2>{t('scan.missingTitle')}</h2>
-        <ul>
-          {scan.insufficientInfo.map((entry) => (
-            <li key={entry.id}>{limitText(entry.key)}</li>
-          ))}
-        </ul>
-      </section>
-
-      {product.ingredients.length > 0 ? (
-        <details className={styles.details}>
-          <summary>{t('scan.fullTitle')}</summary>
-          <ol>
-            {product.ingredients.map((item) => (
-              <li key={item.position}>
-                {t('scan.fullLine', {
-                  position: item.position,
-                  raw: item.raw,
-                  how: t(`scan.how.${howKey(item.matchType, item.confirmed)}`),
-                })}
-              </li>
-            ))}
-          </ol>
-        </details>
-      ) : null}
-
+      <p className={styles.small}>{t('scan.shortNote')}</p>
       <MedicalDisclaimer text={disclaimer.text} />
 
-      <section className={styles.actions} aria-label={t('scan.actionsTitle')}>
-        <h2>{t('scan.actionsTitle')}</h2>
-        {saved ? <p role="status">{t('scan.saved')}</p> : null}
-        <Button onClick={() => setRoutineOpen(true)} disabled={product.ingredients.length === 0}>
+      <section className={styles.footer} aria-label={t('scan.actionsTitle')}>
+        {saved ? (
+          <p className="caps" role="status">
+            {t('scan.saved')}
+          </p>
+        ) : null}
+        <Button
+          fullWidth
+          onClick={() => setRoutineOpen(true)}
+          disabled={product.ingredients.length === 0}
+        >
           {t('scan.addToRoutine')}
         </Button>
         <SaveButton product={product} onSaved={() => setSaved(true)} />
-        <Button variant="secondary" onClick={() => navigate('/scan/paste')}>
+        <Button fullWidth variant="secondary" onClick={() => navigate('/scan/paste')}>
           {t('scan.checkAnother')}
         </Button>
-        <Button variant="text" onClick={() => navigate('/scan')}>
+        <Button fullWidth variant="text" onClick={() => navigate('/scan')}>
           {t('scan.decline')}
         </Button>
       </section>
 
       {routineOpen ? (
-        <RoutineModal product={product} onClose={() => setRoutineOpen(false)} />
+        <RoutineSheet product={product} onClose={() => setRoutineOpen(false)} />
       ) : null}
       {openIngredient ? (
         <IngredientSheet
           ingredient={openCard}
           fallbackName={ingredientName(openIngredient, bundle.ingredients)}
+          matchLabel={matchOf(openIngredient)}
+          personal={personalIds.has(openIngredient)}
           onClose={() => setOpenIngredient(null)}
         />
       ) : null}
@@ -313,6 +346,7 @@ function SaveButton({ product, onSaved }: { product: Product; onSaved: () => voi
   const save = useSaveProduct();
   return (
     <Button
+      fullWidth
       variant="secondary"
       onClick={() => {
         save(product);
@@ -324,7 +358,9 @@ function SaveButton({ product, onSaved }: { product: Product; onSaved: () => voi
   );
 }
 
-function RoutineModal({ product, onClose }: { product: Product; onClose: () => void }) {
+// Figma 21 «Додати в рутину»: morning or evening and how often. The logic decides which step
+// the product fills; nothing else in the routine changes.
+function RoutineSheet({ product, onClose }: { product: Product; onClose: () => void }) {
   const { ids } = useServices();
   const store = useAppStoreApi();
   const save = useSaveProduct();
@@ -351,47 +387,55 @@ function RoutineModal({ product, onClose }: { product: Product; onClose: () => v
   };
 
   return (
-    <Modal
-      title={t('scan.routineTitle')}
+    <Sheet
+      title={t('scan.whereAdd')}
+      titleStyle="accent"
       onClose={onClose}
-      actions={
+      closeLabel={t('scan.cancel')}
+      footer={
         <>
-          <Button onClick={add} disabled={message === 'done'}>
+          <Button fullWidth onClick={add} disabled={message === 'done'}>
             {t('scan.routineAdd')}
           </Button>
-          <Button variant="text" onClick={onClose}>
+          <Button fullWidth variant="text" onClick={onClose}>
             {t('products.cancel')}
           </Button>
         </>
       }
     >
-      <Select
+      <Segmented
         label={t('scan.routineSlot')}
+        name="add-slot"
         value={slot}
-        options={slotSchema.options.map((value) => ({
-          value,
-          label: value === 'am' ? t('products.slotAm') : t('products.slotPm'),
-        }))}
-        onChange={(value) => {
-          const parsed = slotSchema.safeParse(value);
-          if (parsed.success) setSlot(parsed.data);
-        }}
+        onChange={setSlot}
+        options={[
+          { value: 'am', label: t('products.slotAm') },
+          { value: 'pm', label: t('products.slotPm') },
+        ]}
       />
-      <Select
-        label={t('scan.routineFrequency')}
-        value={frequency}
-        options={frequencySchema.options.map((value) => ({
-          value,
-          label: t(`frequency.${value}`),
-        }))}
-        onChange={(value) => {
-          const parsed = frequencySchema.safeParse(value);
-          if (parsed.success) setFrequency(parsed.data);
-        }}
-      />
-      {message === 'done' ? <p role="status">{t('scan.routineAdded')}</p> : null}
+      <span className="caps" id="add-frequency">
+        {t('scan.routineFrequency')}
+      </span>
+      <div className={styles.pills} role="radiogroup" aria-labelledby="add-frequency">
+        {frequencySchema.options.map((value) => (
+          <Pill
+            key={value}
+            kind="radio"
+            name="add-frequency"
+            value={value}
+            label={t(`frequency.${value}`)}
+            selected={frequency === value}
+            onChange={() => setFrequency(value)}
+          />
+        ))}
+      </div>
+      {message === 'done' ? (
+        <p className="caps" role="status">
+          {t('scan.routineAdded')}
+        </p>
+      ) : null}
       {message === 'cannot' ? <p role="status">{t('scan.routineCannot')}</p> : null}
       {message === 'none' ? <p role="status">{t('scan.routineNoProfile')}</p> : null}
-    </Modal>
+    </Sheet>
   );
 }

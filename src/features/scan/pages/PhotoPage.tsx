@@ -1,10 +1,10 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { t, type MessageKey } from '@/i18n';
 import { resizeImage } from '@/lib/image';
 import { useServices } from '@/lib/services';
 import { useAppStore, useAppStoreApi } from '@/store';
-import { Button, PhotoPreview } from '@/ui';
+import { Button, Header, Icon, StateView } from '@/ui';
 import { ConsentDialog } from '../components/ConsentDialog';
 import styles from '../styles/scan.module.css';
 
@@ -36,17 +36,27 @@ export function PhotoPage() {
     };
   }, [previewUrl]);
 
+  const header = (
+    <Header
+      back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
+      label={t('scan.photoLabel')}
+    />
+  );
+
   if (!features.photoScan) {
     return (
       <section className={styles.page}>
-        <Link to="/scan" className={styles.back}>
-          {t('scan.back')}
-        </Link>
-        <h1>{t('scan.photoTitle')}</h1>
-        <p role="status">{t('scan.photoSoon')}</p>
-        <Link to="/scan/paste" className={styles.linkButton}>
-          {t('scan.pasteLink')}
-        </Link>
+        {header}
+        <StateView
+          title={t('scan.recognitionTitle')}
+          text={t('scan.photoSoon')}
+          tone="apricot"
+          action={
+            <Button fullWidth variant="secondary" onClick={() => navigate('/scan/paste')}>
+              {t('scan.pasteCard')}
+            </Button>
+          }
+        />
       </section>
     );
   }
@@ -113,27 +123,60 @@ export function PhotoPage() {
 
   const busy = status !== 'idle';
 
+  if (asking) return <ConsentDialog onAgree={agree} onDecline={decline} />;
+
   return (
     <section className={styles.page}>
-      <Link to="/scan" className={styles.back}>
-        {t('scan.back')}
-      </Link>
-      <h1>{t('scan.photoTitle')}</h1>
-      <p>{t('scan.photoIntro')}</p>
+      {header}
+      <div className={styles.viewfinder}>
+        <span className={`${styles.corner} ${styles.tl}`} aria-hidden="true" />
+        <span className={`${styles.corner} ${styles.tr}`} aria-hidden="true" />
+        <span className={`${styles.corner} ${styles.bl}`} aria-hidden="true" />
+        <span className={`${styles.corner} ${styles.br}`} aria-hidden="true" />
+        {photo ? (
+          <img className={styles.shot} src={photo.url} alt={t('scan.photoPreviewAlt')} />
+        ) : (
+          <ul className={styles.tips} aria-label={t('scan.photoTipsTitle')}>
+            {TIPS.map((tip) => (
+              <li key={tip}>{t(tip)}</li>
+            ))}
+          </ul>
+        )}
+        <span className={`caps ${styles.aim}`}>{t('scan.photoAim')}</span>
+      </div>
 
-      <section className={styles.section} aria-label={t('scan.photoTipsTitle')}>
-        <h2>{t('scan.photoTipsTitle')}</h2>
-        <ul>
-          {TIPS.map((tip) => (
-            <li key={tip}>{t(tip)}</li>
-          ))}
-        </ul>
-      </section>
+      {status === 'preparing' ? (
+        <p className="caps" role="status">
+          {t('scan.photoPreparing')}
+        </p>
+      ) : null}
+      {status === 'reading' ? (
+        <p className="caps" role="status">
+          {t('scan.photoReading')}
+        </p>
+      ) : null}
 
-      <div className={styles.actions}>
-        {/* the real file fields are hidden; the label is the button (a touch target) */}
-        <label className={styles.fileButton}>
-          {t('scan.photoCamera')}
+      {error ? (
+        <StateView
+          role="alert"
+          title={t('scan.recognitionTitle')}
+          text={t(error)}
+          tone="apricot"
+          action={
+            <Button fullWidth variant="secondary" onClick={() => navigate('/scan/paste')}>
+              {t('scan.photoManual')}
+            </Button>
+          }
+        />
+      ) : null}
+
+      <div className={styles.shutterRow}>
+        <button type="button" className={styles.textLink} onClick={() => navigate('/scan/paste')}>
+          {t('scan.photoText')}
+        </button>
+        {/* the real file fields are hidden; the labels are the buttons (touch targets) */}
+        <label className={styles.shutter}>
+          <span className="visually-hidden">{t('scan.photoCamera')}</span>
           <input
             className={styles.fileInput}
             type="file"
@@ -143,8 +186,9 @@ export function PhotoPage() {
             onChange={(event) => void pick(event)}
           />
         </label>
-        <label className={styles.fileButton}>
-          {t('scan.photoGallery')}
+        <label className={styles.gallery}>
+          <Icon name="down" />
+          <span className="visually-hidden">{t('scan.photoGallery')}</span>
           <input
             className={styles.fileInput}
             type="file"
@@ -155,28 +199,11 @@ export function PhotoPage() {
         </label>
       </div>
 
-      {status === 'preparing' ? <p role="status">{t('scan.photoPreparing')}</p> : null}
-      {status === 'reading' ? <p role="status">{t('scan.photoReading')}</p> : null}
-
       {photo ? (
-        <>
-          <PhotoPreview src={photo.url} alt={t('scan.photoPreviewAlt')} />
-          <Button disabled={busy} onClick={recognize}>
-            {error ? t('scan.photoRetry') : t('scan.photoRecognize')}
-          </Button>
-        </>
+        <Button fullWidth disabled={busy} onClick={recognize}>
+          {error ? t('scan.photoRetry') : t('scan.photoRecognize')}
+        </Button>
       ) : null}
-
-      {error ? (
-        <div role="alert" className={styles.section}>
-          <p>{t(error)}</p>
-          <Link to="/scan/paste" className={styles.linkButton}>
-            {t('scan.photoManual')}
-          </Link>
-        </div>
-      ) : null}
-
-      {asking ? <ConsentDialog onAgree={agree} onDecline={decline} /> : null}
     </section>
   );
 }

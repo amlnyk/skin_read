@@ -15,10 +15,12 @@ type Props = {
    * 'card': the same row with a hairline border, for options that stand on their own.
    */
   appearance?: 'row' | 'card';
+  /** The number in the small box on the left ("01"), as in the test options of the design. */
+  number?: number;
 };
 
-// An answer option: title, optional description and the control on the right (Test / Radio,
-// Test / Checkbox in Figma). Built on a real radio or checkbox, so the keyboard and screen
+// An answer option (Figma "Варіант відповіді"): a number box, the title, an optional description
+// and a square box on the right; the chosen option turns ink. Built on a real radio or checkbox, so the keyboard and screen
 // readers work without extra code.
 export function Chip({
   label,
@@ -29,6 +31,7 @@ export function Chip({
   onChange,
   description,
   appearance = 'card',
+  number,
 }: Props) {
   // The name is the title only; the description is read as a description.
   const id = useId();
@@ -49,6 +52,11 @@ export function Chip({
         aria-labelledby={labelId}
         aria-describedby={description ? descriptionId : undefined}
       />
+      {number !== undefined ? (
+        <span className={styles.number} aria-hidden="true">
+          {String(number).padStart(2, '0')}
+        </span>
+      ) : null}
       <span id={labelId} className={styles.label}>
         {label}
       </span>
@@ -62,12 +70,12 @@ export function Chip({
         aria-hidden="true"
       >
         {selected ? (
-          <svg className={styles.check} viewBox="0 0 14 14" width="14" height="14">
+          <svg className={styles.check} viewBox="0 0 24 24" width="18" height="18">
             <path
-              d="M3 7.4 5.8 10 11 4.2"
+              d="M5 12.5L9.5 17L19 7.5"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2.6"
               strokeLinecap="round"
               strokeLinejoin="round"
             />

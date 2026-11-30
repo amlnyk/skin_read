@@ -1,4 +1,4 @@
-import { act, cleanup, screen, waitFor } from '@testing-library/react';
+import { fireEvent, act, cleanup, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { t } from '@/i18n';
 import { attachProduct, buildBaseRoutine } from '@/logic/routine';
@@ -214,11 +214,13 @@ describe('the analysis screen: only some of the products', () => {
 });
 
 describe('the way to the analysis', () => {
-  it('"Мій догляд" has a link to it', async () => {
-    renderApp('/care', { persona: PERSONAS.T7, products: ALL, routines: T7_ROUTINES });
-    expect(await screen.findByRole('link', { name: t('care.analysisLink') })).toHaveAttribute(
-      'href',
-      '/care/analysis',
-    );
+  it('the routine editor has a button to it', async () => {
+    const { router } = renderApp('/routine', {
+      persona: PERSONAS.T7,
+      products: ALL,
+      routines: T7_ROUTINES,
+    });
+    fireEvent.click(await screen.findByRole('button', { name: t('routineEditor.analysis') }));
+    expect(router.state.location.pathname).toBe('/care/analysis');
   });
 });

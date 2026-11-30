@@ -107,3 +107,35 @@ describe('done marks', () => {
     });
   });
 });
+
+describe('setStepFrequency and moveStepTo', async () => {
+  const { setStepFrequency, moveStepTo } = await import('../editRoutine');
+  const routine = {
+    id: 'routine-am',
+    slot: 'am' as const,
+    steps: ['a', 'b', 'c'].map((id, order) => ({
+      id,
+      order,
+      category: 'cleanser' as const,
+      status: 'to_choose' as const,
+      frequency: 'daily' as const,
+    })),
+  };
+
+  it('changes the frequency of one step only', () => {
+    const next = setStepFrequency(routine, 'b', 'every_other_day');
+    expect(next.steps.map((step) => step.frequency)).toEqual(['daily', 'every_other_day', 'daily']);
+    expect(setStepFrequency(routine, 'zz', 'as_needed')).toBe(routine);
+  });
+
+  it('moves a step to a position and renumbers', () => {
+    const next = moveStepTo(routine, 'a', 2);
+    expect(next.steps.map((step) => [step.id, step.order])).toEqual([
+      ['b', 0],
+      ['c', 1],
+      ['a', 2],
+    ]);
+    expect(moveStepTo(routine, 'c', 10).steps.map((step) => step.id)).toEqual(['a', 'b', 'c']);
+    expect(moveStepTo(routine, 'zz', 0)).toBe(routine);
+  });
+});

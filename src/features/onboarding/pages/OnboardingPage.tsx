@@ -1,26 +1,20 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { t } from '@/i18n';
+import { t, type MessageKey } from '@/i18n';
 import { useAppStore } from '@/store';
-import { BackButton, Background, Button, Logo } from '@/ui';
-import { Features } from '../components/Features';
-import { Limits } from '../components/Limits';
-import { Welcome } from '../components/Welcome';
+import { Button, Logo, SectionBar } from '@/ui';
 import styles from '../styles/onboarding.module.css';
 
-const STEPS = [Welcome, Features, Limits] as const;
+const FEATURES: ReadonlyArray<{ tone: string; title: MessageKey; text: MessageKey }> = [
+  { tone: 'eucalyptus', title: 'onboarding.featureTest', text: 'onboarding.featureTestText' },
+  { tone: 'lavender', title: 'onboarding.featureRoutine', text: 'onboarding.featureRoutineText' },
+  { tone: 'apricot', title: 'onboarding.featureScan', text: 'onboarding.featureScanText' },
+];
 
+// Figma 01 «Привітання»: the logo, the big title, what the app does in three lines and the way in.
 // Shown once: the flag is saved in the store, the guard sends the user here until it is set.
-// Step 1 is the Figma Welcome screen (the loading screen with the logo lives in the app shell).
 export function OnboardingPage() {
   const navigate = useNavigate();
   const complete = useAppStore((state) => state.actions.onboarding.complete);
-  const [index, setIndex] = useState(0);
-  const Step = STEPS[index] ?? Welcome;
-  const isFirst = index === 0;
-  const isLast = index === STEPS.length - 1;
-
-  const goTo = (next: number) => setIndex(next);
 
   const start = () => {
     complete();
@@ -28,46 +22,36 @@ export function OnboardingPage() {
   };
 
   return (
-    <Background variant="welcome" animated>
-      <main className={styles.page}>
-        <header className={styles.header}>
-          {isFirst ? (
-            <Logo variant="compact" label={t('brand.name')} />
-          ) : (
-            <BackButton onClick={() => goTo(index - 1)} label={t('onboarding.back')} />
-          )}
-          <p className={isFirst ? styles.srOnly : styles.stepLabel}>
-            {t('onboarding.stepLabel', { current: index + 1, total: STEPS.length })}
-          </p>
-        </header>
+    <main className={styles.page}>
+      <Logo variant="compact" label={t('brand.name')} />
+      <h1 className={styles.hero}>{t('onboarding.welcomeTitle')}</h1>
 
-        <div className={styles.content}>
-          <Step />
-        </div>
+      <section className={styles.features} aria-labelledby="whats-next">
+        <SectionBar id="whats-next">{t('onboarding.whatsNext')}</SectionBar>
+        <ol className={styles.list}>
+          {FEATURES.map((feature, index) => (
+            <li key={feature.title} className={styles.item}>
+              <span className={`${styles.number} ${styles[feature.tone]}`} aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className={styles.itemText}>
+                <span className={styles.itemTitle}>{t(feature.title)}</span>
+                <span className={styles.itemLine}>{t(feature.text)}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-        <div className={styles.actions}>
-          {isFirst ? (
-            <>
-              <Button fullWidth onClick={() => goTo(1)}>
-                {t('onboarding.begin')}
-              </Button>
-              {/* Opens the login screen with a local account (decision 2026-11-26). */}
-              <Button fullWidth variant="secondary" onClick={() => navigate('/login')}>
-                <span className={styles.loginQuestion}>{t('onboarding.loginQuestion')}</span>
-                <span className={styles.loginAction}>{t('onboarding.loginAction')}</span>
-              </Button>
-            </>
-          ) : isLast ? (
-            <Button fullWidth onClick={start}>
-              {t('onboarding.start')}
-            </Button>
-          ) : (
-            <Button fullWidth onClick={() => goTo(index + 1)}>
-              {t('onboarding.next')}
-            </Button>
-          )}
-        </div>
-      </main>
-    </Background>
+      <div className={styles.actions}>
+        <Button fullWidth onClick={start}>
+          {t('onboarding.begin')}
+        </Button>
+        {/* Opens the login screen with a local account (decision 2026-11-26). */}
+        <Button fullWidth variant="secondary" onClick={() => navigate('/login')}>
+          {`${t('onboarding.loginQuestion')} ${t('onboarding.loginAction')}`}
+        </Button>
+      </div>
+    </main>
   );
 }

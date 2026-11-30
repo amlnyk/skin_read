@@ -1,48 +1,64 @@
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
 import { useServices } from '@/lib/services';
 import { useAppStore } from '@/store';
+import { ActionCard, Button, EmptyState, IconButton, Pattern } from '@/ui';
 import styles from '../styles/scan.module.css';
 
-// "Сканер": the entrance. Pasting or typing a composition always works. The label photo is a
-// third way, offered only where the build has it switched on (VITE_FEATURE_PHOTO_SCAN).
+// Figma 14 «Сканер»: the entrance. Pasting the composition always works; the label photo is
+// offered where the build has it switched on (VITE_FEATURE_PHOTO_SCAN).
 export function ScanPage() {
+  const navigate = useNavigate();
   const profile = useAppStore((state) => state.profile);
   const { features } = useServices();
 
   return (
     <section className={styles.page}>
-      <h1>{t('scan.title')}</h1>
-      <p>{t('scan.intro')}</p>
+      <div className={styles.top}>
+        <span className="caps">{t('scan.label')}</span>
+        <IconButton
+          icon="clock"
+          label={t('scan.history')}
+          onClick={() => navigate('/scan/history')}
+        />
+      </div>
+      <h1 className={styles.hero}>{t('scan.heroTitle')}</h1>
+      <p className={styles.text}>{t('scan.heroText')}</p>
+      <Pattern kind="checker" />
+
       {!profile ? (
-        <p role="status">
-          {t('scan.noProfile')} <Link to="/test">{t('home.startTest')}</Link>
-        </p>
+        <EmptyState title={t('scan.noProfile')}>
+          <Button onClick={() => navigate('/test')}>{t('diary.startTest')}</Button>
+        </EmptyState>
       ) : null}
 
-      <div className={styles.actions}>
-        <Link to="/scan/paste" className={styles.linkButton}>
-          {t('scan.pasteLink')}
-        </Link>
-        {features.photoScan ? (
-          <Link to="/scan/photo" className={styles.linkButton}>
-            {t('scan.photoLink')}
-          </Link>
-        ) : (
-          <button type="button" className={`${styles.linkButton} ${styles.disabled}`} disabled>
-            {`${t('scan.photoLink')}: ${t('scan.photoSoon')}`}
-          </button>
-        )}
-        <Link to="/care/products/new" className={styles.linkButton}>
-          {t('scan.manualLink')}
-        </Link>
-        <Link to="/care/products" className={styles.linkButton}>
+      {features.photoScan ? (
+        <ActionCard
+          tone="apricot"
+          icon="cam"
+          title={t('scan.photoLink')}
+          text={t('scan.photoCardText')}
+          onClick={() => navigate('/scan/photo')}
+        />
+      ) : null}
+      <ActionCard
+        icon="text"
+        title={t('scan.pasteCard')}
+        text={t('scan.pasteCardText')}
+        onClick={() => navigate('/scan/paste')}
+      />
+      {features.photoScan ? null : (
+        <p className="caps">{`${t('scan.photoLink')}: ${t('scan.photoSoon')}`}</p>
+      )}
+
+      <nav className={styles.more} aria-label={t('scan.moreLabel')}>
+        <Button variant="text" onClick={() => navigate('/care/products')}>
           {t('scan.myProducts')}
-        </Link>
-        <Link to="/scan/history" className={styles.linkButton}>
-          {t('scan.history')}
-        </Link>
-      </div>
+        </Button>
+        <Button variant="text" onClick={() => navigate('/care/products/new')}>
+          {t('scan.manualLink')}
+        </Button>
+      </nav>
     </section>
   );
 }

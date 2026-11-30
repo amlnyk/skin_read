@@ -1,134 +1,106 @@
-/* Onboarding in the Figma style: blobs, the logo at the top, a big ExtraBold title,
-   the actions at the bottom within reach of the thumb. */
+/* Figma 01 «Привітання» and 02 «Вхід»: paper, 20 px margins, buttons at the bottom. */
 .page {
   display: flex;
   flex-direction: column;
+  gap: var(--space-5);
   width: 100%;
-  max-width: 480px;
+  max-width: var(--content-width);
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 0 var(--space-page);
-  padding-top: max(45px, env(safe-area-inset-top));
-  padding-bottom: calc(42px + env(safe-area-inset-bottom));
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-}
-
-.stepLabel {
-  font-size: var(--font-size-caption);
-  letter-spacing: var(--letter-spacing-caption);
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.content {
-  flex: 1;
-  padding-top: 66px; /* Figma: the hero starts 66 under the logo */
-}
-
-/* Welcome (Figma 02_Welcome) */
-.welcome {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  padding: max(var(--space-6), calc(var(--space-4) + env(safe-area-inset-top))) var(--space-page)
+    calc(var(--space-5) + env(safe-area-inset-bottom));
 }
 
 .hero {
-  max-width: 341px;
-  font-size: var(--font-size-hero);
-  font-weight: var(--font-weight-extrabold);
-  line-height: var(--line-height-hero);
-}
-
-.accent {
-  color: var(--color-purple);
-}
-
-.slogan {
-  max-width: 308px;
-  color: var(--color-text-secondary);
-}
-
-/* The other steps */
-.step {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-xl);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-display-xl);
+  text-transform: uppercase;
 }
 
 .title {
-  letter-spacing: var(--letter-spacing-title);
+  font-size: var(--font-size-display-l);
+  line-height: var(--line-height-display-l);
+}
+
+.subtitle {
+  font-size: var(--font-size-text-m);
+  line-height: var(--line-height-text-m);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sheet);
 }
 
 .item {
-  padding: var(--space-4);
-  font-size: var(--font-size-option);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width) solid var(--color-ink);
 }
 
-.item + .item {
-  border-top: 1px solid var(--color-divider);
+.number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-s);
 }
 
-.card {
+.eucalyptus {
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
+}
+
+.lavender {
+  background: var(--color-lavender);
+  color: var(--color-on-lavender);
+}
+
+.apricot {
+  background: var(--color-apricot);
+  color: var(--color-on-apricot);
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+}
+
+.itemTitle {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-m);
+  line-height: var(--line-height-accent-m);
+}
+
+.itemLine {
+  font-size: var(--font-size-text-s);
+  line-height: var(--line-height-text-s);
+}
+
+.form {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sheet);
 }
 
-.secondary {
-  color: var(--color-text-secondary);
-}
-
-/* Actions: 12 between the buttons, as in Figma */
 .actions {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding-top: var(--space-5);
-}
-
-.note {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-glass);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-link);
-}
-
-/* "Вже маєш акаунт? Увійти": Regular + SemiBold */
-.loginQuestion {
-  font-weight: var(--font-weight-regular);
-}
-
-.loginAction {
-  font-weight: var(--font-weight-semibold);
+  margin-top: auto;
 }

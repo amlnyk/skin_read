@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
 import { useServices } from '@/lib/services';
 import {
@@ -13,7 +13,7 @@ import {
 } from '@/logic/analyze';
 import { productCategorySchema } from '@/schemas';
 import type { ParsedIngredient, Product, ProductCategory } from '@/types';
-import { Button, Chip, CompositionEditor, Select, TextInput } from '@/ui';
+import { Button, Card, Chip, CompositionEditor, EmptyState, Header, Select, TextInput } from '@/ui';
 import { useChecks } from '../hooks/useChecks';
 import styles from '../styles/scan.module.css';
 
@@ -58,15 +58,18 @@ function inputFrom(state: unknown): ReviewInput | null {
 // to fix or delete, and "Перевірити". Nothing is saved until the check is made.
 export function ReviewPage() {
   const location = useLocation();
+  const navigate = useNavigate();
   const input = inputFrom(location.state);
   if (input === null) {
     return (
       <section className={styles.page}>
-        <h1>{t('scan.reviewTitle')}</h1>
-        <p role="status">{t('scan.reviewNoText')}</p>
-        <Link to="/scan/paste" className={styles.linkButton}>
-          {t('scan.pasteLink')}
-        </Link>
+        <Header
+          back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
+          label={t('scan.reviewLabel')}
+        />
+        <EmptyState title={t('scan.reviewNoText')}>
+          <Button onClick={() => navigate('/scan/paste')}>{t('scan.pasteCard')}</Button>
+        </EmptyState>
       </section>
     );
   }
@@ -113,12 +116,20 @@ function Review({ input }: { input: ReviewInput }) {
 
   return (
     <section className={styles.page}>
-      <Link to={input.source === 'photo' ? '/scan/photo' : '/scan/paste'} className={styles.back}>
-        {t('scan.back')}
-      </Link>
-      <h1>{t('scan.reviewTitle')}</h1>
-      <p className={styles.hint}>{t('scan.reviewIntro')}</p>
-      {input.source === 'photo' ? <p role="status">{t('scan.reviewFromPhoto')}</p> : null}
+      <Header
+        back={{
+          onClick: () => navigate(input.source === 'photo' ? '/scan/photo' : '/scan/paste'),
+          label: t('scan.back'),
+        }}
+        label={t('scan.reviewLabel')}
+      />
+      <h1 className="display-l">{t('scan.reviewHeading')}</h1>
+      <p className={styles.text}>{t('scan.reviewCount', { count: items.length })}</p>
+      {input.source === 'photo' ? (
+        <p className={styles.note} role="status">
+          {t('scan.reviewFromPhoto')}
+        </p>
+      ) : null}
       {input.confidence !== null && input.confidence < LOW_CONFIDENCE ? (
         <p role="status">{t('scan.reviewLowConfidence')}</p>
       ) : null}
@@ -154,16 +165,18 @@ function Review({ input }: { input: ReviewInput }) {
         }}
       />
 
-      <CompositionEditor
-        items={items}
-        nameOf={nameOf}
-        onConfirm={(position) => setItems((current) => confirmPosition(current, position))}
-        onRemove={(position) => setItems((current) => removePosition(current, position))}
-        onFix={(position, fixed) =>
-          setItems((current) => replacePosition(current, position, fixed, bundle))
-        }
-        onAdd={(added) => setItems((current) => appendText(current, added, bundle))}
-      />
+      <Card title={t('scan.reviewCard', { count: items.length })} tone="ink">
+        <CompositionEditor
+          items={items}
+          nameOf={nameOf}
+          onConfirm={(position) => setItems((current) => confirmPosition(current, position))}
+          onRemove={(position) => setItems((current) => removePosition(current, position))}
+          onFix={(position, fixed) =>
+            setItems((current) => replacePosition(current, position, fixed, bundle))
+          }
+          onAdd={(added) => setItems((current) => appendText(current, added, bundle))}
+        />
+      </Card>
 
       {input.photo ? (
         <Chip
@@ -178,13 +191,15 @@ function Review({ input }: { input: ReviewInput }) {
       ) : null}
 
       {!profile ? (
-        <p role="status">
-          {t('scan.noProfile')} <Link to="/test">{t('home.startTest')}</Link>
-        </p>
+        <EmptyState title={t('scan.noProfile')}>
+          <Button onClick={() => navigate('/test')}>{t('diary.startTest')}</Button>
+        </EmptyState>
       ) : null}
-      <Button disabled={!profile || items.length === 0} onClick={() => void run()}>
-        {t('scan.check')}
-      </Button>
+      <div className={styles.footer}>
+        <Button fullWidth disabled={!profile || items.length === 0} onClick={() => void run()}>
+          {t('scan.reviewDone')}
+        </Button>
+      </div>
     </section>
   );
 }

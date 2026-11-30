@@ -1,0 +1,60 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-accent);
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.s {
+  min-height: 24px;
+  padding: 2px var(--space-2);
+  font-size: var(--font-size-accent-s);
+  line-height: var(--line-height-accent-s);
+}
+
+.m {
+  min-height: 28px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-plate);
+  font-size: var(--font-size-accent-s);
+  letter-spacing: 0.5px;
+}
+
+.outline {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.dashed {
+  border-style: dashed;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.ink {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.eucalyptus {
+  border-color: var(--color-eucalyptus);
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
+}
+
+.apricot {
+  border-color: var(--color-apricot);
+  background: var(--color-apricot);
+  color: var(--color-on-apricot);
+}
+
+.lavender {
+  border-color: var(--color-lavender);
+  background: var(--color-lavender);
+  color: var(--color-on-lavender);
+}
