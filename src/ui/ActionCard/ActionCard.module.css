@@ -1,0 +1,128 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.l {
+  min-height: 112px;
+}
+
+.m {
+  min-height: 64px;
+  padding: var(--space-3) var(--space-4);
+}
+
+.dashed {
+  border-style: dashed;
+}
+
+.paper {
+  background: var(--color-paper);
+}
+
+.ink {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.eucalyptus {
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
+}
+
+.apricot {
+  background: var(--color-apricot);
+  color: var(--color-on-apricot);
+}
+
+.lavender {
+  background: var(--color-lavender);
+  color: var(--color-on-lavender);
+}
+
+.circle,
+.badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.m .circle,
+.m .badge {
+  width: 36px;
+  height: 36px;
+}
+
+.badge {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-m);
+}
+
+.badge-eucalyptus {
+  border-color: var(--color-eucalyptus);
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
+}
+
+.badge-apricot {
+  border-color: var(--color-apricot);
+  background: var(--color-apricot);
+  color: var(--color-on-apricot);
+}
+
+.badge-ink {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.badge-paper {
+  border-style: dashed;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-accent);
+  line-height: var(--line-height-accent-l);
+}
+
+.l .title {
+  font-size: var(--font-size-accent-l);
+}
+
+.m .title {
+  font-size: var(--font-size-accent-m);
+  line-height: var(--line-height-accent-m);
+}
+
+.line {
+  font-size: var(--font-size-text-s);
+  line-height: var(--line-height-text-s);
+}
+.eyebrow {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}

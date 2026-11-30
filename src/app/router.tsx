@@ -1,10 +1,11 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, type RouteObject } from 'react-router-dom';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { t } from '@/i18n';
-import { HomePage } from '@/features/home';
+import { LoadingState } from '@/ui';
+import { TodayPage } from '@/features/journal';
 import { LoginPage, OnboardingPage } from '@/features/onboarding';
-import { ProfilePage, ResultPage } from '@/features/profile';
-import { AnalysisPage, RoutinePage } from '@/features/routine';
+import { ProfilePage, ProfileSkinPage, ResultPage } from '@/features/profile';
+import { AnalysisPage, CarePage, RoutineEditorPage } from '@/features/routine';
 import { OnboardingGuard } from './guards/OnboardingGuard';
 import { Layout } from './components/Layout';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -31,9 +32,10 @@ const AddProductPage = lazy(() =>
 const ProductPage = lazy(() =>
   import('@/features/products').then((m) => ({ default: m.ProductPage })),
 );
-const JournalPage = lazy(() =>
-  import('@/features/journal').then((m) => ({ default: m.JournalPage })),
+const CalendarPage = lazy(() =>
+  import('@/features/journal').then((m) => ({ default: m.CalendarPage })),
 );
+const DayPage = lazy(() => import('@/features/journal').then((m) => ({ default: m.DayPage })));
 const SettingsPage = lazy(() =>
   import('@/features/settings').then((m) => ({ default: m.SettingsPage })),
 );
@@ -56,7 +58,7 @@ const TestPage = lazy(() => import('@/features/test').then((m) => ({ default: m.
 const DesignPage = lazy(() => import('@/features/design').then((m) => ({ default: m.DesignPage })));
 
 function Loading() {
-  return <p role="status">{t('common.loading')}</p>;
+  return <LoadingState label={t('common.loading')} />;
 }
 
 // Developer screens exist only in the dev build. In production `import.meta.env.DEV` is
@@ -109,9 +111,12 @@ export const appRoutes: RouteObject[] = [
         path: '/',
         element: <Layout />,
         children: [
-          { index: true, element: <HomePage /> },
-          { path: 'journal', element: <JournalPage /> },
-          { path: 'care', element: <RoutinePage /> },
+          { index: true, element: <TodayPage /> },
+          { path: 'calendar', element: <CalendarPage /> },
+          { path: 'day/:date', element: <DayPage /> },
+          { path: 'journal', element: <Navigate to="/calendar" replace /> },
+          { path: 'routine', element: <RoutineEditorPage /> },
+          { path: 'care', element: <CarePage /> },
           { path: 'care/analysis', element: <AnalysisPage /> },
           { path: 'care/products', element: <CollectionPage /> },
           { path: 'care/products/new', element: <AddProductPage /> },
@@ -124,6 +129,7 @@ export const appRoutes: RouteObject[] = [
           { path: 'scan/result/:id', element: <ScanResultPage /> },
           { path: 'scan/history', element: <HistoryPage /> },
           { path: 'profile', element: <ProfilePage /> },
+          { path: 'profile/skin', element: <ProfileSkinPage /> },
           { path: 'profile/settings', element: <SettingsPage /> },
           { path: 'profile/settings/consents', element: <ConsentsPage /> },
           { path: 'profile/settings/data', element: <DataPage /> },

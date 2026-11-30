@@ -27,7 +27,7 @@ export function DevStatePage() {
 
   return (
     <main data-marker="skinbarrier-dev-state-page">
-      <h1>{t('dev.stateTitle')}</h1>
+      <h1 className="display-l">{t('dev.stateTitle')}</h1>
       <p>{`${t('dev.persistence')}: ${state.persistence.kind}`}</p>
       <button type="button" onClick={writeExample}>
         {t('dev.writeExample')}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { t } from '@/i18n';
+import { Button, StateView } from '@/ui';
 import styles from './PersistenceGate.module.css';
 
 type Props = {
@@ -7,38 +8,43 @@ type Props = {
   onReset: () => void;
 };
 
-// Shown instead of the app when saved data could not be read. Nothing is erased silently:
-// the user can download the raw data first, and reset needs a second, explicit confirmation.
+// Figma 25 «Дані пошкоджені»: shown instead of the app when saved data could not be read.
+// Nothing is erased silently: the user can download the raw data first, and reset needs a
+// second, explicit confirmation.
 export function DataCorruptedScreen({ onDownload, onReset }: Props) {
   const [confirming, setConfirming] = useState(false);
 
   return (
     <main className={styles.screen}>
-      <h1 className={styles.title}>{t('persistence.corruptedTitle')}</h1>
-      <p>{t('persistence.corruptedText')}</p>
-      <div className={styles.actions}>
-        <button type="button" className={`${styles.button} ${styles.primary}`} onClick={onDownload}>
-          {t('persistence.downloadRaw')}
-        </button>
-        {!confirming && (
-          <button type="button" className={styles.button} onClick={() => setConfirming(true)}>
-            {t('persistence.reset')}
-          </button>
-        )}
-      </div>
-      {confirming && (
-        <div className={styles.screen}>
-          <p>{t('persistence.resetConfirmText')}</p>
+      <StateView
+        role="alert"
+        icon="lock"
+        tone="lavender"
+        title={t('persistence.corruptedTitle')}
+        text={t('persistence.corruptedText')}
+        action={
           <div className={styles.actions}>
-            <button type="button" className={styles.button} onClick={onReset}>
-              {t('persistence.resetConfirm')}
-            </button>
-            <button type="button" className={styles.button} onClick={() => setConfirming(false)}>
-              {t('persistence.resetCancel')}
-            </button>
+            <Button fullWidth variant="secondary" icon="down" onClick={onDownload}>
+              {t('persistence.downloadRaw')}
+            </Button>
+            {confirming ? (
+              <>
+                <p>{t('persistence.resetConfirmText')}</p>
+                <Button fullWidth variant="accent" icon="trash" onClick={onReset}>
+                  {t('persistence.resetConfirm')}
+                </Button>
+                <Button fullWidth variant="secondary" onClick={() => setConfirming(false)}>
+                  {t('persistence.resetCancel')}
+                </Button>
+              </>
+            ) : (
+              <Button fullWidth variant="text" onClick={() => setConfirming(true)}>
+                {t('persistence.reset')}
+              </Button>
+            )}
           </div>
-        </div>
-      )}
+        }
+      />
     </main>
   );
 }

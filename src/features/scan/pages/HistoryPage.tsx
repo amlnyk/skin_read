@@ -1,39 +1,104 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
-import { useAppStore } from '@/store';
+import { useAppStore, useAppStoreApi } from '@/store';
+import type { ScanStatus } from '@/types';
+import { ActionCard, Button, EmptyState, Header, Modal } from '@/ui';
+import { shortDay } from '../utils/dates';
 import styles from '../styles/scan.module.css';
 
-// Профіль → «Історія перевірок»: the saved results, the newest first. A result made for an
-// older profile is marked; the result screen explains it and offers "Перевірити знову".
+// Each status keeps its color and its sign, so the list never relies on color alone.
+const BADGE: Record<
+  ScanStatus,
+  { tone: 'eucalyptus' | 'apricot' | 'ink' | 'paper'; symbol: string }
+> = {
+  may_fit: { tone: 'eucalyptus', symbol: '✓' },
+  caution: { tone: 'apricot', symbol: '!' },
+  personal_warnings: { tone: 'ink', symbol: '✕' },
+  insufficient_info: { tone: 'paper', symbol: '?' },
+};
+
+// Figma 22 «Історія сканувань»: the checked products by month, newest first. A result made for an
+// older profile says so on its own screen and offers «Перевірити знову».
 export function HistoryPage() {
+  const navigate = useNavigate();
+  const store = useAppStoreApi();
   const scans = useAppStore((state) => state.scans);
-  const profile = useAppStore((state) => state.profile);
+  const [confirming, setConfirming] = useState(false);
   const sorted = [...scans].sort((a, b) => b.checkedAt.localeCompare(a.checkedAt));
+
+  const months = new Map<string, typeof sorted>();
+  for (const scan of sorted) {
+    const month = new Date(scan.checkedAt).toLocaleDateString('uk-UA', {
+      month: 'long',
+      year: 'numeric',
+    });
+    months.set(month, [...(months.get(month) ?? []), scan]);
+  }
 
   return (
     <section className={styles.page}>
-      <Link to="/profile" className={styles.back}>
-        {t('scan.historyBack')}
-      </Link>
-      <h1>{t('scan.historyTitle')}</h1>
-      {sorted.length === 0 ? <p>{t('scan.historyEmpty')}</p> : null}
-      <ul className={styles.list}>
-        {sorted.map((scan) => (
-          <li key={scan.id} className={styles.item}>
-            <p>
-              {t('scan.historyItem', {
-                name: scan.productSnapshot.name,
-                date: new Date(scan.checkedAt).toLocaleDateString('uk-UA'),
-              })}
-            </p>
-            <p>{t(`scan.status.${scan.status}.title`)}</p>
-            {profile && scan.profileRevision !== profile.revision ? (
-              <p className={styles.tag}>{t('scan.oldBannerTitle')}</p>
-            ) : null}
-            <Link to={`/scan/result/${scan.id}`}>{t('scan.historyOpen')}</Link>
-          </li>
-        ))}
-      </ul>
+      <Header
+        back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
+        label={t('scan.historyLabel')}
+      />
+      <h1 className="display-l">{t('scan.historyHeading')}</h1>
+
+      {sorted.length === 0 ? (
+        <EmptyState title={t('scan.historyEmptyTitle')} text={t('scan.historyEmptyText')} />
+      ) : null}
+
+      {[...months.entries()].map(([month, items]) => (
+        <section key={month} className={styles.group} aria-label={month}>
+          <h2 className="caps">{month}</h2>
+          {items.map((scan) => (
+            <ActionCard
+              key={scan.id}
+              size="m"
+              dashed={scan.status === 'insufficient_info'}
+              badge={BADGE[scan.status]}
+              title={scan.productSnapshot.name}
+              text={`${shortDay(scan.checkedAt)} · ${t(`scan.stamp.${scan.status}`)}`}
+              onClick={() => navigate(`/scan/result/${scan.id}`)}
+            />
+          ))}
+        </section>
+      ))}
+
+      {sorted.length > 0 ? (
+        <div className={styles.footer}>
+          <Button fullWidth variant="secondary" icon="trash" onClick={() => setConfirming(true)}>
+            {t('scan.historyClear')}
+          </Button>
+        </div>
+      ) : null}
+
+      {confirming ? (
+        <Modal
+          title={t('scan.historyClearTitle')}
+          onClose={() => setConfirming(false)}
+          actions={
+            <>
+              <Button
+                fullWidth
+                variant="accent"
+                icon="trash"
+                onClick={() => {
+                  store.getState().actions.scans.set([]);
+                  setConfirming(false);
+                }}
+              >
+                {t('scan.historyClearConfirm')}
+              </Button>
+              <Button fullWidth variant="secondary" onClick={() => setConfirming(false)}>
+                {t('scan.cancel')}
+              </Button>
+            </>
+          }
+        >
+          <p>{t('scan.historyClearText')}</p>
+        </Modal>
+      ) : null}
     </section>
   );
 }

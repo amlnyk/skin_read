@@ -16,6 +16,7 @@
   /* derived from ink (Figma: ink 68%, ink 55%) */
   --color-ink-muted: rgb(31 43 51 / 68%); /* secondary text on paper only */
   --color-overlay: rgb(31 43 51 / 55%); /* dim layer under sheets and dialogs */
+  --color-decor: rgb(224 164 111 / 24%); /* apricot 24%: faint background patterns only */
 
   /* ── roles: modules use these names ─────────────────────────────────── */
   --color-bg: var(--color-paper);
@@ -34,45 +35,7 @@
   --color-section-scan: var(--color-apricot);
   --color-section-profile: var(--color-lavender);
 
-  /* ── legacy names (screens not yet ported, removed at stage 7) ──────────
-     They point at the new palette so the whole app is already in «Ранковий туман». */
-  --color-black: var(--color-ink);
-  --color-white: var(--color-paper);
-  --color-purple: var(--color-eucalyptus);
-  --color-surface-muted: var(--color-paper);
-  --color-notice-bg: var(--color-paper);
-  --color-primary-soft: var(--color-paper);
-  --color-tabbar: var(--color-paper);
-  --color-glass: var(--color-paper);
-  --color-text-secondary: var(--color-ink-muted);
-  --color-link: var(--color-eucalyptus);
-  --color-primary: var(--color-ink);
-  --color-on-primary: var(--color-paper);
-  --color-border: var(--color-ink);
-  --color-divider: var(--color-ink);
-  --color-control-border: var(--color-ink);
-  --color-purple-soft: var(--color-lavender);
-  --color-purple-ink: var(--color-ink);
-  --color-purple-light: var(--color-lavender);
-  --color-coral-soft: var(--color-apricot);
-  --color-coral-ink: var(--color-ink);
-  --color-card-glass: var(--color-paper);
-  --color-hydration: var(--color-eucalyptus);
-  --color-oil: var(--color-apricot);
-  --color-sensitivity: var(--color-lavender);
-  --color-blob-blue: transparent;
-  --color-blob-purple: transparent;
-  --color-blob-coral: transparent;
-  --color-veil: transparent;
-  --blob-blur: 0px;
-  --glass-blur: 0px;
-
   /* no shadows in the poster style: flat shapes and 2px ink borders */
-  --shadow-button: none;
-  --shadow-float: none;
-  --shadow-card: none;
-  --shadow-sheet: none;
-  --shadow-glow: none;
 
   /* ── lines ──────────────────────────────────────────────────────────── */
   --border-width: 2px;
@@ -95,7 +58,7 @@
   --radius-plate: 8px;
   --radius-sm: 8px;
   --radius-button: 10px;
-  --radius-md: 10px; /* legacy: buttons and option rows */
+  --radius-md: 10px; /* option rows and fields */
   --radius-card: 14px;
   --radius-lg: 14px;
   --radius-sheet: 28px; /* top corners of a sheet */
@@ -112,7 +75,6 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --font-weight-extrabold: 700; /* legacy name: Wix Madefor Text is bundled up to Bold */
   --font-weight-black: 900;
 
   /* display: Sofia Sans Extra Condensed Black, upper case */
@@ -144,7 +106,7 @@
   --font-size-ornament: 0.5625rem; /* 9 / 13: decorative "newspaper" text, aria-hidden only */
   --line-height-ornament: 1.444;
 
-  /* legacy sizes (screens not yet ported) */
+  /* plain sizes for text that has no named style (lists, notes) */
   --font-size-caption: 0.75rem; /* 12 */
   --font-size-footnote: 0.8125rem; /* 13 */
   --font-size-link: 0.9375rem; /* 15 */

@@ -9,7 +9,15 @@ export { analyzeRoutine } from './analyzeRoutine';
 export { attachProduct, canAttach } from './attachProduct';
 export { buildShoppingNeeds } from './buildShoppingNeeds';
 export { doneStepIds, markStep } from './doneLog';
-export { ADDABLE_CATEGORIES, addStep, canAddCategory, moveStep, removeStep } from './editRoutine';
+export {
+  ADDABLE_CATEGORIES,
+  addStep,
+  canAddCategory,
+  moveStep,
+  moveStepTo,
+  removeStep,
+  setStepFrequency,
+} from './editRoutine';
 export { explainStep } from './explainStep';
 export { fillTemplate } from './fillTemplate';
 export { selectOptionalSteps } from './optional';

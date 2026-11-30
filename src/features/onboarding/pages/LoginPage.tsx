@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
 import { useAppStore } from '@/store';
-import { BackButton, Background, Button, TextInput } from '@/ui';
+import { Button, Header, TextInput } from '@/ui';
 import { validateLogin, type LoginErrors } from '../utils/loginForm';
-import styles from '../styles/login.module.css';
+import styles from '../styles/onboarding.module.css';
 
 // A short pause so the button shows "signing in" like a real login does.
 const SIGN_IN_DELAY_MS = 700;
@@ -16,6 +16,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const hasProfile = useAppStore((state) => state.profile !== null);
   const setOnboarding = useAppStore((state) => state.actions.onboarding.set);
+  const complete = useAppStore((state) => state.actions.onboarding.complete);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<LoginErrors>({});
@@ -47,52 +48,56 @@ export function LoginPage() {
     }, SIGN_IN_DELAY_MS);
   };
 
+  const continueAsGuest = () => {
+    complete();
+    navigate(hasProfile ? '/' : '/test', { replace: true });
+  };
+
   return (
-    <Background variant="welcome" animated>
-      <main className={styles.page}>
-        <header className={styles.header}>
-          <BackButton onClick={() => navigate('/onboarding')} label={t('onboarding.back')} />
-        </header>
+    <main className={styles.page}>
+      <Header
+        back={{ onClick: () => navigate('/onboarding'), label: t('onboarding.back') }}
+        label={t('login.label')}
+      />
+      <h1 className={`${styles.hero} ${styles.title}`}>{t('login.title')}</h1>
+      <p className={styles.subtitle}>{t('login.subtitle')}</p>
 
-        <div className={styles.content}>
-          <h1 className={styles.title}>{t('login.title')}</h1>
-          <p className={styles.subtitle}>{t('login.subtitle')}</p>
+      <div className={styles.form}>
+        <TextInput
+          type="email"
+          autoComplete="email"
+          label={t('login.email')}
+          value={email}
+          maxLength={254}
+          error={errors.email ? t('login.emailError') : undefined}
+          onChange={(value) => {
+            setEmail(value);
+            update(value, password);
+          }}
+        />
+        <TextInput
+          type="password"
+          autoComplete="current-password"
+          label={t('login.password')}
+          placeholder={t('login.passwordPlaceholder')}
+          value={password}
+          maxLength={128}
+          error={errors.password ? t('login.passwordError') : undefined}
+          onChange={(value) => {
+            setPassword(value);
+            update(email, value);
+          }}
+        />
+      </div>
 
-          <div className={styles.sheet}>
-            <TextInput
-              type="email"
-              autoComplete="email"
-              label={t('login.email')}
-              value={email}
-              maxLength={254}
-              error={errors.email ? t('login.emailError') : undefined}
-              onChange={(value) => {
-                setEmail(value);
-                update(value, password);
-              }}
-            />
-            <TextInput
-              type="password"
-              autoComplete="current-password"
-              label={t('login.password')}
-              value={password}
-              maxLength={128}
-              error={errors.password ? t('login.passwordError') : undefined}
-              onChange={(value) => {
-                setPassword(value);
-                update(email, value);
-              }}
-            />
-          </div>
-        </div>
-
-        <div className={styles.actions}>
-          <Button fullWidth onClick={signIn} disabled={busy}>
-            {busy ? t('login.busy') : t('login.submit')}
-          </Button>
-          <p className={styles.note}>{t('login.deviceNote')}</p>
-        </div>
-      </main>
-    </Background>
+      <div className={styles.actions}>
+        <Button fullWidth onClick={signIn} disabled={busy}>
+          {busy ? t('login.busy') : t('login.submit')}
+        </Button>
+        <Button fullWidth variant="secondary" onClick={continueAsGuest}>
+          {t('login.guest')}
+        </Button>
+      </div>
+    </main>
   );
 }

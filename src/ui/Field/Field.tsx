@@ -6,11 +6,23 @@ type Props = {
   value: string;
   onChange: (value: string) => void;
   maxLength: number;
+  placeholder?: string;
+  rows?: number;
+  /** Hide the visible label when a card bar already names the field (the label stays for screen readers). */
+  hideLabel?: boolean;
 };
 
 // A multi-line text field. When it gets focus it scrolls to the middle of the screen,
 // so the phone keyboard does not cover it.
-export function Field({ label, value, onChange, maxLength }: Props) {
+export function Field({
+  label,
+  value,
+  onChange,
+  maxLength,
+  placeholder,
+  rows = 3,
+  hideLabel = false,
+}: Props) {
   const id = useId();
 
   const onFocus = (event: FocusEvent<HTMLTextAreaElement>) => {
@@ -22,7 +34,7 @@ export function Field({ label, value, onChange, maxLength }: Props) {
 
   return (
     <div className={styles.field}>
-      <label className={styles.label} htmlFor={id}>
+      <label className={hideLabel ? 'visually-hidden' : styles.label} htmlFor={id}>
         {label}
       </label>
       <textarea
@@ -30,7 +42,8 @@ export function Field({ label, value, onChange, maxLength }: Props) {
         className={styles.input}
         value={value}
         maxLength={maxLength}
-        rows={3}
+        rows={rows}
+        placeholder={placeholder}
         onFocus={onFocus}
         onChange={(event) => onChange(event.target.value)}
       />

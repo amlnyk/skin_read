@@ -151,8 +151,6 @@ describe('tokens: accessibility numbers', () => {
     ['--color-eucalyptus', '--color-paper'],
     ['--color-on-apricot', '--color-apricot'],
     ['--color-on-lavender', '--color-lavender'],
-    ['--color-link', '--color-bg'],
-    ['--color-on-primary', '--color-primary'],
   ];
 
   it.each(TEXT_PAIRS)('text %s on %s has AA contrast (4.5:1)', (fg, bg) => {
@@ -164,7 +162,6 @@ describe('tokens: accessibility numbers', () => {
     (surface) => {
       expect(contrast('--color-line', surface)).toBeGreaterThanOrEqual(3);
       expect(contrast('--color-focus', surface)).toBeGreaterThanOrEqual(3);
-      expect(contrast('--color-control-border', surface)).toBeGreaterThanOrEqual(3);
     },
   );
 
@@ -172,7 +169,7 @@ describe('tokens: accessibility numbers', () => {
     for (const name of ['--color-apricot', '--color-lavender']) {
       expect(contrast(name, '--color-paper')).toBeLessThan(4.5);
     }
-    const textRoles = [...tokensCss.matchAll(/(--color-(?:text|on|link)[a-z-]*):\s*([^;]+);/g)];
+    const textRoles = [...tokensCss.matchAll(/(--color-(?:text|on)[a-z-]*):\s*([^;]+);/g)];
     for (const [, role, value] of textRoles) {
       expect(value, role).not.toMatch(/apricot|lavender/);
     }
@@ -181,5 +178,11 @@ describe('tokens: accessibility numbers', () => {
   it('keeps the palette to five colors', () => {
     const hexes = new Set(tokensCss.match(/#[0-9a-f]{6}\b/gi)?.map((h) => h.toLowerCase()));
     expect(hexes.size).toBe(5);
+  });
+});
+
+describe('tokens: one design system', () => {
+  it('has no names of the old design (purple, blobs, glass, shadows)', () => {
+    expect(tokensCss).not.toMatch(/--color-(purple|coral|blob|glass|veil)|--shadow-|--blob-/);
   });
 });

@@ -10,6 +10,14 @@ export {
 } from './calendar';
 export { DAY_MS, dateAfter, daysAgo, utcDate } from './dates';
 export {
+  careDaysInMonth,
+  dayStatus,
+  lastDays,
+  pickSlot,
+  slotProgress,
+  type DayStatus,
+} from './diary';
+export {
   buildEntry,
   entryHasContent,
   sortEntries,

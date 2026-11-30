@@ -1,0 +1,72 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.priority {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.priorityText {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-m);
+  line-height: var(--line-height-accent-m);
+}
+
+.text {
+  font-size: var(--font-size-text-m);
+  line-height: var(--line-height-text-m);
+}
+
+.pending {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pendingTitle {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-s);
+  line-height: var(--line-height-accent-s);
+  text-transform: uppercase;
+}
+
+.skeleton {
+  display: block;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-decor);
+}
+
+.short {
+  width: 60%;
+}
+
+.recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-button);
+}
+
+.recommendations ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: var(--font-size-text-s);
+  line-height: var(--line-height-text-s);
+}

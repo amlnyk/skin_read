@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
 import { useAppStore, useAppStoreApi } from '@/store';
-import { Button } from '@/ui';
+import { Button, Header } from '@/ui';
 import { formatDate } from '../utils/format';
 import styles from '../styles/settings.module.css';
 
 // What the user has allowed. Nothing is switched on by default. The photo reader itself comes
 // later; here the consent can already be seen and taken back.
 export function ConsentsPage() {
+  const navigate = useNavigate();
   const store = useAppStoreApi();
   const photo = useAppStore((state) => state.settings.consents.photoToAi);
 
@@ -19,10 +20,11 @@ export function ConsentsPage() {
 
   return (
     <section className={styles.page}>
-      <Link className={styles.back} to="/profile/settings">
-        {t('settings.back')}
-      </Link>
-      <h1>{t('settings.consentsTitle')}</h1>
+      <Header
+        back={{ onClick: () => navigate('/profile/settings'), label: t('settings.back') }}
+        label={t('settings.label')}
+      />
+      <h1 className="display-l">{t('settings.consentsTitle')}</h1>
       <p>{t('settings.consentsIntro')}</p>
 
       <div className={styles.card}>

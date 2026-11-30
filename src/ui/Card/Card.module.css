@@ -1,0 +1,93 @@
+/* Figma "Картка": radius 14, 2 px ink border, no shadow. The header bar fills the top. */
+.card {
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.dashed {
+  border-style: dashed;
+}
+
+.fill-ink {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.fill-eucalyptus {
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
+}
+
+.fill-apricot {
+  background: var(--color-apricot);
+  color: var(--color-on-apricot);
+}
+
+.fill-lavender {
+  background: var(--color-lavender);
+  color: var(--color-on-lavender);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+/* the bar */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 36px;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-accent-m);
+}
+
+.card > .bar {
+  border-bottom: var(--border-width) solid var(--color-ink);
+}
+
+.bar-ink {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.bar-eucalyptus {
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
+}
+
+.bar-apricot {
+  background: var(--color-apricot);
+  color: var(--color-on-apricot);
+}
+
+.bar-lavender {
+  background: var(--color-lavender);
+  color: var(--color-on-lavender);
+}
+
+/* a standalone bar (not the top of a card) has its own rounded corners */
+:not(.card) > .bar {
+  border-radius: var(--radius-plate);
+}
+
+.barTitle {
+  flex: 1;
+  text-align: center;
+}
+
+.cross {
+  font-family: var(--font-text);
+  font-size: var(--font-size-text-s);
+  line-height: 1;
+}

@@ -1,10 +1,36 @@
 .banner {
+  display: flex;
+  gap: var(--space-3);
   padding: var(--space-4);
-  border: 1.5px solid var(--color-primary);
-  border-radius: var(--radius-md);
-  background: var(--color-notice-bg);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-lavender);
+  color: var(--color-on-lavender);
+  font-size: var(--font-size-text-m);
+  line-height: var(--line-height-text-m);
 }
 
-.banner h2 {
-  margin-bottom: var(--space-2);
+.mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-family: var(--font-accent);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-m);
+  line-height: var(--line-height-accent-m);
 }

@@ -87,7 +87,7 @@ function Card({ product }: { product: Product }) {
       <Link to="/care/products" className={styles.back}>
         {t('products.title')}
       </Link>
-      <h1>{product.name}</h1>
+      <h1 className="display-l">{product.name}</h1>
       {product.brand ? <p>{product.brand}</p> : null}
       <p className={styles.hint}>{t(`category.${product.category}`)}</p>
       {missing ? <p className={styles.tag}>{t('products.needsComposition')}</p> : null}

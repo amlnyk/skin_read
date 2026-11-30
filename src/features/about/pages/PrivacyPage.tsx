@@ -5,10 +5,10 @@ import styles from '../styles/about.module.css';
 export function PrivacyPage() {
   return (
     <section className={styles.page}>
-      <Link to="/profile" className={styles.back}>
+      <Link to="/profile/settings" className={styles.back}>
         {t('privacy.back')}
       </Link>
-      <h1>{t('privacy.title')}</h1>
+      <h1 className="display-l">{t('privacy.title')}</h1>
       <p>{t('privacy.intro')}</p>
 
       <section className={styles.section} aria-labelledby="privacy-which">

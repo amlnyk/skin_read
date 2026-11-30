@@ -11,6 +11,7 @@ type Props = {
   error?: string;
   type?: 'text' | 'email' | 'password';
   autoComplete?: string;
+  placeholder?: string;
 };
 
 // A one-line text field with a visible label (at least 44 px high, like the buttons).
@@ -23,6 +24,7 @@ export function TextInput({
   error,
   type = 'text',
   autoComplete,
+  placeholder,
 }: Props) {
   const id = useId();
   const hintId = `${id}-hint`;
@@ -39,6 +41,7 @@ export function TextInput({
         value={value}
         maxLength={maxLength}
         autoComplete={autoComplete}
+        placeholder={placeholder}
         aria-invalid={error ? true : undefined}
         aria-describedby={note ? hintId : undefined}
         onChange={(event) => onChange(event.target.value)}

@@ -9,7 +9,7 @@ import styles from './Splash.module.css';
 export function Splash() {
   return (
     <div className={styles.splash} aria-hidden="true">
-      <Background variant="splash" animated>
+      <Background variant="waves">
         <div className={styles.inner}>
           <div className={styles.logo}>
             <Logo variant="full" label={t('brand.name')} />

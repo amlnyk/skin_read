@@ -1,0 +1,55 @@
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 60px;
+  padding: var(--space-1) 0;
+  border: 0;
+  border-radius: var(--radius-plate);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.selected {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.weekday {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.number {
+  font-size: var(--font-size-text-l);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.mark {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+}
+
+.full {
+  background: currentcolor;
+}
+
+.partial {
+  border: 1.5px solid currentcolor;
+}

@@ -1,4 +1,4 @@
-import { cleanup, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { APP_VERSION } from '@/content';
 import { t } from '@/i18n';
@@ -121,28 +121,22 @@ describe('the Disclaimer screen', () => {
   });
 });
 
-describe('links in the profile', () => {
-  it('are reachable with a profile', async () => {
-    renderApp('/profile', { persona: PERSONAS.T2 });
-    await screen.findByRole('heading', { name: t('nav.profile') });
-    expect(screen.getByRole('link', { name: t('profile.aboutLink') })).toHaveAttribute(
-      'href',
-      '/profile/about',
-    );
-    expect(screen.getByRole('link', { name: t('profile.privacyLink') })).toHaveAttribute(
-      'href',
-      '/profile/privacy',
-    );
-    expect(screen.getByRole('link', { name: t('profile.disclaimerLink') })).toHaveAttribute(
-      'href',
-      '/profile/disclaimer',
-    );
+describe('links in the settings', () => {
+  it('lead to about, privacy and the disclaimer', async () => {
+    const { router } = renderApp('/profile/settings', { persona: PERSONAS.T2 });
+    fireEvent.click(await screen.findByRole('button', { name: t('settings.aboutRow') }));
+    expect(router.state.location.pathname).toBe('/profile/about');
+    await router.navigate('/profile/settings');
+    fireEvent.click(await screen.findByRole('button', { name: t('settings.privacyRow') }));
+    expect(router.state.location.pathname).toBe('/profile/privacy');
+    await router.navigate('/profile/settings');
+    fireEvent.click(await screen.findByRole('button', { name: t('settings.disclaimerRow') }));
+    expect(router.state.location.pathname).toBe('/profile/disclaimer');
   });
 
-  it('are reachable before the test too', async () => {
-    renderApp('/profile');
-    await screen.findByRole('heading', { name: t('nav.profile') });
-    expect(screen.getByRole('link', { name: t('profile.aboutLink') })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: t('profile.privacyLink') })).toBeInTheDocument();
+  it('the profile leads to the settings, before the test too', async () => {
+    const { router } = renderApp('/profile');
+    fireEvent.click(await screen.findByRole('button', { name: t('profile.settingsLink') }));
+    expect(router.state.location.pathname).toBe('/profile/settings');
   });
 });
