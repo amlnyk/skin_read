@@ -1,0 +1,36 @@
+.pattern {
+  display: block;
+  pointer-events: none;
+}
+
+/* Figma: 350 x 40 strip; the width follows the parent. */
+.checker {
+  width: 100%;
+  height: 40px;
+  fill: currentcolor;
+}
+
+.waves {
+  width: 100%;
+  height: 64px;
+  fill: currentcolor;
+}
+
+.swirl {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 328 / 335;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 6;
+}
+
+.animated {
+  animation: turn 60s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

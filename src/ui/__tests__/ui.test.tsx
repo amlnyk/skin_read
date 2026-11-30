@@ -189,17 +189,17 @@ describe('Modal', () => {
 });
 
 describe('Logo', () => {
-  it('is an image with the given name in both variants', () => {
+  it('is an image with the given name in every variant', () => {
     render(
       <>
         <Logo label="brand" />
         <Logo variant="compact" label="brand" />
+        <Logo variant="inverse" label="brand" />
+        <Logo variant="mark" label="brand" />
       </>,
     );
     const images = screen.getAllByRole('img', { name: 'brand' });
-    expect(images).toHaveLength(2);
-    expect(images[0]).toHaveAttribute('width', '284');
-    expect(images[1]).toHaveAttribute('width', '104');
+    expect(images.map((image) => image.getAttribute('width'))).toEqual(['284', '125', '284', '48']);
   });
 });
 

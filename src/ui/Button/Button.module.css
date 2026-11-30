@@ -1,5 +1,5 @@
 /* PrimaryButton and SecondaryButton from Figma (13:311, 13:312): 52 high, radius 16,
-   Fixel Display Medium 16, drop shadow 0 4 10 black 25% (effect style "01"). */
+   Wix Madefor Text SemiBold 16 (style "Кнопка"); restyled to the poster look at stage 2. */
 .button {
   display: inline-flex;
   align-items: center;

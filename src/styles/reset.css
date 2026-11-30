@@ -15,7 +15,7 @@ body {
   color: var(--color-text);
   font-family: var(--font-family);
   font-size: var(--font-size-md);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   line-height: var(--line-height);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -29,23 +29,27 @@ ul {
   margin: 0;
 }
 
-/* Type scale from the design brief: screen title is Fixel Display ExtraBold 32/36. */
+/* Type scale of «Ранковий туман»: a screen title is Sofia Sans Extra Condensed Black 34/34 in
+   upper case (style "Дисплей/M"), a section title is Dela Gothic One 16/20 ("Акцент/M"). */
 h1 {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-extrabold);
-  line-height: var(--line-height-title);
-  letter-spacing: var(--letter-spacing-title);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-m);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-display-m);
+  text-transform: uppercase;
 }
 
 h2 {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.25;
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-accent-m);
 }
 
 h3 {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-text-l);
   font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-text-l);
 }
 
 /* Links stand apart by colour and weight; inside running text they are also underlined. */
@@ -74,7 +78,7 @@ summary {
 
 hr {
   border: 0;
-  border-top: 1px solid var(--color-border);
+  border-top: var(--border-width) solid var(--color-line);
 }
 
 :focus-visible {

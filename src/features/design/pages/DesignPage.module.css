@@ -1,7 +1,7 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-7);
   max-width: var(--content-width);
   margin: 0 auto;
   padding: var(--space-6) var(--space-page);
@@ -17,10 +17,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-line);
 }
 
-.secondary {
-  color: var(--color-text-secondary);
+.muted {
+  color: var(--color-text-muted);
 }
 
 .token {
@@ -29,11 +31,11 @@
   color: var(--color-text-muted);
 }
 
-/* colors */
+/* colors: each swatch shows the only text color allowed on it */
 .swatches {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: 0;
   list-style: none;
 }
@@ -45,66 +47,54 @@
 }
 
 .swatch {
-  display: block;
-  height: 56px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  display: flex;
+  align-items: flex-end;
+  height: 88px;
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-plate);
+}
+
+.onColor {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-s);
+  line-height: var(--line-height-accent-s);
 }
 
 .swatchName {
+  font-size: var(--font-size-text-s);
   font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-text-s);
 }
 
-.black {
-  background: var(--color-black);
+.paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
-.purple {
-  background: var(--color-purple);
+.ink {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }
 
-.purpleText {
-  background: var(--color-link);
+.inkMuted {
+  background: var(--color-paper);
+  color: var(--color-ink-muted);
 }
 
-.white {
-  background: var(--color-white);
+.eucalyptus {
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
 }
 
-.surface {
-  background: var(--color-surface-muted);
+.apricot {
+  background: var(--color-apricot);
+  color: var(--color-on-apricot);
 }
 
-.line {
-  background: var(--color-border);
-}
-
-.divider {
-  background: var(--color-divider);
-}
-
-.textSecondary {
-  background: var(--color-text-secondary);
-}
-
-.textTertiary {
-  background: var(--color-text-muted);
-}
-
-.controlBorder {
-  background: var(--color-control-border);
-}
-
-.hydration {
-  background: var(--color-hydration);
-}
-
-.oil {
-  background: var(--color-oil);
-}
-
-.sensitivity {
-  background: var(--color-sensitivity);
+.lavender {
+  background: var(--color-lavender);
+  color: var(--color-on-lavender);
 }
 
 /* type */
@@ -120,53 +110,133 @@
   gap: var(--space-1);
 }
 
-.hero {
-  font-size: var(--font-size-hero);
-  font-weight: var(--font-weight-extrabold);
-  line-height: var(--line-height-hero);
-}
-
-.title {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-extrabold);
-  line-height: var(--line-height-title);
-}
-
-.body {
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height);
-}
-
-.option {
-  font-size: var(--font-size-option);
-  font-weight: var(--font-weight-medium);
-}
-
-.optionSelected {
-  font-size: var(--font-size-option);
-  font-weight: var(--font-weight-semibold);
-}
-
-.footnote {
-  max-width: 293px;
-  font-size: var(--font-size-footnote);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-footnote);
-  color: var(--color-text-muted);
-}
-
-.link {
-  font-size: var(--font-size-link);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-link);
-}
-
-.caption {
-  font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-caption);
+.displayXl,
+.displayL,
+.displayM {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
   text-transform: uppercase;
+}
+
+.displayXl {
+  font-size: var(--font-size-display-xl);
+  line-height: var(--line-height-display-xl);
+}
+
+.displayL {
+  font-size: var(--font-size-display-l);
+  line-height: var(--line-height-display-l);
+}
+
+.displayM {
+  font-size: var(--font-size-display-m);
+  line-height: var(--line-height-display-m);
+}
+
+.accentL,
+.accentM,
+.accentS {
+  font-family: var(--font-accent);
+  font-weight: var(--font-weight-regular);
+}
+
+.accentL {
+  font-size: var(--font-size-accent-l);
+  line-height: var(--line-height-accent-l);
+}
+
+.accentM {
+  font-size: var(--font-size-accent-m);
+  line-height: var(--line-height-accent-m);
+}
+
+.accentS {
+  font-size: var(--font-size-accent-s);
+  line-height: var(--line-height-accent-s);
+}
+
+.textL {
+  font-size: var(--font-size-text-l);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-text-l);
+}
+
+.textM {
+  font-size: var(--font-size-text-m);
+  line-height: var(--line-height-text-m);
+}
+
+.textS {
+  font-size: var(--font-size-text-s);
+  line-height: var(--line-height-text-s);
+}
+
+.button {
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-button);
+}
+
+.label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+/* icons */
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.iconItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-1);
+  border: var(--border-width-thin) solid var(--color-line);
+  border-radius: var(--radius-plate);
+}
+
+/* patterns */
+.patterns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.patternItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.patternBox {
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.pattern-checker {
+  background: var(--color-paper);
+}
+
+.pattern-waves {
+  padding: var(--space-3) 0;
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
+}
+
+.pattern-swirl {
+  max-width: 240px;
+  background: var(--color-lavender);
 }
 
 /* logo */
@@ -174,35 +244,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
-/* backgrounds: each Figma frame (393 x 852) shown at 40% */
-.frames {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  padding: 0;
-  list-style: none;
-}
-
-.frameItem {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.frameBox {
-  width: calc(var(--screen-width) * 0.4);
-  height: calc(852px * 0.4);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-.frame {
-  width: var(--screen-width);
-  height: 852px;
-  transform: scale(0.4);
-  transform-origin: top left;
+.inverseBox {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
 }

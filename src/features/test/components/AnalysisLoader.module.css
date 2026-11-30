@@ -14,7 +14,7 @@
   justify-content: center;
 }
 
-/* Fixel Display Bold 96 for the digits, 48 for the sign (Figma 29:825). */
+/* Digits use the display face (Sofia Sans Extra Condensed); redrawn at stage 3. */
 .number {
   position: relative;
   display: flex;

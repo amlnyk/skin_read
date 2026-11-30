@@ -1,29 +1,28 @@
-import logoCompact from './logo-compact.svg';
 import logoFull from './logo-full.svg';
-// The same mark without the purple bar: the splash screen draws the bar itself and animates it.
-import logoScan from './logo-scan.svg';
+import logoInverse from './logo-inverse.svg';
+import logoMark from './logo-mark.svg';
 import styles from './Logo.module.css';
 
+type Variant = 'full' | 'compact' | 'inverse' | 'mark';
+
+// Size of each variant in CSS pixels. The wordmark keeps the Figma ratio 383 x 123.
+const SIZE: Record<Variant, { src: string; width: number; height: number }> = {
+  full: { src: logoFull, width: 284, height: 91 }, // splash, welcome
+  compact: { src: logoFull, width: 125, height: 40 }, // headers
+  inverse: { src: logoInverse, width: 284, height: 91 }, // on ink or eucalyptus
+  mark: { src: logoMark, width: 48, height: 48 }, // the app icon "[s]"
+};
+
 type Props = {
-  /** "full": the large mark (284 x 76); "scan": the same without the purple bar (the splash
-   *  animates it); "compact": the header mark (104 x 64). */
-  variant?: 'full' | 'scan' | 'compact';
+  variant?: Variant;
   /** Text for screen readers. The caller passes it from t(), so the brand name is not hardcoded here. */
   label: string;
 };
 
-// The Skinread logo. The SVG files are exported from Figma by the author (outlined letters),
-// so the logo looks the same without the Geologica font and must not be redrawn in code.
+// The Skinread logo «SKIN [READ]» (Figma "Лого/Основне", "Лого/Інверсне", "Іконка застосунку/Темна").
+// The SVG files are exported from Figma with outlined letters, so the logo looks the same without
+// any font and must not be redrawn in code.
 export function Logo({ variant = 'full', label }: Props) {
-  const isFull = variant !== 'compact';
-  const src = variant === 'scan' ? logoScan : isFull ? logoFull : logoCompact;
-  return (
-    <img
-      className={isFull ? styles.full : styles.compact}
-      src={src}
-      width={isFull ? 284 : 104}
-      height={isFull ? 76 : 64}
-      alt={label}
-    />
-  );
+  const { src, width, height } = SIZE[variant];
+  return <img className={styles.logo} src={src} width={width} height={height} alt={label} />;
 }
