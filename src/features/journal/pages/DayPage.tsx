@@ -11,7 +11,8 @@ import { useDiary } from '../hooks/useDiary';
 import { longDay } from '../utils/today';
 import styles from '../components/diary.module.css';
 
-// Figma 11 «День · минулий»: the summary of a past day — the skin, the morning and the evening.
+// Figma 11 «День · минулий»: the summary of a past day — the morning, the evening, then the skin
+// (the author's order, 2026-12-07).
 // «Змінити запис» turns the same screen into the editable form; changes are saved at once.
 export function DayPage() {
   const { date = '' } = useParams();
@@ -43,6 +44,29 @@ export function DayPage() {
       <span className="caps">{longDay(date)}</span>
       <h1 className="display-l">{t(`diary.dayTitle.${entry?.feeling ?? 'none'}`)}</h1>
 
+      {diary.routines.map((routine) => {
+        const progress = slotProgress(date, routine.slot, diary.logs, diary.routines);
+        const slotName = routine.slot === 'am' ? t('diary.morning') : t('diary.evening');
+        return (
+          <section key={routine.id} aria-label={slotName} className={styles.page}>
+            <SectionBar tone={routine.slot === 'am' ? 'eucalyptus' : 'ink'}>
+              {t('diary.slotProgress', { slot: slotName, ...progress })}
+            </SectionBar>
+            <DaySteps
+              routine={routine}
+              doneIds={doneStepIds(diary.logs, date, routine.slot)}
+              bundle={diary.bundle}
+              products={diary.products}
+              onToggle={
+                editing
+                  ? (stepId, done) => diary.toggleStep(date, routine.slot, stepId, done)
+                  : undefined
+              }
+            />
+          </section>
+        );
+      })}
+
       {editing ? (
         <SkinCard
           date={date}
@@ -73,29 +97,6 @@ export function DayPage() {
           )}
         </Card>
       )}
-
-      {diary.routines.map((routine) => {
-        const progress = slotProgress(date, routine.slot, diary.logs, diary.routines);
-        const slotName = routine.slot === 'am' ? t('diary.morning') : t('diary.evening');
-        return (
-          <section key={routine.id} aria-label={slotName} className={styles.page}>
-            <SectionBar tone={routine.slot === 'am' ? 'eucalyptus' : 'ink'}>
-              {t('diary.slotProgress', { slot: slotName, ...progress })}
-            </SectionBar>
-            <DaySteps
-              routine={routine}
-              doneIds={doneStepIds(diary.logs, date, routine.slot)}
-              bundle={diary.bundle}
-              products={diary.products}
-              onToggle={
-                editing
-                  ? (stepId, done) => diary.toggleStep(date, routine.slot, stepId, done)
-                  : undefined
-              }
-            />
-          </section>
-        );
-      })}
 
       <Button
         fullWidth
