@@ -3,13 +3,14 @@ import { t } from '@/i18n';
 import { resizeImage } from '@/lib/image';
 import { usePhoto, useServices } from '@/lib/services';
 import { useAppStore, useAppStoreApi } from '@/store';
-import { Button, Modal } from '@/ui';
+import { Button, Header, IconButton, Modal } from '@/ui';
 import styles from '../styles/products.module.css';
 
+// The top line of the product card (back, and the photo as round icon buttons) and the photo.
 // The user's own photo of a product. It is shrunk on the device (which also drops the EXIF
 // data) and stays there. A web app cannot read the gallery: the system picker hands over only
 // the chosen picture, so the question below is our own, asked once.
-export function ProductPhoto({ productId }: { productId: string }) {
+export function ProductPhoto({ productId, onBack }: { productId: string; onBack: () => void }) {
   const { imageDeps } = useServices();
   const store = useAppStoreApi();
   const allowed = useAppStore((state) => state.settings.galleryAllowed === true);
@@ -38,17 +39,28 @@ export function ProductPhoto({ productId }: { productId: string }) {
 
   return (
     <>
+      <Header
+        back={{ onClick: onBack, label: t('common.back') }}
+        actions={
+          <>
+            <IconButton
+              icon="cam"
+              label={photo.url ? t('photo.change') : t('photo.add')}
+              onClick={pick}
+            />
+            {photo.url ? (
+              <IconButton
+                icon="trash"
+                label={t('photo.remove')}
+                onClick={() => void photo.remove()}
+              />
+            ) : null}
+          </>
+        }
+      />
+      <input ref={input} type="file" accept="image/*" hidden onChange={onFile} />
       {photo.url ? (
         <img className={styles.hero} src={photo.url} alt={t('photo.productAlt')} />
-      ) : null}
-      <input ref={input} type="file" accept="image/*" hidden onChange={onFile} />
-      <Button variant="secondary" onClick={pick}>
-        {photo.url ? t('photo.change') : t('photo.add')}
-      </Button>
-      {photo.url ? (
-        <Button variant="text" onClick={() => void photo.remove()}>
-          {t('photo.remove')}
-        </Button>
       ) : null}
       {failed ? <p role="alert">{t('photo.failed')}</p> : null}
       {asking ? (

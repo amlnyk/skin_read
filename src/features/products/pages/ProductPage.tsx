@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { t } from '@/i18n';
 import { useServices } from '@/lib/services';
 import { compositionText, ingredientName, markReaction, needsComposition } from '@/logic/analyze';
+import { detachProduct } from '@/logic/routine';
 import { useAppStore, useAppStoreApi } from '@/store';
 import type { DeclaredConcentration, ParsedIngredient, Product } from '@/types';
 import { Header, Button, Card as Block, Chip, Modal, StatusStamp, Tag } from '@/ui';
@@ -44,6 +45,19 @@ function Card({ product }: { product: Product }) {
   const [declared, setDeclared] = useState<DeclaredConcentration[]>([]);
   const [adding, setAdding] = useState(false);
   const scans = useAppStore((state) => state.scans);
+  const inRoutine = useAppStore((state) =>
+    state.routine.some((entry) => entry.steps.some((step) => step.productId === product.id)),
+  );
+
+  const removeFromRoutine = () => {
+    const { routine, actions } = store.getState();
+    for (const entry of routine) {
+      const next = detachProduct(entry, product.id);
+      if (next !== entry) actions.routine.update(entry.id, { steps: next.steps });
+    }
+    // the card no longer says when the product is used
+    actions.products.update(product.id, { slot: undefined, frequency: undefined });
+  };
   const lastScan = scans
     .filter((scan) => scan.productSnapshot.id === product.id)
     .sort((a, b) => b.checkedAt.localeCompare(a.checkedAt))[0];
@@ -91,8 +105,7 @@ function Card({ product }: { product: Product }) {
 
   return (
     <section className={styles.page}>
-      <Header back={{ onClick: goBack, label: t('common.back') }} />
-      <ProductPhoto productId={product.id} />
+      <ProductPhoto productId={product.id} onBack={goBack} />
       {product.brand ? <span className="caps">{product.brand}</span> : null}
       <span className="caps">{t(`category.${product.category}`)}</span>
       <h1 className="display-l">{product.name}</h1>
@@ -208,7 +221,12 @@ function Card({ product }: { product: Product }) {
       {done ? <p role="status">{t('products.reactionDone')}</p> : null}
 
       <div className={styles.actions}>
-        {!missing ? (
+        {/* one button in one place, with two states */}
+        {inRoutine ? (
+          <Button variant="secondary" onClick={removeFromRoutine}>
+            {t('products.removeFromRoutine')}
+          </Button>
+        ) : !missing ? (
           <Button onClick={() => setAdding(true)}>{t('scan.addToRoutine')}</Button>
         ) : null}
         {!missing ? (

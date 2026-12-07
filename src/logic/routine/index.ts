@@ -7,6 +7,7 @@ export {
 } from './buildBaseRoutine';
 export { analyzeRoutine } from './analyzeRoutine';
 export { attachProduct, canAttach } from './attachProduct';
+export { detachProduct } from './detachProduct';
 export { buildShoppingNeeds } from './buildShoppingNeeds';
 export { doneStepIds, markStep } from './doneLog';
 export {

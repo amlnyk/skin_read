@@ -923,6 +923,7 @@ export const uk = {
       'Концентрації за етикеткою: {list}. Це дані етикетки, ми їх не перевіряємо.',
     check: 'Перевірити',
     addComposition: 'Додати склад',
+    removeFromRoutine: 'Прибрати з рутини',
     reactionButton: 'У мене була реакція на цей засіб',
     reactionTitle: 'На що була реакція?',
     reactionHint:
