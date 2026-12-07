@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
-import { SWIRL_PATHS, SWIRL_VIEWBOX, WAVES_POLYGONS } from '../Pattern/patternPaths';
+import { SWIRL_PATHS, SWIRL_VIEWBOX } from '../Pattern/patternPaths';
 import styles from './Background.module.css';
+import { WAVE_PATHS, WAVE_TILE } from './wavePaths';
 
 /**
  * plain: paper; waves: the splash screen (faint vertical waves over the whole screen);
@@ -10,29 +11,32 @@ export type BackgroundVariant = 'plain' | 'waves' | 'swirl';
 
 type Props = {
   variant: BackgroundVariant;
-  /** The swirl turns slowly (off with reduced motion). */
+  /** The swirl turns, the waves flow down: slowly (off with reduced motion). */
   animated?: boolean;
   children?: ReactNode;
 };
 
 // The paper of a screen with an optional faint pattern from the design (apricot 24%).
-// The pattern is decoration only, so it is hidden from screen readers.
+// The patterns are decoration only, so it is hidden from screen readers.
 export function Background({ variant, animated = false, children }: Props) {
   const id = useId();
   return (
     <div className={styles.root}>
       {variant === 'waves' ? (
-        <svg className={styles.layer} aria-hidden="true" focusable="false">
+        <svg
+          className={animated ? `${styles.layer} ${styles.drifting}` : styles.layer}
+          aria-hidden="true"
+          focusable="false"
+        >
           <defs>
             <pattern
               id={id}
-              width="350"
-              height="64"
+              width={WAVE_TILE.width}
+              height={WAVE_TILE.height}
               patternUnits="userSpaceOnUse"
-              patternTransform="rotate(90) scale(2.4)"
             >
-              {WAVES_POLYGONS.map((points) => (
-                <polygon key={points.slice(0, 24)} points={points} />
+              {WAVE_PATHS.map((d) => (
+                <path key={d.slice(0, 24)} d={d} />
               ))}
             </pattern>
           </defs>

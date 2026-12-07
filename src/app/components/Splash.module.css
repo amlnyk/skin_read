@@ -15,22 +15,57 @@
   padding-bottom: 40px; /* Figma: the logo sits a little above the centre */
 }
 
-/* The logo comes out of a soft blur, rising a little. */
+/* The icon and the wordmark share one place: the first turns into the second. */
 .logo {
-  position: relative;
-  animation: logo-in 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0 var(--space-page);
 }
 
-@keyframes logo-in {
+.icon,
+.word {
+  grid-area: 1 / 1;
+}
+
+.icon {
+  animation:
+    icon-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both,
+    icon-out 0.6s ease-in 1.7s forwards;
+}
+
+.word {
+  animation: word-open 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 2s both;
+}
+
+@keyframes icon-in {
   from {
     opacity: 0;
     filter: blur(10px);
-    transform: translateY(14px) scale(0.94);
+    transform: translateY(14px) scale(0.9);
+  }
+}
+
+@keyframes icon-out {
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.55);
+  }
+}
+
+@keyframes word-open {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    clip-path: inset(0 50%);
+    transform: scale(0.85);
   }
 
   to {
     opacity: 1;
     filter: blur(0);
+    clip-path: inset(0 0);
     transform: none;
   }
 }

@@ -14,6 +14,20 @@
   pointer-events: none;
 }
 
+/* The layer starts one tile above the screen and slides down by exactly one tile (WAVE_TILE),
+   so the loop has no jump. */
+.drifting {
+  top: -640px;
+  height: calc(100% + 640px);
+  animation: drift 28s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(640px);
+  }
+}
+
 .swirl {
   position: absolute;
   top: 50%;
