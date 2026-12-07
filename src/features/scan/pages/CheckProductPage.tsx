@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { t } from '@/i18n';
 import { needsComposition } from '@/logic/analyze';
 import { useAppStore } from '@/store';
+import { LoadingState } from '@/ui';
 import { useChecks } from '../hooks/useChecks';
 import styles from '../styles/scan.module.css';
 
@@ -27,7 +28,7 @@ export function CheckProductPage() {
   if (needsComposition(product)) return <Navigate to={`/care/products/${product.id}`} replace />;
   return (
     <section className={styles.page}>
-      <p role="status">{t('scan.checking')}</p>
+      <LoadingState label={t('scan.checking')} />
       <Link to="/scan" className={styles.back}>
         {t('scan.back')}
       </Link>

@@ -9,15 +9,25 @@ type Props = {
   valueText: string;
 };
 
-// Native <progress>: accessible without ARIA tricks and without inline styles.
+// The progress of the test (Figma "Прогрес"): one short bar per question, the passed ones ink.
 export function ProgressBar({ value, max, label, valueText }: Props) {
+  const segments = Array.from({ length: Math.max(1, max) }, (_, index) => index < value);
   return (
-    <progress
+    <div
       className={styles.progress}
-      value={value}
-      max={max}
+      role="progressbar"
       aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={max}
+      aria-valuenow={value}
       aria-valuetext={valueText}
-    />
+    >
+      {segments.map((filled, index) => (
+        <span
+          key={index}
+          className={filled ? `${styles.segment} ${styles.filled}` : styles.segment}
+        />
+      ))}
+    </div>
   );
 }

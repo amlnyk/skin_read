@@ -21,7 +21,7 @@ describe('the scanner: paste, review, check', () => {
     expect(photo).toBeDisabled();
     expect(screen.getByRole('link', { name: t('scan.history') })).toHaveAttribute(
       'href',
-      '/profile/history',
+      '/scan/history',
     );
   });
 
@@ -80,6 +80,22 @@ describe('the scanner: paste, review, check', () => {
     // the key components do not include the possible match
     const key = screen.getByRole('region', { name: t('scan.keyTitle') });
     expect(within(key).queryByText('Ніацинамід')).not.toBeInTheDocument();
+  });
+
+  it('a component of the composition opens a sheet in plain words', async () => {
+    renderApp('/scan/paste', { persona: PERSONAS.T1 });
+    await pasteAndReview('Aqua, Glycerin, Panthenol, Allantoin, Squalane');
+    fireEvent.click(screen.getByRole('button', { name: t('scan.check') }));
+    const key = await screen.findByRole('region', { name: t('scan.keyTitle') });
+    fireEvent.click(within(key).getByRole('button', { name: 'Гліцерин' }));
+    const sheet = within(screen.getByRole('dialog'));
+    expect(sheet.getByRole('heading', { name: 'Гліцерин' })).toBeInTheDocument();
+    // either the plain texts (labelled) or, without them, "being prepared": never empty
+    expect(
+      sheet.queryByText(t('scan.plainWhat')) ?? sheet.queryByText(t('scan.plainPending')),
+    ).toBeInTheDocument();
+    fireEvent.click(sheet.getByRole('button', { name: t('scan.plainClose') }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('an unknown position can be fixed in the review and then counts', async () => {
@@ -187,7 +203,7 @@ describe('the history of checks', () => {
     const [scan] = seed.store.getState().scans;
     cleanup();
 
-    renderApp('/profile/history', {
+    renderApp('/scan/history', {
       persona: PERSONAS.T1,
       profilePatch: { revision: 3 },
       scans: scan ? [scan] : [],
@@ -198,7 +214,7 @@ describe('the history of checks', () => {
   });
 
   it('an empty history says so', async () => {
-    renderApp('/profile/history', { persona: PERSONAS.T1 });
+    renderApp('/scan/history', { persona: PERSONAS.T1 });
     expect(await screen.findByText(t('scan.historyEmpty'))).toBeInTheDocument();
   });
 

@@ -1,9 +1,10 @@
-/* Covers the app for 3 s, then fades in 0.5 s and stops catching taps. */
+/* Covers the app for 4.3 s, then fades in 0.5 s and stops catching taps (the author asked for
+   a calm, several times slower logo animation). */
 .splash {
   position: fixed;
   inset: 0;
   z-index: 50;
-  animation: splash-out 0.5s ease 3s forwards;
+  animation: splash-out 0.5s ease 4.3s forwards;
 }
 
 .inner {
@@ -16,7 +17,45 @@
 
 /* The logo comes out of a soft blur, rising a little. */
 .logo {
-  animation: logo-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both;
+  position: relative;
+  animation: logo-in 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+
+/* The scan bar runs inside the brackets of [READ] (x 168-369, y 22-100 of the 383 x 123 logo):
+   it sweeps down and up over the word and fades out. */
+.scanBar {
+  position: absolute;
+  left: calc(172 / 383 * 100%);
+  width: calc(193 / 383 * 100%);
+  height: calc(5 / 123 * 100%);
+  border-radius: var(--radius-xs);
+  background: var(--color-ink);
+  animation: scan 3s ease-in-out 1.2s both;
+}
+
+@keyframes scan {
+  0% {
+    top: calc(24 / 123 * 100%);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  45% {
+    top: calc(94 / 123 * 100%);
+  }
+
+  85% {
+    top: calc(24 / 123 * 100%);
+    opacity: 1;
+  }
+
+  100% {
+    top: calc(24 / 123 * 100%);
+    opacity: 0;
+  }
 }
 
 @keyframes logo-in {

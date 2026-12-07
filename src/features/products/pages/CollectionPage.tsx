@@ -10,15 +10,12 @@ export function CollectionPage() {
 
   return (
     <section className={styles.page}>
-      <Link to="/care" className={styles.back}>
+      <Link to="/scan" className={styles.back}>
         {t('products.back')}
       </Link>
-      <h1>{t('products.title')}</h1>
+      <h1 className="display-l">{t('products.title')}</h1>
       <Link to="/care/products/new" className={styles.linkButton}>
         {t('products.add')}
-      </Link>
-      <Link to="/care/compare" className={styles.linkButton}>
-        {t('compare.link')}
       </Link>
       {products.length === 0 ? <p>{t('products.empty')}</p> : null}
       <ul className={styles.list}>

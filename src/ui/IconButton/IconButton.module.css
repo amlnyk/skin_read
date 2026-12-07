@@ -1,0 +1,21 @@
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.outline {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.filled {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}

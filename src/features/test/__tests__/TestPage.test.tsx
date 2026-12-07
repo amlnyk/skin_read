@@ -86,7 +86,7 @@ describe('the first question', () => {
     setup();
     expect(heading(Q1)).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: t('test.progressLabel') })).toHaveAttribute(
-      'value',
+      'aria-valuenow',
       '1',
     );
     expect(screen.queryByRole('button', { name: t('test.back') })).not.toBeInTheDocument();
@@ -124,7 +124,7 @@ describe('moving between questions', () => {
     choose('radio', 'Суха або схильна до сухості');
     next();
     expect(heading(Q2)).toBeInTheDocument();
-    expect(screen.getByRole('progressbar')).toHaveAttribute('value', '2');
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2');
 
     back();
     expect(heading(Q1)).toBeInTheDocument();
@@ -441,7 +441,7 @@ describe('a scoped test (changing one group on the profile screen)', () => {
     prefill(store, 'q3_goals', FULL);
 
     expect(heading(Q3)).toBeInTheDocument();
-    expect(screen.getByRole('progressbar')).toHaveAttribute('max', '1');
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '1');
     expect(screen.queryByRole('button', { name: t('test.back') })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: t('test.finish') }));
@@ -453,7 +453,7 @@ describe('a scoped test (changing one group on the profile screen)', () => {
   it('the cycle effects join the group only when the cycle answer opens them', () => {
     const { store } = setup({ path: '/test?only=q6_1_cycle,q6_1_effects' });
     prefill(store, 'q6_1_cycle', { ...FULL, q6_1_cycle: ['pre_menstrual'] });
-    expect(screen.getByRole('progressbar')).toHaveAttribute('max', '2');
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '2');
   });
 
   it('unknown ids in the address are ignored: the group is just empty', () => {

@@ -13,7 +13,7 @@ export function AnalysisPage() {
   const { profile, products, observations, productCount, bundle } = useRoutineAnalysis();
 
   const back = (
-    <Link to="/care" className={styles.back}>
+    <Link to="/routine" className={styles.back}>
       {t('analysis.back')}
     </Link>
   );
@@ -22,7 +22,7 @@ export function AnalysisPage() {
     return (
       <section className={styles.page}>
         {back}
-        <h1>{t('analysis.title')}</h1>
+        <h1 className="display-l">{t('analysis.title')}</h1>
         <p>{t('analysis.needsProfile')}</p>
         <Link to="/test">{t('analysis.startTest')}</Link>
       </section>
@@ -33,7 +33,7 @@ export function AnalysisPage() {
     return (
       <section className={styles.page}>
         {back}
-        <h1>{t('analysis.title')}</h1>
+        <h1 className="display-l">{t('analysis.title')}</h1>
         <div className={styles.empty} role="status">
           <h2>{t('analysis.emptyTitle')}</h2>
           <p>{t('analysis.emptyText')}</p>
@@ -49,7 +49,7 @@ export function AnalysisPage() {
   return (
     <section className={styles.page}>
       {back}
-      <h1>{t('analysis.title')}</h1>
+      <h1 className="display-l">{t('analysis.title')}</h1>
       <p className={styles.hint}>{t('analysis.intro')}</p>
 
       {observations.length === 0 ? (

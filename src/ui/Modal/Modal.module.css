@@ -1,37 +1,82 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 40;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
+  padding: var(--space-page);
   background: var(--color-overlay);
 }
 
 .dialog {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-height: 90dvh;
-  max-width: 32rem;
-  padding: var(--space-5) var(--space-4);
-  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
-  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; /* the Figma sheet */
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sheet);
+  max-width: 28rem;
+  max-height: calc(100dvh - 2 * var(--space-page));
+  overflow: auto;
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 .title {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-extrabold);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-ink);
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-m);
+  line-height: var(--line-height-accent-m);
+}
+
+.title > span[aria-hidden='true'] {
+  font-family: var(--font-text);
+  font-size: var(--font-size-text-s);
+}
+
+.titleText {
+  flex: 1;
+  text-align: center;
+}
+
+.lavender {
+  background: var(--color-lavender);
+  color: var(--color-on-lavender);
+}
+
+.ink {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.apricot {
+  background: var(--color-apricot);
+  color: var(--color-on-apricot);
+}
+
+.eucalyptus {
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
 }
 
 .body {
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) 0;
+  font-size: var(--font-size-text-m);
+  line-height: var(--line-height-text-m);
 }
 
 .actions {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
+  padding: var(--space-4);
 }

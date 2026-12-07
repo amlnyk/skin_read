@@ -1,17 +1,99 @@
-.sheet {
-  flex: 1;
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
   display: flex;
   flex-direction: column;
-  padding: var(--space-4) var(--space-3);
-  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
-  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sheet);
+  justify-content: flex-end;
 }
 
-.scroll {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+.backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: var(--color-overlay);
+  cursor: pointer;
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--content-width);
+  max-height: 88dvh;
+  margin: 0 auto;
+  overflow: auto;
+  padding: var(--space-3) var(--space-page) calc(var(--space-5) + env(safe-area-inset-bottom));
+  border: var(--border-width) solid var(--color-ink);
+  border-bottom: 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  animation: rise 0.25s ease-out;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+.handle {
+  align-self: center;
+  width: 44px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink-muted);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-m);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-display-m);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.accent {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-l);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-accent-l);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }

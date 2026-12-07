@@ -6,12 +6,18 @@ type Props = {
   message: string | null;
 };
 
-// The first thing on the screen when the answers call for a doctor.
+// The first thing on the screen when the answers call for a doctor (Figma 07 see_doctor):
+// a lavender card with an exclamation mark in an ink circle.
 export function DoctorBanner({ message }: Props) {
   return (
     <div className={styles.banner} role="alert">
-      <h2>{t('profile.doctorBannerTitle')}</h2>
-      <p>{message ?? t('common.contentPending')}</p>
+      <span className={styles.mark} aria-hidden="true">
+        {'!'}
+      </span>
+      <div className={styles.text}>
+        <h2 className={styles.title}>{t('profile.doctorBannerTitle')}</h2>
+        <p>{message ?? t('common.contentPending')}</p>
+      </div>
     </div>
   );
 }

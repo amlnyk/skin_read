@@ -108,12 +108,15 @@ describe('Field', () => {
 });
 
 describe('ProgressBar', () => {
-  it('is an accessible progress bar with a readable value', () => {
-    render(<ProgressBar value={3} max={12} label="Progress" valueText="3 of 12" />);
+  it('is an accessible progress bar with a readable value and one segment per step', () => {
+    const { container } = render(
+      <ProgressBar value={3} max={12} label="Progress" valueText="3 of 12" />,
+    );
     const bar = screen.getByRole('progressbar', { name: 'Progress' });
-    expect(bar).toHaveAttribute('value', '3');
-    expect(bar).toHaveAttribute('max', '12');
+    expect(bar).toHaveAttribute('aria-valuenow', '3');
+    expect(bar).toHaveAttribute('aria-valuemax', '12');
     expect(bar).toHaveAttribute('aria-valuetext', '3 of 12');
+    expect(container.querySelectorAll('span')).toHaveLength(12);
   });
 });
 
@@ -189,28 +192,28 @@ describe('Modal', () => {
 });
 
 describe('Logo', () => {
-  it('is an image with the given name in both variants', () => {
+  it('is an image with the given name in every variant', () => {
     render(
       <>
         <Logo label="brand" />
         <Logo variant="compact" label="brand" />
+        <Logo variant="inverse" label="brand" />
+        <Logo variant="mark" label="brand" />
       </>,
     );
     const images = screen.getAllByRole('img', { name: 'brand' });
-    expect(images).toHaveLength(2);
-    expect(images[0]).toHaveAttribute('width', '284');
-    expect(images[1]).toHaveAttribute('width', '104');
+    expect(images.map((image) => image.getAttribute('width'))).toEqual(['284', '125', '284', '48']);
   });
 });
 
 describe('Background', () => {
-  it('renders its content and hides the decorative blobs from screen readers', () => {
+  it('renders its content and hides the decorative pattern from screen readers', () => {
     const { container } = render(
-      <Background variant="sheet">
+      <Background variant="swirl">
         <p>content</p>
       </Background>,
     );
     expect(screen.getByText('content')).toBeInTheDocument();
-    expect(container.querySelector('[aria-hidden="true"]')?.children).toHaveLength(4);
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   });
 });

@@ -1,16 +1,17 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, type RouteObject } from 'react-router-dom';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { t } from '@/i18n';
-import { HomePage } from '@/features/home';
-import { OnboardingPage } from '@/features/onboarding';
-import { ProfilePage, ResultPage } from '@/features/profile';
-import { AnalysisPage, RoutinePage } from '@/features/routine';
+import { LoadingState } from '@/ui';
+import { TodayPage } from '@/features/journal';
+import { LoginPage, OnboardingPage } from '@/features/onboarding';
+import { ProfilePage, ProfileSkinPage, ResultPage } from '@/features/profile';
+import { AnalysisPage, CarePage, RoutineEditorPage } from '@/features/routine';
 import { OnboardingGuard } from './guards/OnboardingGuard';
 import { Layout } from './components/Layout';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-// Heavy features are loaded on demand (separate chunks): scan, reference, compat.
-// The journal, the compare screen and the settings load on demand too.
+// Heavy features are loaded on demand (separate chunks): scan.
+// The journal and the settings load on demand too.
 const ScanPage = lazy(() => import('@/features/scan').then((m) => ({ default: m.ScanPage })));
 const PastePage = lazy(() => import('@/features/scan').then((m) => ({ default: m.PastePage })));
 const PhotoPage = lazy(() => import('@/features/scan').then((m) => ({ default: m.PhotoPage })));
@@ -31,23 +32,12 @@ const AddProductPage = lazy(() =>
 const ProductPage = lazy(() =>
   import('@/features/products').then((m) => ({ default: m.ProductPage })),
 );
-const ReferencePage = lazy(() =>
-  import('@/features/reference').then((m) => ({ default: m.ReferencePage })),
+const CalendarPage = lazy(() =>
+  import('@/features/journal').then((m) => ({ default: m.CalendarPage })),
 );
-const CompatCheckerPage = lazy(() =>
-  import('@/features/compat').then((m) => ({ default: m.CompatCheckerPage })),
-);
-const ComparePage = lazy(() =>
-  import('@/features/compare').then((m) => ({ default: m.ComparePage })),
-);
-const JournalPage = lazy(() =>
-  import('@/features/journal').then((m) => ({ default: m.JournalPage })),
-);
+const DayPage = lazy(() => import('@/features/journal').then((m) => ({ default: m.DayPage })));
 const SettingsPage = lazy(() =>
   import('@/features/settings').then((m) => ({ default: m.SettingsPage })),
-);
-const RemindersPage = lazy(() =>
-  import('@/features/settings').then((m) => ({ default: m.RemindersPage })),
 );
 const ConsentsPage = lazy(() =>
   import('@/features/settings').then((m) => ({ default: m.ConsentsPage })),
@@ -68,7 +58,7 @@ const TestPage = lazy(() => import('@/features/test').then((m) => ({ default: m.
 const DesignPage = lazy(() => import('@/features/design').then((m) => ({ default: m.DesignPage })));
 
 function Loading() {
-  return <p role="status">{t('common.loading')}</p>;
+  return <LoadingState label={t('common.loading')} />;
 }
 
 // Developer screens exist only in the dev build. In production `import.meta.env.DEV` is
@@ -92,6 +82,7 @@ const devRoutes: RouteObject[] = DevStatePage
 
 export const appRoutes: RouteObject[] = [
   { path: '/onboarding', element: <OnboardingPage /> },
+  { path: '/login', element: <LoginPage /> },
   {
     path: '/design',
     element: (
@@ -120,11 +111,14 @@ export const appRoutes: RouteObject[] = [
         path: '/',
         element: <Layout />,
         children: [
-          { index: true, element: <HomePage /> },
-          { path: 'care', element: <RoutinePage /> },
+          { index: true, element: <TodayPage /> },
+          { path: 'calendar', element: <CalendarPage /> },
+          { path: 'day/:date', element: <DayPage /> },
+          { path: 'journal', element: <Navigate to="/calendar" replace /> },
+          { path: 'routine', element: <RoutineEditorPage /> },
+          { path: 'care', element: <CarePage /> },
           { path: 'care/analysis', element: <AnalysisPage /> },
           { path: 'care/products', element: <CollectionPage /> },
-          { path: 'care/compare', element: <ComparePage /> },
           { path: 'care/products/new', element: <AddProductPage /> },
           { path: 'care/products/:id', element: <ProductPage /> },
           { path: 'scan', element: <ScanPage /> },
@@ -133,13 +127,10 @@ export const appRoutes: RouteObject[] = [
           { path: 'scan/review', element: <ReviewPage /> },
           { path: 'scan/check/:productId', element: <CheckProductPage /> },
           { path: 'scan/result/:id', element: <ScanResultPage /> },
-          { path: 'reference', element: <ReferencePage /> },
-          { path: 'reference/compat', element: <CompatCheckerPage /> },
+          { path: 'scan/history', element: <HistoryPage /> },
           { path: 'profile', element: <ProfilePage /> },
-          { path: 'profile/history', element: <HistoryPage /> },
-          { path: 'profile/journal', element: <JournalPage /> },
+          { path: 'profile/skin', element: <ProfileSkinPage /> },
           { path: 'profile/settings', element: <SettingsPage /> },
-          { path: 'profile/settings/reminders', element: <RemindersPage /> },
           { path: 'profile/settings/consents', element: <ConsentsPage /> },
           { path: 'profile/settings/data', element: <DataPage /> },
           { path: 'profile/about', element: <AboutPage /> },

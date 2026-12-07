@@ -1,8 +1,9 @@
-/* Every tab screen stands on the Figma background (blobs at the top) with 20 pt margins. */
+/* Every tab screen is paper with 20 px margins; the tab bar sits on a 2 px ink rule. */
 .shell {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  background: var(--color-paper);
 }
 
 .main {
@@ -11,33 +12,29 @@
   max-width: var(--content-width);
   margin: 0 auto;
   padding: var(--space-4) var(--space-page);
-  padding-top: max(54px, calc(var(--space-5) + env(safe-area-inset-top)));
-  padding-bottom: calc(var(--nav-height) + var(--space-6) + env(safe-area-inset-bottom));
+  padding-top: max(var(--space-6), calc(var(--space-4) + env(safe-area-inset-top)));
+  padding-bottom: calc(var(--nav-height) + var(--space-7) + env(safe-area-inset-bottom));
 }
 
-/* The tab bar is glass, like the back button of the test (white 70% + blur). */
 .nav {
   position: fixed;
   right: 0;
   bottom: 0;
   left: 0;
   z-index: 5;
-  background: var(--color-tabbar);
-  box-shadow: var(--shadow-sheet);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-top: var(--border-width) solid var(--color-ink);
+  background: var(--color-paper);
   padding-bottom: env(safe-area-inset-bottom);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 .list {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 2px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
   max-width: var(--content-width);
   min-height: var(--nav-height);
   margin: 0 auto;
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   list-style: none;
 }
 
@@ -52,40 +49,35 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  min-height: var(--tap-target);
-  padding: var(--space-1) 2px;
-  color: var(--color-text-muted);
-  text-align: center;
+  min-height: 56px;
+  padding: var(--space-1);
+  border-radius: var(--radius-button);
+  color: var(--color-ink);
   text-decoration: none;
 }
 
-/* The icon sits in a pill; for the active tab the pill is "surface" (like a selected option). */
-.icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 30px;
-  border-radius: var(--radius-pill);
-  transition: background-color 0.15s ease;
+.label {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent-s);
+  line-height: var(--line-height-accent-s);
+  text-transform: uppercase;
 }
 
-.label {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.15;
+.diary {
+  background: var(--color-eucalyptus);
+  color: var(--color-on-eucalyptus);
+}
+
+.scan {
+  background: var(--color-apricot);
+  color: var(--color-on-apricot);
+}
+
+.profile {
+  background: var(--color-lavender);
+  color: var(--color-on-lavender);
 }
 
 .active {
-  color: var(--color-text);
-}
-
-.active .icon {
-  background: var(--color-surface-muted);
-}
-
-.active .label {
   font-weight: var(--font-weight-semibold);
 }

@@ -12,10 +12,10 @@ export function AboutPage() {
 
   return (
     <section className={styles.page}>
-      <Link to="/profile" className={styles.back}>
+      <Link to="/profile/settings" className={styles.back}>
         {t('about.back')}
       </Link>
-      <h1>{t('about.title')}</h1>
+      <h1 className="display-l">{t('about.title')}</h1>
 
       <section className={styles.section}>
         <h2>{t('about.whatTitle')}</h2>

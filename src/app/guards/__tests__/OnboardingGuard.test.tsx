@@ -21,7 +21,7 @@ function renderAt(path: string, completed: boolean) {
 describe('OnboardingGuard', () => {
   it('lets the user in when onboarding is completed', async () => {
     renderAt('/', true);
-    expect(await screen.findByRole('heading', { name: t('nav.home') })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: t('diary.noProfile') })).toBeInTheDocument();
   });
 
   it('redirects to /onboarding when onboarding is not completed', async () => {

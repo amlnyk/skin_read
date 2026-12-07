@@ -29,8 +29,8 @@ function Digit({ position }: { position: number }) {
 
 type Props = { onDone: () => void };
 
-// Figma 01_analise, animated as a scanner: the digits roll like counters while a purple
-// beam sweeps over them, from 0 to 100. The profile itself is computed instantly on the device;
+// Figma 06 «Аналіз»: the title "Читаємо твою шкіру…" over a slowly turning faint swirl, and the
+// digits rolling like counters from 0 to 100. The profile itself is computed instantly on the device;
 // this is a short pause, not a real progress of a server job.
 export function AnalysisLoader({ onDone }: Props) {
   const [value, setValue] = useState(0);
@@ -61,12 +61,13 @@ export function AnalysisLoader({ onDone }: Props) {
   const full = value >= 99.5;
 
   return (
-    <Background variant="analysis" animated>
+    <Background variant="swirl" animated>
       <main className={styles.page}>
+        <h1 className={styles.title}>{t('test.analysing')}</h1>
         <div
           className={styles.meter}
           role="progressbar"
-          aria-label={t('test.analysing')}
+          aria-label={t('test.progressLabel')}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(value)}
@@ -78,7 +79,6 @@ export function AnalysisLoader({ onDone }: Props) {
             <Digit position={full ? 0 : tens} />
             <Digit position={full ? 0 : ones} />
             <span className={styles.unit}>{t('test.percentSign')}</span>
-            <span className={styles.beam} />
           </p>
         </div>
       </main>

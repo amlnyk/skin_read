@@ -1,6 +1,6 @@
-import type { ProductCategory, Routine, RoutineStep } from '@/types';
+import type { Frequency, ProductCategory, Routine, RoutineStep } from '@/types';
 
-// Editing is done with buttons, without drag and drop: every function returns a new routine.
+// Every edit returns a new routine; the screen moves steps by dragging or with the arrow keys.
 
 const renumber = (steps: RoutineStep[]): RoutineStep[] =>
   steps.map((step, order) => ({ ...step, order }));
@@ -56,4 +56,26 @@ export function addStep(routine: Routine, id: string, category: ProductCategory)
     frequency: 'as_needed',
   };
   return { ...routine, steps: renumber([...routine.steps, step]) };
+}
+
+/** Sets how often a step is used; the routine is returned as it was for an unknown step. */
+export function setStepFrequency(routine: Routine, stepId: string, frequency: Frequency): Routine {
+  if (!routine.steps.some((step) => step.id === stepId)) return routine;
+  return {
+    ...routine,
+    steps: routine.steps.map((step) => (step.id === stepId ? { ...step, frequency } : step)),
+  };
+}
+
+/** Moves a step to a new position (for dragging); out-of-range targets are clamped. */
+export function moveStepTo(routine: Routine, stepId: string, target: number): Routine {
+  const index = routine.steps.findIndex((step) => step.id === stepId);
+  if (index === -1) return routine;
+  const clamped = Math.max(0, Math.min(routine.steps.length - 1, target));
+  if (clamped === index) return routine;
+  const steps = [...routine.steps];
+  const [moved] = steps.splice(index, 1);
+  if (!moved) return routine;
+  steps.splice(clamped, 0, moved);
+  return { ...routine, steps: renumber(steps) };
 }

@@ -1,39 +1,24 @@
-/* Full-screen test (no tab bar). Figma: 393 wide; on larger screens the column is centred.
-   The page is exactly one screen high: the header and the question title stay at the top and
-   only the sheet with the answers scrolls. */
 .page {
   display: flex;
   flex-direction: column;
+  gap: var(--space-5);
   width: 100%;
-  max-width: 480px;
-  height: 100dvh;
+  max-width: var(--content-width);
+  min-height: 100dvh;
   margin: 0 auto;
-  overflow: hidden;
-}
-
-/* Back button, progress (182 wide) and counter, 54 from the top of the frame. */
-.header {
-  flex: none;
-  display: grid;
-  grid-template-columns: var(--tap-target) 1fr var(--tap-target);
-  align-items: center;
-  gap: var(--space-3);
-  padding: calc(var(--space-3) + env(safe-area-inset-top)) var(--space-page) 0;
-  padding-top: max(54px, calc(var(--space-3) + env(safe-area-inset-top)));
+  padding: max(var(--space-6), calc(var(--space-4) + env(safe-area-inset-top))) var(--space-page)
+    calc(var(--space-5) + env(safe-area-inset-bottom));
 }
 
 .progress {
-  justify-self: center;
-  width: 100%;
-  max-width: var(--progress-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-.counter {
-  justify-self: end;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.empty {
-  padding: var(--space-6) var(--space-page);
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
 }

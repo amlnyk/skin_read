@@ -82,3 +82,8 @@ export const DEFAULT_JOURNAL_CONFIG: JournalConfig = {
   minIntensity: JOURNAL_MIN_INTENSITY,
   snoozeDays: JOURNAL_SNOOZE_DAYS,
 };
+
+// The diary «Сьогодні» (design «Ранковий туман»). A tuning value, not a medical rule.
+
+/** From this local hour on the diary opens on the evening routine; before it, on the morning. */
+export const DIARY_EVENING_FROM_HOUR = 15;

@@ -1,0 +1,23 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: var(--border-width) solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--font-size-text-m);
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.label {
+  flex: 1;
+}
