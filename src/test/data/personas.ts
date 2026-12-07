@@ -166,5 +166,6 @@ export function profileContent({
     productCategories: [],
     routineSteps: [],
     observationTemplates: [],
+    chipCategories: [],
   };
 }

@@ -35,7 +35,7 @@ export type ProfileSummary = {
   restrictions: string[];
   lookFor: string[];
   avoid: string[];
-  /** The same chips split by what they are for, each one shown once. */
+  /** The same chips split by what the components do, each one shown once. */
   lookForGroups: ChipGroup[];
   avoidGroups: ChipGroup[];
   priorityKey: MessageKey;
@@ -67,37 +67,32 @@ export function summarizeProfile(
     analysis.minorMode,
   );
   const avoid = avoidChips(restrictions, recommendations);
-  const blocks = analysis.textBlocks.map((block) => ({
-    title:
-      block.kind === 'skin_type'
-        ? typeLabel(bundle, block.key)
-        : (conditionName(bundle, block.key) ?? t('common.contentPending')),
-    records: recommendationsFor([block], bundle.recommendations),
-  }));
-  // every chip goes to the first group that names it
-  const group = (all: string[], sources: ChipGroup[]): ChipGroup[] => {
-    const left = new Set(all);
-    return sources.flatMap(({ title, labels }) => {
-      const own = all.filter((label) => left.has(label) && labels.includes(label));
-      own.forEach((label) => left.delete(label));
-      return own.length > 0 ? [{ title, labels: own }] : [];
-    });
+  // split by what the components do (content); a label without a category goes to "other"
+  const group = (labels: string[], list: 'look_for' | 'avoid'): ChipGroup[] => {
+    const left = new Set(labels);
+    const groups = bundle.chipCategories
+      .filter((category) => category.list === list)
+      .flatMap((category) => {
+        const own = labels.filter((label) => left.has(label) && category.labels.includes(label));
+        own.forEach((label) => left.delete(label));
+        return own.length > 0 ? [{ title: category.title, labels: own }] : [];
+      });
+    return left.size > 0
+      ? [...groups, { title: t('profile.otherGroup'), labels: [...left] }]
+      : groups;
   };
   return {
-    lookForGroups: group(
-      lookFor,
-      blocks.map(({ title, records }) => ({
-        title,
-        labels: records.flatMap((item) => item.lookFor.map((chip) => chip.label)),
-      })),
-    ),
-    avoidGroups: group(avoid, [
-      { title: t('profile.ownLimits'), labels: restrictions },
-      ...blocks.map(({ title, records }) => ({
-        title,
-        labels: records.flatMap((item) => item.avoid),
-      })),
-    ]),
+    lookForGroups: group(lookFor, 'look_for'),
+    avoidGroups: [
+      // the person's own limits come first, whatever kind they are
+      ...(restrictions.length > 0
+        ? [{ title: t('profile.ownLimits'), labels: avoid.filter((l) => restrictions.includes(l)) }]
+        : []),
+      ...group(
+        avoid.filter((label) => !restrictions.includes(label)),
+        'avoid',
+      ),
+    ],
     typeName: typeLabel(bundle, profile.baseType),
     conditions: shownConditions(profile.conditions).map((id) => ({
       id,

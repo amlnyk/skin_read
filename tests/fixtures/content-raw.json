@@ -122,5 +122,8 @@
   },
   "observation-templates.json": {
     "items": []
+  },
+  "chip-categories.json": {
+    "items": []
   }
 }

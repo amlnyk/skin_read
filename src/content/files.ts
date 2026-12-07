@@ -1,4 +1,5 @@
 import {
+  chipCategorySchema,
   conditionInfoSchema,
   disclaimerSchema,
   ingredientGroupSchema,
@@ -31,6 +32,7 @@ export const CONTENT_FILES = [
     key: 'observationTemplates',
     schema: observationTemplateSchema,
   },
+  { file: 'chip-categories.json', key: 'chipCategories', schema: chipCategorySchema },
 ] as const satisfies readonly { file: string; key: keyof ContentBundle; schema: unknown }[];
 
 // Files with a single record (not a container). Counted by the audit, not part of the bundle.

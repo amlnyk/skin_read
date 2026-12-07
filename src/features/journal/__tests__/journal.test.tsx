@@ -57,14 +57,16 @@ describe('«Сьогодні»', () => {
     expect(screen.getByRole('checkbox', { name: t('category.sunscreen') })).not.toBeChecked();
   });
 
-  it('saves a mark at once, without a save button, and takes it back on a second tap', async () => {
+  it('saves a mark at once, without pressing save, and takes it back on a second tap', async () => {
     const { store } = openToday();
     const box = await screen.findByRole('checkbox', { name: t('category.cleanser') });
     fireEvent.click(box);
     expect(store.getState().routineLog).toEqual([
       { date: TODAY, slot: 'am', doneStepIds: ['am-1'] },
     ]);
-    expect(screen.queryByRole('button', { name: /зберегти/i })).toBeNull();
+    // the button only confirms what is already written down
+    fireEvent.click(screen.getByRole('button', { name: t('diary.skinSave') }));
+    expect(screen.getByRole('button', { name: t('diary.skinSaved') })).toBeInTheDocument();
     fireEvent.click(box);
     expect(store.getState().routineLog[0]?.doneStepIds).toEqual([]);
   });

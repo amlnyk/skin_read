@@ -298,6 +298,7 @@ export const uk = {
     empty: 'Тест ще готується.',
   },
   profile: {
+    otherGroup: 'Інше',
     ownLimits: 'Твої обмеження',
     eyebrow: 'Твій профіль',
     resultHeading: 'Ось що ми прочитали',

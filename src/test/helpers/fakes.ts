@@ -66,6 +66,7 @@ export function createEmptyBundle(): ContentBundle {
     productCategories: [],
     routineSteps: [],
     observationTemplates: [],
+    chipCategories: [],
   };
 }
 

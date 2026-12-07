@@ -216,6 +216,14 @@ export const disclaimerSchema = z.object({
 });
 export type Disclaimer = z.infer<typeof disclaimerSchema>;
 
+// ---- Groups of the "look for" / "avoid" labels, by what the components do ----
+export const chipCategorySchema = z.object({
+  ...contentMetaShape,
+  list: z.enum(['look_for', 'avoid']),
+  title: z.string().min(1).max(LIMITS.name),
+  labels: z.array(z.string().min(1).max(LIMITS.name)),
+});
+
 // ---- Containers and the loaded bundle ----
 export const contentBundleSchema = z.object({
   questionnaire: z.array(questionSchema),
@@ -229,5 +237,6 @@ export const contentBundleSchema = z.object({
   productCategories: z.array(productCategoryInfoSchema),
   routineSteps: z.array(routineStepInfoSchema),
   observationTemplates: z.array(observationTemplateSchema),
+  chipCategories: z.array(chipCategorySchema),
 });
 export type ContentBundle = z.infer<typeof contentBundleSchema>;

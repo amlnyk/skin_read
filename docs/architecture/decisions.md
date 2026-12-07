@@ -1376,5 +1376,5 @@ WeekStrip, зв'язка зі щоденником), що зачіпає лог�
 ## 2026-12-07: step explanations, grouped chips, folded skin card
 
 - Author asked to take step explanations from the internet: product-categories.json now has draft texts with source links (some sources are media quoting dermatologists; they need a cosmetologist's review).
-- Result chips are grouped by the skin type / state that named them (data only, no new classification).
+- Result chips were grouped by type/state; the author then chose grouping by what the components do (chip-categories.json, draft, needs a cosmetologist).
 - "How is your skin" on the diary of today is closed by default and can be folded.

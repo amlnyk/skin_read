@@ -28,5 +28,6 @@ export function applyContentPolicy(bundle: ContentBundle, policy: ContentPolicy)
     productCategories: visible(bundle.productCategories, policy),
     routineSteps: visible(bundle.routineSteps, policy),
     observationTemplates: visible(bundle.observationTemplates, policy),
+    chipCategories: visible(bundle.chipCategories, policy),
   };
 }

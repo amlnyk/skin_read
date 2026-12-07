@@ -5,7 +5,7 @@ import styles from './ProfileCard.module.css';
 type Props = { title: string; tone: Tone; groups: readonly ChipGroup[]; tagTone?: TagTone };
 
 // "Шукай у складі" and "Поки уникай": a card with a colored bar; the labels are split by what
-// they are for (the skin type, a state, the person's own limits).
+// the components do; the person's own limits stand first.
 export function ChipsCard({ title, tone, groups, tagTone = 'outline' }: Props) {
   if (groups.length === 0) return null;
   return (
