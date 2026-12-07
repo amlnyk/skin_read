@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useBack } from '@/lib/useBack';
 import { t } from '@/i18n';
 import { useAppStore } from '@/store';
@@ -16,8 +16,12 @@ const SIGN_IN_DELAY_MS = 700;
 export function LoginPage() {
   const navigate = useNavigate();
   const completed = useAppStore((state) => state.onboarding.completed);
-  const goBack = useBack(completed ? '/profile' : '/onboarding');
+  const back = useBack(completed ? '/profile' : '/onboarding');
   const hasProfile = useAppStore((state) => state.profile !== null);
+  // Set by the offer after the test: where the person was going.
+  const next = (useLocation().state as { next?: string } | null)?.next;
+  const goBack = next ? () => navigate(next, { replace: true }) : back;
+  const after = next ?? (hasProfile ? '/' : '/test');
   const setOnboarding = useAppStore((state) => state.actions.onboarding.set);
   const complete = useAppStore((state) => state.actions.onboarding.complete);
   const [email, setEmail] = useState('');
@@ -47,13 +51,13 @@ export function LoginPage() {
     setBusy(true);
     timer.current = window.setTimeout(() => {
       setOnboarding({ completed: true, accountEmail: email.trim() });
-      navigate(hasProfile ? '/' : '/test', { replace: true });
+      navigate(after, { replace: true });
     }, SIGN_IN_DELAY_MS);
   };
 
   const continueAsGuest = () => {
     complete();
-    navigate(hasProfile ? '/' : '/test', { replace: true });
+    navigate(after, { replace: true });
   };
 
   return (

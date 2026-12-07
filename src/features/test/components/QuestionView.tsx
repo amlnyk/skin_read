@@ -22,7 +22,7 @@ function topicOf(questionId: string): string | null {
 }
 
 // Draws any question from its data: nothing here depends on a particular question.
-// Layout from Figma 03 and 04: the topic plate, the big title, the hint, numbered options.
+// Layout from Figma 03 and 04: the topic plate, the big title, the hint, the options.
 export function QuestionView({ question, answers, onSelect, onOtherText, onText }: Props) {
   const answer = answers[question.id];
   const selected = selectedOptionIds(answer);
@@ -69,7 +69,7 @@ export function QuestionView({ question, answers, onSelect, onOtherText, onText 
             {hint}
           </p>
           <div className={styles.options}>
-            {getVisibleOptions(question, answers).map((option, index) => {
+            {getVisibleOptions(question, answers).map((option) => {
               const isSelected = selected.includes(option.id);
               const text = answers[otherTextKey(question.id, option.id)];
               return (
@@ -78,7 +78,6 @@ export function QuestionView({ question, answers, onSelect, onOtherText, onText 
                     kind={kind}
                     name={question.id}
                     value={option.id}
-                    number={index + 1}
                     label={option.label ?? t('common.contentPending')}
                     description={option.description ?? undefined}
                     selected={isSelected}

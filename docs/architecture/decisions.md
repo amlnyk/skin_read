@@ -1353,3 +1353,10 @@ WeekStrip, зв'язка зі щоденником), що зачіпає лог�
   "Update the profile" in the journal take them from the saved test draft.
 - Content texts of the author are `draft`; concentrations (niacinamide 5%, BHA 0.5-2%, azelaic
   10-20%, SPF 50) are copied verbatim and wait for the cosmetologist.
+
+## 2026-12-07: рішення авторки щодо тесту, меню й акаунта
+
+- Варіант «Вагітність або плануєш вагітність» не показується, якщо обрано стать «чоловік».
+- Варіанти відповідей у тесті без нумерації.
+- Активна вкладка меню в усіх розділах темно-синя (ink).
+- Після тесту людині без акаунта пропонується його створити (акаунт локальний, сервера немає); «Пізніше» не блокує.

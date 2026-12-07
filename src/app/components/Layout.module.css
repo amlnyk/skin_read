@@ -63,21 +63,9 @@
   text-transform: uppercase;
 }
 
-.diary {
-  background: var(--color-eucalyptus);
-  color: var(--color-ink);
-}
-
-.scan {
-  background: var(--color-apricot);
-  color: var(--color-on-apricot);
-}
-
-.profile {
-  background: var(--color-lavender);
-  color: var(--color-on-lavender);
-}
-
+/* The active tab is ink in every section (author's rule, 2026-12-07). */
 .active {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
   font-weight: var(--font-weight-semibold);
 }

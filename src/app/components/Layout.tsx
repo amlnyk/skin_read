@@ -8,7 +8,7 @@ import styles from './Layout.module.css';
 type Section = 'diary' | 'scan' | 'profile';
 type Tab = { to: string; labelKey: MessageKey; icon: IconName; section: Section };
 
-// Three tabs (Figma "Таб-бар"): the active tab takes the color of its section.
+// Three tabs (Figma "Таб-бар"): the active tab is filled with ink.
 const tabs: readonly Tab[] = [
   { to: '/', labelKey: 'nav.home', icon: 'diary', section: 'diary' },
   { to: '/scan', labelKey: 'nav.scan', icon: 'scan', section: 'scan' },
@@ -44,11 +44,7 @@ export function Layout() {
                 <Link
                   to={tab.to}
                   aria-current={isActive ? 'page' : undefined}
-                  className={
-                    isActive
-                      ? `${styles.link} ${styles.active} ${styles[tab.section]}`
-                      : styles.link
-                  }
+                  className={isActive ? `${styles.link} ${styles.active}` : styles.link}
                 >
                   <Icon name={tab.icon} size={22} />
                   <span className={styles.label}>{t(tab.labelKey)}</span>

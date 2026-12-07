@@ -943,7 +943,7 @@
           "exclusive": false,
           "proposed": false,
           "hasText": false,
-          "showIf": null
+          "showIf": { "questionId": "q6_sex", "noneOf": ["male"] }
         },
         {
           "id": "other_limits",
