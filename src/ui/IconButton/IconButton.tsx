@@ -7,7 +7,8 @@ type Props = {
   label: string;
   onClick: () => void;
   /** "filled" is the ink circle (camera shutter, close on a colored sheet). */
-  variant?: 'outline' | 'filled';
+  /** "plain" has no ring (the month arrows of the calendar). */
+  variant?: 'outline' | 'filled' | 'plain';
 };
 
 // A round 44 px button with a 2 px ink ring and a line icon (back, calendar, edit, close).

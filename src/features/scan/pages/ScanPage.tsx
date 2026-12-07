@@ -3,7 +3,7 @@ import { t } from '@/i18n';
 import { setScanTarget, useScanTarget } from '@/lib/scanTarget';
 import { useServices } from '@/lib/services';
 import { useAppStore } from '@/store';
-import { ActionCard, Button, EmptyState, IconButton, Pattern } from '@/ui';
+import { ActionCard, Button, EmptyState, IconButton } from '@/ui';
 import styles from '../styles/scan.module.css';
 
 // Figma 14 «Сканер»: the entrance. Pasting the composition always works; the label photo is
@@ -26,7 +26,6 @@ export function ScanPage() {
       </div>
       <h1 className={styles.hero}>{t('scan.heroTitle')}</h1>
       <p className={styles.text}>{t('scan.heroText')}</p>
-      <Pattern kind="checker" />
 
       {target ? (
         <div role="status">

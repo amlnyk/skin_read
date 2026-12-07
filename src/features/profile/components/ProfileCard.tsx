@@ -1,11 +1,11 @@
 import { t } from '@/i18n';
-import { Card, Pattern, Tag } from '@/ui';
+import { Card, Tag } from '@/ui';
 import type { ProfileSummary } from '../utils/profileSummary';
 import styles from './ProfileCard.module.css';
 
 type Props = {
   summary: ProfileSummary;
-  /** "result": paper card with an ink bar and a checker strip; "profile": a lavender card. */
+  /** "result": paper card with an ink bar; "profile": a lavender card. */
   look: 'result' | 'profile';
   /** The bar title (result) or the small line on top (profile). */
   heading: string;
@@ -69,9 +69,6 @@ export function ProfileCard({ summary, look, heading }: Props) {
   return (
     <Card title={heading} tone="ink">
       {body}
-      <div className={styles.checker}>
-        <Pattern kind="checker" />
-      </div>
     </Card>
   );
 }

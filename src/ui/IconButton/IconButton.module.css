@@ -19,3 +19,9 @@
   background: var(--color-ink);
   color: var(--color-on-ink);
 }
+
+.plain {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-ink);
+}

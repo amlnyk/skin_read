@@ -280,6 +280,7 @@ function ResultView({ scan }: { scan: ScanResult }) {
             {t('scan.saved')}
           </p>
         ) : null}
+        <p className={styles.small}>{t('scan.actionsHint')}</p>
         <Button
           fullWidth
           onClick={() => setRoutineOpen(true)}
@@ -288,7 +289,6 @@ function ResultView({ scan }: { scan: ScanResult }) {
           {t('scan.addToRoutine')}
         </Button>
         <SaveButton product={product} onSaved={() => setSaved(true)} />
-        <p className={styles.small}>{t('scan.actionsHint')}</p>
         <Button fullWidth variant="secondary" onClick={() => navigate('/scan/paste')}>
           {t('scan.checkAnother')}
         </Button>

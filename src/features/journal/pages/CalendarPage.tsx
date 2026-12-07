@@ -48,12 +48,14 @@ export function CalendarPage() {
       <div className={styles.monthNav}>
         <IconButton
           icon="back"
+          variant="plain"
           label={t('diary.prevMonth')}
           onClick={() => setMonth(shiftMonth(month, -1))}
         />
         <h1 className={`display-l ${styles.monthTitle}`}>{monthName(month.year, month.month)}</h1>
         <IconButton
           icon="next"
+          variant="plain"
           label={t('diary.nextMonth')}
           onClick={() => setMonth(shiftMonth(month, 1))}
         />

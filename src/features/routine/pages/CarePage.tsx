@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
-import { ActionCard, Button, EmptyState, Pattern } from '@/ui';
+import { ActionCard, Button, EmptyState } from '@/ui';
 import { useCare } from '../hooks/useCare';
 import styles from './CarePage.module.css';
 
@@ -32,7 +32,6 @@ export function CarePage() {
     <section className={styles.page}>
       <h1 className={styles.title}>{t('careStart.title')}</h1>
       <p className={styles.text}>{t('careStart.text')}</p>
-      <Pattern kind="checker" />
       <ActionCard
         tone="apricot"
         icon="scan"
