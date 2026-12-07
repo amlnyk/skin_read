@@ -71,7 +71,7 @@ export function ProfileSkinPage() {
 
   return (
     <>
-      <SkinDetails typeOnly profile={profile} analysis={analysis} bundle={bundle} onClose={goBack}>
+      <SkinDetails profile={profile} analysis={analysis} bundle={bundle} onClose={goBack}>
         <Card title={t('profile.answersTitle')} tone="lavender">
           <p className={styles.text}>
             {t('profile.updatedAt', {

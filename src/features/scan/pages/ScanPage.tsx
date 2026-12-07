@@ -28,8 +28,8 @@ export function ScanPage() {
       <p className={styles.text}>{t('scan.heroText')}</p>
 
       {target ? (
-        <div role="status">
-          <p className={styles.text}>
+        <div role="status" className={styles.target}>
+          <p className={styles.small}>
             {t('scan.targetText', {
               name: target.name,
               slot: t(target.slot === 'am' ? 'products.slotAm' : 'products.slotPm'),
@@ -63,16 +63,21 @@ export function ScanPage() {
         onClick={() => navigate('/scan/paste')}
       />
       {features.photoScan ? null : (
-        <p className="caps">{`${t('scan.photoLink')}: ${t('scan.photoSoon')}`}</p>
+        <p className={styles.note}>{`${t('scan.photoLink')}: ${t('scan.photoSoon')}`}</p>
       )}
 
       <nav className={styles.more} aria-label={t('scan.moreLabel')}>
-        <Button variant="text" onClick={() => navigate('/care/products')}>
-          {t('scan.myProducts')}
-        </Button>
-        <Button variant="text" onClick={() => navigate('/care/products/new')}>
-          {t('scan.manualLink')}
-        </Button>
+        <span className="caps">{t('scan.moreLabel')}</span>
+        <ActionCard
+          size="m"
+          title={t('scan.myProducts')}
+          onClick={() => navigate('/care/products')}
+        />
+        <ActionCard
+          size="m"
+          title={t('scan.manualLink')}
+          onClick={() => navigate('/care/products/new')}
+        />
       </nav>
     </section>
   );

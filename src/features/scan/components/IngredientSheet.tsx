@@ -7,8 +7,8 @@ type Props = {
   ingredient: Ingredient | null;
   /** The name as the label wrote it, for a component that has no card. */
   fallbackName: string;
-  /** The match word ("Точно", "Синонім"). */
-  matchLabel: string;
+  /** Said only when the match is not certain ("Можливий збіг"). */
+  matchLabel: string | null;
   /** The component is named in a personal warning of this check. */
   personal: boolean;
   onClose: () => void;
@@ -28,10 +28,11 @@ export function IngredientSheet({
   onClose,
 }: Props) {
   const title = ingredient?.inci ?? fallbackName;
+  // Each kind of information has its own card, so they do not read as one block of text.
   const rows = [
-    { label: t('scan.plainWhat'), value: ingredient?.plainWhat },
-    { label: t('scan.plainPurpose'), value: ingredient?.purpose },
-    { label: t('scan.plainCaution'), value: ingredient?.plainCaution },
+    { label: t('scan.plainWhat'), value: ingredient?.plainWhat, tone: 'ink' as const },
+    { label: t('scan.plainPurpose'), value: ingredient?.purpose, tone: 'lavender' as const },
+    { label: t('scan.plainCaution'), value: ingredient?.plainCaution, tone: 'apricot' as const },
   ];
   const nothing = rows.every((row) => !filled(row.value));
 
@@ -47,30 +48,29 @@ export function IngredientSheet({
         </Button>
       }
     >
-      <span>
-        <Tag>{matchLabel}</Tag>
-      </span>
+      {matchLabel ? (
+        <span>
+          <Tag>{matchLabel}</Tag>
+        </span>
+      ) : null}
       {filled(ingredient?.nameUk) ? <p className={styles.text}>{ingredient.nameUk}</p> : null}
-      <Card title={t('scan.whatCard')} tone="ink">
-        {nothing ? (
+      {nothing ? (
+        <Card title={t('scan.whatCard')} tone="ink">
           <div className={styles.pending}>
             <p className={styles.pendingTitle}>{t('scan.plainPending')}</p>
             <span className={styles.skeleton} aria-hidden="true" />
             <span className={`${styles.skeleton} ${styles.short}`} aria-hidden="true" />
           </div>
-        ) : (
-          <dl className={styles.definitions}>
-            {rows.map((row) =>
-              filled(row.value) ? (
-                <div key={row.label}>
-                  <dt className="caps">{row.label}</dt>
-                  <dd>{row.value}</dd>
-                </div>
-              ) : null,
-            )}
-          </dl>
-        )}
-      </Card>
+        </Card>
+      ) : (
+        rows.map((row) =>
+          filled(row.value) ? (
+            <Card key={row.label} title={row.label} tone={row.tone}>
+              <p className={styles.text}>{row.value}</p>
+            </Card>
+          ) : null,
+        )
+      )}
       <Card title={t('scan.forYouCard')} tone={personal ? 'apricot' : 'eucalyptus'}>
         <p className={styles.text}>{personal ? t('scan.forYouPersonal') : t('scan.forYouNone')}</p>
       </Card>

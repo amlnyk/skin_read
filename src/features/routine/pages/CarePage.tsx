@@ -32,30 +32,32 @@ export function CarePage() {
     <section className={styles.page}>
       <h1 className={styles.title}>{t('careStart.title')}</h1>
       <p className={styles.text}>{t('careStart.text')}</p>
-      <ActionCard
-        tone="apricot"
-        icon="scan"
-        title={t('careStart.have')}
-        text={t('careStart.haveText')}
-        onClick={() => {
-          care.build('partial', []);
-          navigate('/scan');
-        }}
-      />
-      <ActionCard
-        tone="eucalyptus"
-        icon="cal"
-        title={t('careStart.none')}
-        text={t('careStart.noneText')}
-        onClick={() => {
-          care.build('none', []);
-          navigate('/');
-        }}
-      />
-      <div className={styles.skip}>
-        <Button fullWidth variant="secondary" onClick={() => navigate('/')}>
-          {t('careStart.skip')}
-        </Button>
+      <div className={styles.choices}>
+        <ActionCard
+          tone="apricot"
+          icon="scan"
+          title={t('careStart.have')}
+          text={t('careStart.haveText')}
+          onClick={() => {
+            care.build('partial', []);
+            navigate('/scan');
+          }}
+        />
+        <ActionCard
+          tone="eucalyptus"
+          icon="cal"
+          title={t('careStart.none')}
+          text={t('careStart.noneText')}
+          onClick={() => {
+            care.build('none', []);
+            navigate('/');
+          }}
+        />
+        <div className={styles.skip}>
+          <Button fullWidth variant="secondary" onClick={() => navigate('/')}>
+            {t('careStart.skip')}
+          </Button>
+        </div>
       </div>
     </section>
   );

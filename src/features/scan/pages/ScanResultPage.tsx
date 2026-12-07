@@ -115,9 +115,12 @@ function ResultView({ scan }: { scan: ScanResult }) {
     ...of('duplicate_active'),
     ...of('preference_mismatch'),
   ];
+  // An exact name or a known synonym needs no mark; only a guessed one is called out.
   const matchOf = (id: string) => {
     const item = product.ingredients.find((entry) => entry.ingredientId === id);
-    return item ? t(`scan.match.${howKey(item.matchType, item.confirmed)}`) : t('scan.match.exact');
+    return item?.matchType === 'fuzzy'
+      ? t(`scan.match.${howKey(item.matchType, item.confirmed)}`)
+      : null;
   };
 
   return (
@@ -217,7 +220,7 @@ function ResultView({ scan }: { scan: ScanResult }) {
                       </span>
                     ) : null}
                   </span>
-                  <Tag>{matchOf(id)}</Tag>
+                  {matchOf(id) ? <Tag>{matchOf(id)}</Tag> : null}
                   <Icon name="next" size={20} />
                 </button>
               </li>
