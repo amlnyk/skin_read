@@ -34,6 +34,8 @@ export const uk = {
     whatStep: 'Що це за крок',
     yourProduct: 'Твій засіб',
     noProduct: 'Засобу ще немає',
+    skinSave: 'Зберегти',
+    skinSaved: 'Збережено',
     scanOther: 'Сканувати інший',
     removeProduct: 'Прибрати засіб з кроку',
     scanProduct: 'Сканувати засіб',

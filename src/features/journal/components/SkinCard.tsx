@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { t } from '@/i18n';
 import { SYMPTOM_KEYS, type JournalFieldVisibility, type SymptomKey } from '@/logic/journal';
 import type { Feeling, JournalCyclePeriod, JournalEntry } from '@/types';
-import { Card, Field, Pill } from '@/ui';
+import { Button, Card, Field, Pill } from '@/ui';
 import type { EntryPatch } from '../hooks/useDiary';
 import styles from './diary.module.css';
 
@@ -26,11 +27,17 @@ type Props = {
 };
 
 // «Як шкіра сьогодні?» (Figma 09 вечір): how the skin feels, what was noticed and a short note.
-// Every tap is saved at once. The cycle and shaving fields appear only when they are switched on
+// Every tap is saved at once; the button at the bottom confirms it for the person.
+// The cycle and shaving fields appear only when they are switched on
 // for this person; nothing here depends on sex.
 export function SkinCard({ date, entry, visibility, onChange }: Props) {
   const symptoms = entry?.symptoms ?? {};
   const isMarked = (key: SymptomKey) => (symptoms[key] ?? 0) > 0;
+
+  // "saved" lasts until something on the card changes
+  const snapshot = entry ? JSON.stringify(entry) : null;
+  const [confirmed, setConfirmed] = useState<string | null>(null);
+  const saved = snapshot !== null && confirmed === snapshot;
 
   const toggleSymptom = (key: SymptomKey) => {
     const next = { ...symptoms };
@@ -122,6 +129,15 @@ export function SkinCard({ date, entry, visibility, onChange }: Props) {
         rows={2}
         onChange={(note) => onChange({ note })}
       />
+      <Button
+        fullWidth
+        variant={saved ? 'secondary' : 'primary'}
+        {...(saved ? { icon: 'check' as const } : {})}
+        disabled={snapshot === null}
+        onClick={() => setConfirmed(snapshot)}
+      >
+        {saved ? t('diary.skinSaved') : t('diary.skinSave')}
+      </Button>
     </Card>
   );
 }
