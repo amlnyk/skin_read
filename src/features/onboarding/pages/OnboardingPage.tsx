@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { t, type MessageKey } from '@/i18n';
 import { useAppStore } from '@/store';
 import { Button, Logo, SectionBar } from '@/ui';
@@ -15,6 +15,11 @@ const FEATURES: ReadonlyArray<{ tone: string; title: MessageKey; text: MessageKe
 export function OnboardingPage() {
   const navigate = useNavigate();
   const complete = useAppStore((state) => state.actions.onboarding.complete);
+  const completed = useAppStore((state) => state.onboarding.completed);
+  const hasProfile = useAppStore((state) => state.profile !== null);
+
+  // Someone who already has a profile has nothing to do on the greeting (a saved link, a reload).
+  if (completed && hasProfile) return <Navigate to="/" replace />;
 
   const start = () => {
     complete();

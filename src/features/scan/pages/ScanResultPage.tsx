@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useBack } from '@/lib/useBack';
 import { disclaimer } from '@/content';
 import { t } from '@/i18n';
 import { usePhoto, useServices } from '@/lib/services';
@@ -38,17 +39,24 @@ const WHY_TONE: Record<ScanResult['status'], Tone> = {
   insufficient_info: 'lavender',
 };
 
+// Back from a result: a fresh check goes to the scanner (the paste/review steps are done), an
+// old one opened from the history or a product returns to where the person came from.
+function useResultBack(): () => void {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const fresh = (location.state as { fresh?: boolean } | null)?.fresh === true;
+  const back = useBack('/scan');
+  return fresh ? () => navigate('/scan', { replace: true }) : back;
+}
+
 export function ScanResultPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const goBack = useResultBack();
   const scan = useAppStore((state) => state.scans.find((entry) => entry.id === id));
   if (!scan) {
     return (
       <section className={styles.page}>
-        <Header
-          back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
-          label={t('scan.resultLabel')}
-        />
+        <Header back={{ onClick: goBack, label: t('scan.back') }} label={t('scan.resultLabel')} />
         <EmptyState title={t('scan.notFound')} />
       </section>
     );
@@ -62,6 +70,7 @@ function ResultView({ scan }: { scan: ScanResult }) {
   const { content } = useServices();
   const bundle = content.bundle;
   const navigate = useNavigate();
+  const goBack = useResultBack();
   const profile = useAppStore((state) => state.profile);
   const products = useAppStore((state) => state.products);
   const { check } = useChecks();
@@ -112,10 +121,7 @@ function ResultView({ scan }: { scan: ScanResult }) {
 
   return (
     <section className={styles.page}>
-      <Header
-        back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
-        label={t('scan.resultLabel')}
-      />
+      <Header back={{ onClick: goBack, label: t('scan.back') }} label={t('scan.resultLabel')} />
       <span className="caps">
         {`${t(`category.${product.category}`)} · ${shortDay(scan.checkedAt)}`}
       </span>
@@ -281,6 +287,7 @@ function ResultView({ scan }: { scan: ScanResult }) {
           {t('scan.addToRoutine')}
         </Button>
         <SaveButton product={product} onSaved={() => setSaved(true)} />
+        <p className={styles.small}>{t('scan.actionsHint')}</p>
         <Button fullWidth variant="secondary" onClick={() => navigate('/scan/paste')}>
           {t('scan.checkAnother')}
         </Button>
@@ -290,7 +297,11 @@ function ResultView({ scan }: { scan: ScanResult }) {
       </section>
 
       {routineOpen ? (
-        <RoutineSheet product={product} onClose={() => setRoutineOpen(false)} />
+        <RoutineSheet
+          product={product}
+          risky={scan.status === 'personal_warnings'}
+          onClose={() => setRoutineOpen(false)}
+        />
       ) : null}
       {openIngredient ? (
         <IngredientSheet
@@ -360,15 +371,29 @@ function SaveButton({ product, onSaved }: { product: Product; onSaved: () => voi
 
 // Figma 21 «Додати в рутину»: morning or evening and how often. The logic decides which step
 // the product fills; nothing else in the routine changes.
-function RoutineSheet({ product, onClose }: { product: Product; onClose: () => void }) {
+function RoutineSheet({
+  product,
+  risky,
+  onClose,
+}: {
+  product: Product;
+  /** The check found personal warnings: ask once more before adding. */
+  risky: boolean;
+  onClose: () => void;
+}) {
   const { ids } = useServices();
   const store = useAppStoreApi();
   const save = useSaveProduct();
   const [slot, setSlot] = useState<Slot>('pm');
   const [frequency, setFrequency] = useState<Frequency>('daily');
   const [message, setMessage] = useState<'done' | 'cannot' | 'none' | null>(null);
+  const [confirming, setConfirming] = useState(false);
 
   const add = () => {
+    if (risky && !confirming) {
+      setConfirming(true);
+      return;
+    }
     const { routine, actions } = store.getState();
     const target = routine.find((entry) => entry.slot === slot);
     if (!target) {
@@ -394,12 +419,20 @@ function RoutineSheet({ product, onClose }: { product: Product; onClose: () => v
       closeLabel={t('scan.cancel')}
       footer={
         <>
-          <Button fullWidth onClick={add} disabled={message === 'done'}>
-            {t('scan.routineAdd')}
-          </Button>
-          <Button fullWidth variant="text" onClick={onClose}>
-            {t('products.cancel')}
-          </Button>
+          {message === 'done' ? (
+            <Button fullWidth onClick={onClose}>
+              {t('scan.routineDone')}
+            </Button>
+          ) : (
+            <>
+              <Button fullWidth onClick={add}>
+                {confirming ? t('scan.routineAddAnyway') : t('scan.routineAdd')}
+              </Button>
+              <Button fullWidth variant="text" onClick={onClose}>
+                {confirming ? t('scan.routineDontAdd') : t('products.cancel')}
+              </Button>
+            </>
+          )}
         </>
       }
     >
@@ -429,6 +462,12 @@ function RoutineSheet({ product, onClose }: { product: Product; onClose: () => v
           />
         ))}
       </div>
+      {confirming && message === null ? (
+        <div role="alert">
+          <strong>{t('scan.routineWarnTitle')}</strong>
+          <p>{t('scan.routineWarnText')}</p>
+        </div>
+      ) : null}
       {message === 'done' ? (
         <p className="caps" role="status">
           {t('scan.routineAdded')}

@@ -5,6 +5,7 @@ import { useServices } from '@/lib/services';
 import { prepareComposition } from '@/logic/analyze';
 import { LIMITS } from '@/schemas';
 import { Button, Card, Field, Header } from '@/ui';
+import { clearPasteDraft, getPasteDraft, setPasteDraft } from '../utils/pasteDraft';
 import styles from '../styles/scan.module.css';
 
 // Figma 17 «Вставити склад»: a text field in a card, the count of components and «Перевірити».
@@ -12,7 +13,11 @@ import styles from '../styles/scan.module.css';
 export function PastePage() {
   const navigate = useNavigate();
   const { content } = useServices();
-  const [text, setText] = useState('');
+  const [text, setText] = useState(getPasteDraft);
+  const update = (next: string) => {
+    setText(next);
+    setPasteDraft(next);
+  };
   const count = useMemo(
     () => (text.trim() === '' ? 0 : prepareComposition(text, content.bundle).ingredients.length),
     [text, content],
@@ -32,7 +37,7 @@ export function PastePage() {
           hideLabel
           rows={6}
           value={text}
-          onChange={setText}
+          onChange={update}
           maxLength={LIMITS.inciRaw}
         />
       </Card>
@@ -40,7 +45,14 @@ export function PastePage() {
         <span className="caps" aria-live="polite">
           {t('scan.pasteCount', { count })}
         </span>
-        <Button variant="text" onClick={() => setText('')} disabled={text === ''}>
+        <Button
+          variant="text"
+          onClick={() => {
+            update('');
+            clearPasteDraft();
+          }}
+          disabled={text === ''}
+        >
           {t('scan.pasteClear')}
         </Button>
       </div>

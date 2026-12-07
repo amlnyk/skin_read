@@ -1,5 +1,6 @@
 import { useId, useRef, type ReactNode } from 'react';
 import { IconButton } from '../IconButton';
+import { DismissOnBack } from '../hooks/DismissOnBack';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import styles from './Sheet.module.css';
 
@@ -33,6 +34,7 @@ export function Sheet({
 
   return (
     <div className={styles.root}>
+      <DismissOnBack onDismiss={onClose} />
       <button
         type="button"
         className={styles.backdrop}

@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { t } from '@/i18n';
+import { useBack } from '@/lib/useBack';
+import { useAppStore } from '@/store';
 import { Button, EmptyState, Header, ProgressBar } from '@/ui';
 import { AnalysisLoader, canAnimate } from '../components/AnalysisLoader';
 import { ContradictionDialog } from '../components/ContradictionDialog';
@@ -21,6 +23,10 @@ export function TestPage() {
   const only = params.get('only');
   const scope = useMemo(() => (only ? only.split(',').filter(Boolean) : null), [only]);
   const flow = useTestFlow(scope);
+  // With a saved profile the test was opened from inside the app (retake, «Змінити»): leave to
+  // the screen it was opened from. The very first test has nothing behind it: leave to the diary.
+  const hasProfile = useAppStore((state) => state.profile !== null);
+  const goBack = useBack(only ? '/profile' : '/');
 
   if (flow.finished) {
     // The analysis screen (Figma 06) is a short pause while the profile is put together.
@@ -32,7 +38,7 @@ export function TestPage() {
     );
   }
 
-  const exit = () => navigate(only ? '/profile' : '/', { replace: true });
+  const exit = () => (hasProfile ? goBack() : navigate('/', { replace: true }));
   const { current } = flow;
   if (!current) {
     return (

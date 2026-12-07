@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
+import { useBack } from '@/lib/useBack';
 import { t } from '@/i18n';
 import { isCalendarDay, slotProgress, SYMPTOM_KEYS } from '@/logic/journal';
 import { doneStepIds } from '@/logic/routine';
@@ -14,17 +15,14 @@ import styles from '../components/diary.module.css';
 // «Змінити запис» turns the same screen into the editable form; changes are saved at once.
 export function DayPage() {
   const { date = '' } = useParams();
-  const navigate = useNavigate();
+  const goBack = useBack('/calendar');
   const diary = useDiary();
   const [editing, setEditing] = useState(false);
 
   if (date === diary.today) return <Navigate to="/" replace />;
 
   const header = (
-    <Header
-      back={{ onClick: () => navigate('/calendar'), label: t('journal.back') }}
-      label={t('diary.dayLabel')}
-    />
+    <Header back={{ onClick: goBack, label: t('journal.back') }} label={t('diary.dayLabel')} />
   );
 
   if (!isCalendarDay(date) || date > diary.today) {

@@ -1,4 +1,5 @@
 import { useId, useRef, type ReactNode } from 'react';
+import { DismissOnBack } from '../hooks/DismissOnBack';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import styles from './Modal.module.css';
 
@@ -22,6 +23,7 @@ export function Modal({ title, children, actions, onClose, tone = 'lavender' }: 
 
   return (
     <div className={styles.backdrop}>
+      <DismissOnBack onDismiss={onClose} />
       <div
         ref={dialogRef}
         className={styles.dialog}

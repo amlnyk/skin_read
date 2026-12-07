@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useBack } from '@/lib/useBack';
 import { t } from '@/i18n';
 import { useAppStore } from '@/store';
 import { Button, Header, TextInput } from '@/ui';
@@ -14,6 +15,8 @@ const SIGN_IN_DELAY_MS = 700;
 // When real accounts arrive, only `signIn` changes; the screen stays the same.
 export function LoginPage() {
   const navigate = useNavigate();
+  const completed = useAppStore((state) => state.onboarding.completed);
+  const goBack = useBack(completed ? '/profile' : '/onboarding');
   const hasProfile = useAppStore((state) => state.profile !== null);
   const setOnboarding = useAppStore((state) => state.actions.onboarding.set);
   const complete = useAppStore((state) => state.actions.onboarding.complete);
@@ -55,10 +58,7 @@ export function LoginPage() {
 
   return (
     <main className={styles.page}>
-      <Header
-        back={{ onClick: () => navigate('/onboarding'), label: t('onboarding.back') }}
-        label={t('login.label')}
-      />
+      <Header back={{ onClick: goBack, label: t('onboarding.back') }} label={t('login.label')} />
       <h1 className={`${styles.hero} ${styles.title}`}>{t('login.title')}</h1>
       <p className={styles.subtitle}>{t('login.subtitle')}</p>
 

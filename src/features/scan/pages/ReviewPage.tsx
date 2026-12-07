@@ -15,6 +15,7 @@ import { productCategorySchema } from '@/schemas';
 import type { ParsedIngredient, Product, ProductCategory } from '@/types';
 import { Button, Card, Chip, CompositionEditor, EmptyState, Header, Select, TextInput } from '@/ui';
 import { useChecks } from '../hooks/useChecks';
+import { clearPasteDraft } from '../utils/pasteDraft';
 import styles from '../styles/scan.module.css';
 
 // Below this the photo is called unclear on the review screen. It is a prompt to look closer,
@@ -111,7 +112,8 @@ function Review({ input }: { input: ReviewInput }) {
     // the photo stays on the device only if the user ticked it; if it cannot be kept, the check
     // still goes on (the photo is a convenience, not part of the result)
     if (keepPhoto && input.photo) await photos.put(product.id, input.photo);
-    navigate(`/scan/result/${result.id}`);
+    clearPasteDraft();
+    navigate(`/scan/result/${result.id}`, { replace: true, state: { fresh: true } });
   };
 
   return (

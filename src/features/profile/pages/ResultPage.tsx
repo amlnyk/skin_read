@@ -5,7 +5,7 @@ import { t, type MessageKey } from '@/i18n';
 import { useServices } from '@/lib/services';
 import type { ProfileNote } from '@/logic/profile';
 import { QUESTION_IDS, SAFETY_MESSAGE_IDS, safetyNoteId } from '@/schemas';
-import { useAppStore } from '@/store';
+import { useAppStore, useAppStoreApi } from '@/store';
 import { ActionCard, Button, Card, DoctorBanner, MedicalDisclaimer } from '@/ui';
 import { ChipsCard } from '../components/ChipsCard';
 import { EmergencyScreen } from '../components/EmergencyScreen';
@@ -33,8 +33,11 @@ export function ResultPage() {
   const [acknowledged, setAcknowledged] = useState(false);
   const [details, setDetails] = useState(false);
   const careScenario = useAppStore((state) => state.careSetup.scenario);
+  const hasProfile = useAppStore((state) => state.profile !== null);
+  const store = useAppStoreApi();
+  const [leaving, setLeaving] = useState(false);
 
-  if (!built) return <Navigate to="/test" replace />;
+  if (!built) return leaving ? null : <Navigate to="/test" replace />;
 
   const { profile, analysis } = built;
   const bundle = content.bundle;
@@ -73,6 +76,13 @@ export function ResultPage() {
     confirm();
     // The first confirmed profile leads to the question about the care the user already has.
     navigate(careScenario === null ? '/care' : '/routine');
+  };
+
+  // Leaving without saving: the answers are dropped and the saved profile (if any) stays as it was.
+  const discard = () => {
+    setLeaving(true);
+    store.getState().actions.testDraft.clear();
+    navigate(hasProfile ? '/profile' : '/', { replace: true });
   };
 
   return (
@@ -130,6 +140,9 @@ export function ResultPage() {
         <MedicalDisclaimer text={disclaimer.text} />
         <Button fullWidth onClick={onNext}>
           {t('profile.nextRoutine')}
+        </Button>
+        <Button fullWidth variant="text" onClick={discard}>
+          {t('profile.discardResult')}
         </Button>
       </main>
     </div>

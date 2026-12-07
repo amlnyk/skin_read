@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { t, type MessageKey } from '@/i18n';
-import { Icon, LoadingState, type IconName } from '@/ui';
+import { Icon, LoadingState, StrayLayerExit, type IconName } from '@/ui';
 import { ErrorBoundary } from './ErrorBoundary';
 import styles from './Layout.module.css';
 
@@ -27,6 +27,7 @@ export function Layout() {
   const active = sectionOf(pathname);
   return (
     <div className={styles.shell}>
+      <StrayLayerExit />
       <main className={styles.main}>
         <ErrorBoundary>
           <Suspense fallback={<LoadingState label={t('common.loading')} />}>
