@@ -32,14 +32,19 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 160vmin;
-  max-width: 900px;
+  /* big enough for the rings to reach every corner while the swirl turns */
+  width: 190vmax;
   height: auto;
   fill: none;
   stroke: var(--color-decor);
-  stroke-width: 4;
+  stroke-width: 6px;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+/* the lines keep their thickness however large the swirl is drawn */
+.swirl path {
+  vector-effect: non-scaling-stroke;
 }
 
 .turning {

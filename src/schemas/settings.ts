@@ -19,6 +19,8 @@ export const settingsSchema = z.object({
     pm: reminderSchema,
     journal: reminderSchema,
   }),
+  // Our own question before the first photo from the gallery. Optional: older saves stay valid.
+  galleryAllowed: z.boolean().optional(),
   cycleTrackingVisible: z.boolean(),
   showShavingField: z.boolean(),
   // "Not now" on the banner "update the profile?": the banner stays hidden before this day

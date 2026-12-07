@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
 import { useServices } from '@/lib/services';
 import { compositionText } from '@/logic/analyze';
+import { attachProduct } from '@/logic/routine';
 import { frequencySchema, productCategorySchema, slotSchema } from '@/schemas';
 import { useAppStore, useAppStoreApi } from '@/store';
 import type {
@@ -80,7 +81,16 @@ export function AddProductPage() {
       return;
     }
     const product = build();
-    store.getState().actions.products.add(product);
+    const { actions, routine } = store.getState();
+    actions.products.add(product);
+    // With a time of day the product takes its step, so the diary shows it as chosen.
+    const target = routine.find((entry) => entry.slot === product.slot);
+    if (target) {
+      const frequency = product.frequency ?? 'daily';
+      actions.routine.update(target.id, {
+        steps: attachProduct(target, product, `user-${ids.next()}`, frequency).steps,
+      });
+    }
     navigate(then === 'check' ? `/scan/check/${product.id}` : `/care/products/${product.id}`);
   };
 

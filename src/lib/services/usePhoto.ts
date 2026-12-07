@@ -4,9 +4,14 @@ import { useServices } from './ServicesContext';
 /**
  * The photo of a product that was kept on this device (see PhotoStore), as an address an image
  * can show. `url` is null when there is no photo (or none can be read). The address is freed
- * when the screen goes away. `remove` deletes the photo from the device.
+ * when the screen goes away. `save` and `remove` write to and delete from the device.
  */
-export function usePhoto(productId: string): { url: string | null; remove: () => Promise<void> } {
+export function usePhoto(productId: string): {
+  url: string | null;
+  /** False when the device could not keep the photo. */
+  save: (photo: Blob) => Promise<boolean>;
+  remove: () => Promise<void>;
+} {
   const { photos } = useServices();
   const [url, setUrl] = useState<string | null>(null);
   const created = useRef<string | null>(null);
@@ -38,5 +43,17 @@ export function usePhoto(productId: string): { url: string | null; remove: () =>
     setUrl(null);
   }, [photos, productId, release]);
 
-  return { url, remove };
+  const save = useCallback(
+    async (photo: Blob) => {
+      const result = await photos.put(productId, photo);
+      if (!result.ok) return false;
+      release();
+      created.current = URL.createObjectURL(photo);
+      setUrl(created.current);
+      return true;
+    },
+    [photos, productId, release],
+  );
+
+  return { url, save, remove };
 }

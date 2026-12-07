@@ -29,7 +29,7 @@ function Digit({ position }: { position: number }) {
 
 type Props = { onDone: () => void };
 
-// Figma 06 «Аналіз»: the title "Читаємо твою шкіру…" over a slowly turning faint swirl, and the
+// Figma 06 «Аналіз»: a slowly turning faint swirl over the whole screen (the title is for screen readers only), and the
 // digits rolling like counters from 0 to 100. The profile itself is computed instantly on the device;
 // this is a short pause, not a real progress of a server job.
 export function AnalysisLoader({ onDone }: Props) {
@@ -63,7 +63,7 @@ export function AnalysisLoader({ onDone }: Props) {
   return (
     <Background variant="swirl" animated>
       <main className={styles.page}>
-        <h1 className={styles.title}>{t('test.analysing')}</h1>
+        <h1 className="visually-hidden">{t('test.analysing')}</h1>
         <div
           className={styles.meter}
           role="progressbar"

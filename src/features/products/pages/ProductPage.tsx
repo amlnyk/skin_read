@@ -2,11 +2,13 @@ import { useBack } from '@/lib/useBack';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { t } from '@/i18n';
-import { usePhoto, useServices } from '@/lib/services';
+import { useServices } from '@/lib/services';
 import { compositionText, ingredientName, markReaction, needsComposition } from '@/logic/analyze';
 import { useAppStore, useAppStoreApi } from '@/store';
 import type { DeclaredConcentration, ParsedIngredient, Product } from '@/types';
-import { Header, Button, Chip, Modal, PhotoPreview } from '@/ui';
+import { Header, Button, Card as Block, Chip, Modal, StatusStamp, Tag } from '@/ui';
+import { AddToRoutine } from '../components/AddToRoutine';
+import { ProductPhoto } from '../components/ProductPhoto';
 import { CompositionBuilder } from '../components/CompositionBuilder';
 import styles from '../styles/products.module.css';
 
@@ -40,7 +42,11 @@ function Card({ product }: { product: Product }) {
   const [done, setDone] = useState(false);
   const [draft, setDraft] = useState<ParsedIngredient[]>([]);
   const [declared, setDeclared] = useState<DeclaredConcentration[]>([]);
-  const photo = usePhoto(product.id);
+  const [adding, setAdding] = useState(false);
+  const scans = useAppStore((state) => state.scans);
+  const lastScan = scans
+    .filter((scan) => scan.productSnapshot.id === product.id)
+    .sort((a, b) => b.checkedAt.localeCompare(a.checkedAt))[0];
 
   const name = (id: string) => ingredientName(id, bundle.ingredients);
   const missing = needsComposition(product);
@@ -86,40 +92,43 @@ function Card({ product }: { product: Product }) {
   return (
     <section className={styles.page}>
       <Header back={{ onClick: goBack, label: t('common.back') }} />
+      <ProductPhoto productId={product.id} />
+      {product.brand ? <span className="caps">{product.brand}</span> : null}
+      <span className="caps">{t(`category.${product.category}`)}</span>
       <h1 className="display-l">{product.name}</h1>
-      {product.brand ? <p>{product.brand}</p> : null}
-      <p className={styles.hint}>{t(`category.${product.category}`)}</p>
       {missing ? <p className={styles.tag}>{t('products.needsComposition')}</p> : null}
-      {photo.url ? (
-        <PhotoPreview
-          src={photo.url}
-          alt={t('photo.alt')}
-          removeLabel={t('photo.remove')}
-          onRemove={() => void photo.remove()}
-        />
+      {lastScan ? (
+        <Link to={`/scan/result/${lastScan.id}`} className={styles.verdict}>
+          <StatusStamp status={lastScan.status} label={t(`scan.stamp.${lastScan.status}`)} />
+        </Link>
       ) : null}
 
-      <dl>
-        <dt>{t('products.sourceLabel')}</dt>
-        <dd>{t(`products.source.${product.compositionSource}`)}</dd>
-        <dt>{t('products.addedLabel')}</dt>
-        <dd>{dateOf(product.addedAt)}</dd>
-        {product.slot ? (
-          <>
-            <dt>{t('products.slotLabel')}</dt>
-            <dd>{product.slot === 'am' ? t('products.slotAm') : t('products.slotPm')}</dd>
-          </>
-        ) : null}
-        {product.frequency ? (
-          <>
-            <dt>{t('products.frequencyLabel')}</dt>
-            <dd>{t(`frequency.${product.frequency}`)}</dd>
-          </>
-        ) : null}
-      </dl>
+      <Block>
+        <dl className={styles.facts}>
+          <div className={styles.fact}>
+            <dt>{t('products.sourceLabel')}</dt>
+            <dd>{t(`products.source.${product.compositionSource}`)}</dd>
+          </div>
+          <div className={styles.fact}>
+            <dt>{t('products.addedLabel')}</dt>
+            <dd>{dateOf(product.addedAt)}</dd>
+          </div>
+          {product.slot ? (
+            <div className={styles.fact}>
+              <dt>{t('products.slotLabel')}</dt>
+              <dd>{product.slot === 'am' ? t('products.slotAm') : t('products.slotPm')}</dd>
+            </div>
+          ) : null}
+          {product.frequency ? (
+            <div className={styles.fact}>
+              <dt>{t('products.frequencyLabel')}</dt>
+              <dd>{t(`frequency.${product.frequency}`)}</dd>
+            </div>
+          ) : null}
+        </dl>
+      </Block>
 
-      <section className={styles.section} aria-label={t('products.compositionTitle')}>
-        <h2>{t('products.compositionTitle')}</h2>
+      <Block title={t('products.compositionTitle')} tone="ink">
         {missing ? (
           <>
             <p>{t('products.compositionUnknown')}</p>
@@ -139,14 +148,30 @@ function Card({ product }: { product: Product }) {
           </>
         ) : (
           <>
-            <ol>
-              {product.ingredients.map((item) => (
-                <li key={item.position}>
-                  {item.ingredientId ? name(item.ingredientId) : item.raw}
-                  {item.matchType === 'unknown' ? ` (${t('scan.how.unknown')})` : ''}
-                  {item.matchType === 'fuzzy' && !item.confirmed ? ` (${t('scan.how.fuzzy')})` : ''}
-                </li>
-              ))}
+            <ol className={styles.composition}>
+              {product.ingredients.map((item) => {
+                const info = bundle.ingredients.find((entry) => entry.id === item.ingredientId);
+                const title = item.ingredientId ? name(item.ingredientId) : item.raw;
+                const texts = [info?.plainWhat, info?.purpose, info?.plainCaution].filter(Boolean);
+                return (
+                  <li key={item.position}>
+                    {texts.length > 0 ? (
+                      <details>
+                        <summary>{title}</summary>
+                        {texts.map((text) => (
+                          <p key={text}>{text}</p>
+                        ))}
+                      </details>
+                    ) : (
+                      <span>{title}</span>
+                    )}
+                    {item.matchType === 'unknown' ? <Tag>{t('scan.how.unknown')}</Tag> : null}
+                    {item.matchType === 'fuzzy' && !item.confirmed ? (
+                      <Tag>{t('scan.how.fuzzy')}</Tag>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ol>
             <p className={styles.hint}>
               {(product.declaredConcentrations ?? []).length > 0
@@ -159,7 +184,7 @@ function Card({ product }: { product: Product }) {
             </p>
           </>
         )}
-      </section>
+      </Block>
 
       {product.userReactions.length > 0 ? (
         <section className={styles.section} aria-label={t('products.reactionsTitle')}>
@@ -184,7 +209,10 @@ function Card({ product }: { product: Product }) {
 
       <div className={styles.actions}>
         {!missing ? (
-          <Link to={`/scan/check/${product.id}`} className={styles.linkButton}>
+          <Button onClick={() => setAdding(true)}>{t('scan.addToRoutine')}</Button>
+        ) : null}
+        {!missing ? (
+          <Link to={`/scan/check/${product.id}`} className={styles.outline}>
             {t('products.check')}
           </Link>
         ) : null}
@@ -192,6 +220,14 @@ function Card({ product }: { product: Product }) {
           {t('products.reactionButton')}
         </Button>
       </div>
+
+      {adding ? (
+        <AddToRoutine
+          product={product}
+          risky={lastScan?.status === 'personal_warnings'}
+          onClose={() => setAdding(false)}
+        />
+      ) : null}
 
       {marking ? (
         <Modal

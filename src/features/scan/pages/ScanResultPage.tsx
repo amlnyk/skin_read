@@ -394,7 +394,7 @@ function RoutineSheet({
   const navigate = useNavigate();
   // Opened from a routine step: its time of day is preselected and "Done" returns to the diary.
   const [target] = useState(getScanTarget);
-  const [slot, setSlot] = useState<Slot>(target?.slot ?? 'pm');
+  const [slot, setSlot] = useState<Slot>(target?.slot ?? 'am');
   const [frequency, setFrequency] = useState<Frequency>('daily');
   const [message, setMessage] = useState<'done' | 'cannot' | 'none' | null>(null);
   const [confirming, setConfirming] = useState(false);
