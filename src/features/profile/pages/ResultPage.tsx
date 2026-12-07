@@ -122,8 +122,12 @@ export function ResultPage() {
           onClick={() => setDetails(true)}
         />
 
-        <ChipsCard title={t('profile.lookForTitle')} tone="eucalyptus" labels={summary.lookFor} />
-        <ChipsCard title={t('profile.avoidTitle')} tone="apricot" labels={summary.avoid} />
+        <ChipsCard
+          title={t('profile.lookForTitle')}
+          tone="eucalyptus"
+          groups={summary.lookForGroups}
+        />
+        <ChipsCard title={t('profile.avoidTitle')} tone="apricot" groups={summary.avoidGroups} />
 
         {analysis.restrictions.medicalNotes.length > 0 ? (
           <Card title={t('profile.medicalTitle')} tone="lavender">

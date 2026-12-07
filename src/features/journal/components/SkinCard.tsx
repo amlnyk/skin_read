@@ -24,13 +24,15 @@ type Props = {
   entry: JournalEntry | null;
   visibility: JournalFieldVisibility;
   onChange: (patch: EntryPatch) => void;
+  /** Folds the card away (the diary of today). */
+  onCollapse?: () => void;
 };
 
 // «Як шкіра сьогодні?» (Figma 09 вечір): how the skin feels, what was noticed and a short note.
 // Every tap is saved at once; the button at the bottom confirms it for the person.
 // The cycle and shaving fields appear only when they are switched on
 // for this person; nothing here depends on sex.
-export function SkinCard({ date, entry, visibility, onChange }: Props) {
+export function SkinCard({ date, entry, visibility, onChange, onCollapse }: Props) {
   const symptoms = entry?.symptoms ?? {};
   const isMarked = (key: SymptomKey) => (symptoms[key] ?? 0) > 0;
 
@@ -138,6 +140,11 @@ export function SkinCard({ date, entry, visibility, onChange }: Props) {
       >
         {saved ? t('diary.skinSaved') : t('diary.skinSave')}
       </Button>
+      {onCollapse ? (
+        <Button fullWidth variant="text" onClick={onCollapse}>
+          {t('diary.skinCollapse')}
+        </Button>
+      ) : null}
     </Card>
   );
 }

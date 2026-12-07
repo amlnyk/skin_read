@@ -6,7 +6,7 @@ import { useBack } from '@/lib/useBack';
 import { ADDABLE_CATEGORIES, canAddCategory, type RoutineNote } from '@/logic/routine';
 import { useAppStore } from '@/store';
 import type { ProductCategory, RoutineStep, Slot } from '@/types';
-import { Button, Chip, EmptyState, Header, Modal, Segmented, Sheet } from '@/ui';
+import { Button, EmptyState, Header, Modal, Segmented, Sheet, Icon } from '@/ui';
 import { UndoToast } from '../components/UndoToast';
 import { EditableStep } from '../components/EditableStep';
 import { useCare } from '../hooks/useCare';
@@ -64,6 +64,12 @@ export function RoutineEditorPage() {
       );
     }
   };
+
+  const aboutCategory = (category: string) =>
+    content.bundle.routineSteps.find((item) => item.kind === 'base' && item.category === category)
+      ?.purpose ??
+    content.bundle.productCategories.find((item) => item.category === category)?.description ??
+    t('common.contentPending');
 
   return (
     <section className={styles.page}>
@@ -186,20 +192,24 @@ export function RoutineEditorPage() {
         >
           <div className={styles.list}>
             {ADDABLE_CATEGORIES.filter((category) => canAddCategory(slot, category)).map(
-              (category, index) => (
-                <Chip
-                  key={category}
-                  kind="radio"
-                  name="add-category"
-                  value={category}
-                  number={index + 1}
-                  label={categoryName(category)}
-                  selected={false}
-                  onChange={() => {
-                    care.add(slot, category);
-                    setAdding(false);
-                  }}
-                />
+              (category) => (
+                <details key={category} name="add-category" className={styles.kind}>
+                  <summary>
+                    <span>{categoryName(category)}</span>
+                    <Icon name="next" size={20} />
+                  </summary>
+                  <p>{aboutCategory(category)}</p>
+                  <Button
+                    fullWidth
+                    icon="plus"
+                    onClick={() => {
+                      care.add(slot, category);
+                      setAdding(false);
+                    }}
+                  >
+                    {t('routineEditor.addThis')}
+                  </Button>
+                </details>
               ),
             )}
           </div>

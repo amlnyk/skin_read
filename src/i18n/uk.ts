@@ -25,7 +25,7 @@ export const uk = {
     evening: 'Вечір',
     savedAuto: '{done}/{total} · збережено автоматично',
     allDone: '{done}/{total} · усе виконано',
-    nothingYet: '0/{total} · відмічай кроки, коли робиш',
+    nothingYet: 'Відмічай кроки',
     productMissing: 'Засіб ще не обрано',
     toChoose: 'Треба обрати',
     hasProduct: 'Є засіб',
@@ -34,6 +34,8 @@ export const uk = {
     whatStep: 'Що це за крок',
     yourProduct: 'Твій засіб',
     noProduct: 'Засобу ще немає',
+    skinCollapse: 'Згорнути',
+    skinTap: 'Натисни, щоб відмітити — займе 10 секунд.',
     skinSave: 'Зберегти',
     skinSaved: 'Збережено',
     scanOther: 'Сканувати інший',
@@ -296,6 +298,7 @@ export const uk = {
     empty: 'Тест ще готується.',
   },
   profile: {
+    ownLimits: 'Твої обмеження',
     eyebrow: 'Твій профіль',
     resultHeading: 'Ось що ми прочитали',
     resultCard: 'Результат · {date}',
@@ -393,6 +396,7 @@ export const uk = {
       'Ти помічаєш зміни шкіри під час циклу. Їх можна відстежувати в щоденнику.',
   },
   routineEditor: {
+    addThis: 'Додати цей крок',
     removed: 'Крок прибрано',
     undo: 'Повернути',
     label: 'Моя рутина',

@@ -6,7 +6,7 @@ import { explainStep } from '@/logic/routine';
 import { frequencySchema } from '@/schemas';
 import type { ContentBundle, Product, RoutineStep, Slot } from '@/types';
 import { Button, Icon, Pill, Sheet } from '@/ui';
-import { productOf, purposeText, stepName } from '../utils/stepText';
+import { productOf, categoryPurpose, purposeText, stepName } from '../utils/stepText';
 import styles from './diary.module.css';
 
 type Props = {
@@ -38,7 +38,9 @@ export function StepSheet({
   onClose,
 }: Props) {
   const navigate = useNavigate();
-  const purpose = purposeText(explainStep(step, slot, analysis, bundle).purposeId, bundle);
+  const purpose =
+    purposeText(explainStep(step, slot, analysis, bundle).purposeId, bundle) ??
+    categoryPurpose(step.category, bundle);
   const product = productOf(step, products);
   // the person's own products of this kind (and the ones with no kind chosen)
   const choices = products.filter(

@@ -1372,3 +1372,9 @@ WeekStrip, зв'язка зі щоденником), що зачіпає лог�
 - Author: the "your answers" card is removed from /profile/skin (retake the test; delete cycle data in settings).
 - A diary step lists the person's own products of that category; tap to choose, scan another (replaces), or take it off.
 - Done steps are crossed out.
+
+## 2026-12-07: step explanations, grouped chips, folded skin card
+
+- Author asked to take step explanations from the internet: product-categories.json now has draft texts with source links (some sources are media quoting dermatologists; they need a cosmetologist's review).
+- Result chips are grouped by the skin type / state that named them (data only, no new classification).
+- "How is your skin" on the diary of today is closed by default and can be folded.

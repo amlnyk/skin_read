@@ -206,8 +206,9 @@ describe('the routine editor (12)', () => {
     evening();
     fireEvent.click(screen.getByRole('button', { name: new RegExp(t('routineEditor.add')) }));
     const sheet = within(screen.getByRole('dialog'));
-    expect(sheet.queryByRole('radio', { name: t('category.sunscreen') })).toBeNull();
-    fireEvent.click(sheet.getByRole('radio', { name: t('category.mask') }));
+    expect(sheet.queryByText(t('category.sunscreen'))).toBeNull();
+    const mask = sheet.getByText(t('category.mask')).closest('details')!;
+    fireEvent.click(within(mask).getByText(t('routineEditor.addThis')));
     expect(stepNames()).toContain(t('category.mask'));
   });
 

@@ -84,11 +84,11 @@ export function TodayPage() {
   const entry = diary.entryOf(today);
   const openStep = routine?.steps.find((step) => step.id === openStepId) ?? null;
   const seeDoctor = diary.analysis.mode === 'see_doctor' || diary.analysis.mode === 'emergency';
-  const showSkin = slot === 'pm' || skinOpen || entry !== null;
+  const showSkin = skinOpen;
 
   const statusText =
     progress.done === 0
-      ? t('diary.nothingYet', { total: progress.total })
+      ? t('diary.nothingYet')
       : progress.done >= progress.total
         ? t('diary.allDone', progress)
         : t('diary.savedAuto', progress);
@@ -160,11 +160,14 @@ export function TodayPage() {
           entry={entry}
           visibility={diary.visibility}
           onChange={(patch) => diary.saveEntry(today, patch)}
+          onCollapse={() => setSkinOpen(false)}
         />
       ) : (
         <button type="button" className={styles.later} onClick={() => setSkinOpen(true)}>
           <span className={styles.laterTitle}>{t('diary.skinTitle')}</span>
-          <span className={styles.laterText}>{t('diary.skinLater')}</span>
+          <span className={styles.laterText}>
+            {slot === 'am' ? t('diary.skinLater') : t('diary.skinTap')}
+          </span>
         </button>
       )}
 

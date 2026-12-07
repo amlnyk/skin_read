@@ -1,20 +1,52 @@
 {
   "items": [
     {
-      "id": "placeholder-category-1",
-      "source": "технічна заглушка, етап 2",
-      "reviewStatus": "placeholder",
-      "category": null,
-      "nameUk": null,
-      "description": null
+      "id": "category-toner-essence",
+      "source": "TODAY, пояснення дерматологів: https://www.today.com/shop/toner-vs-essence-rcna224367 (за стислим викладом пошуку, 2026-12-07; сторінку не відкривав)",
+      "reviewStatus": "draft",
+      "category": "toner_essence",
+      "nameUk": "Тонік або есенція",
+      "description": "Легка рідина, яку наносять після очищення. Тонік прибирає залишки засобів і готує шкіру до наступних кроків, есенція зазвичай дає додаткове зволоження чи догляд під конкретну потребу. Це необов’язковий крок."
     },
     {
-      "id": "placeholder-category-2",
-      "source": "технічна заглушка, етап 2",
-      "reviewStatus": "placeholder",
-      "category": null,
-      "nameUk": null,
-      "description": null
+      "id": "category-serum",
+      "source": "Healthline: https://www.healthline.com/health/benefits-of-face-serum (за стислим викладом пошуку, 2026-12-07; сторінку не відкривав)",
+      "reviewStatus": "draft",
+      "category": "serum",
+      "nameUk": "Сироватка",
+      "description": "Легкий засіб з більшою кількістю активного компонента, щоб працювати з однією конкретною потребою: зневодненням, тоном, висипаннями. Наносять після очищення, перед кремом. Базовий догляд працює й без неї."
+    },
+    {
+      "id": "category-exfoliant",
+      "source": "American Academy of Dermatology: https://www.aad.org/public/everyday-care/skin-care-secrets/routine/safely-exfoliate-at-home (за стислим викладом пошуку, 2026-12-07; сторінку не відкривав)",
+      "reviewStatus": "draft",
+      "category": "exfoliant",
+      "nameUk": "Ексфоліант",
+      "description": "Допомагає прибрати відмерлі клітини з поверхні шкіри: скрабом або кислотами. Потрібен не щодня: надмірне відлущування дає почервоніння й подразнення. Після нього наноси зволожувальний засіб і не використовуй на пошкодженій чи обгорілій шкірі."
+    },
+    {
+      "id": "category-mask",
+      "source": "American Academy of Dermatology: https://www.aad.org/public/everyday-care/skin-care-secrets/routine/facial-masks-and-skin-care (за стислим викладом пошуку, 2026-12-07; сторінку не відкривав)",
+      "reviewStatus": "draft",
+      "category": "mask",
+      "nameUk": "Маска",
+      "description": "Додатковий догляд, який залишають на шкірі на певний час, щоб, наприклад, зволожити чи прибрати зайву жирність. Це необов’язковий крок. Дотримуйся інструкції: надто часте використання може подразнити шкіру."
+    },
+    {
+      "id": "category-spot-treatment",
+      "source": "NBC News Select, поради дерматологів: https://www.nbcnews.com/select/amp/rcna224753 (за стислим викладом пошуку, 2026-12-07; сторінку не відкривав)",
+      "reviewStatus": "draft",
+      "category": "spot_treatment",
+      "nameUk": "Точковий засіб",
+      "description": "Наносять лише на окремий прищик на чисту шкіру, а не на все обличчя. Може сушити й подразнювати. Якщо висипання болючі, глибокі або не минають, звернися до дерматолога."
+    },
+    {
+      "id": "category-eye-cream",
+      "source": "Cleveland Clinic: https://health.clevelandclinic.org/hello-bright-eyes-how-to-pick-the-eye-cream-thats-right-for-you (за стислим викладом пошуку, 2026-12-07; сторінку не відкривав)",
+      "reviewStatus": "draft",
+      "category": "eye_cream",
+      "nameUk": "Крем для повік",
+      "description": "Засіб для тонкої шкіри навколо очей. Потрібен не всім: для звичайного зволоження часто вистачає крему для обличчя. Має сенс, якщо є конкретна потреба. Достатньо маленької кількості."
     }
   ]
 }

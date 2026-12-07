@@ -25,3 +25,11 @@ export function purposeText(
 export function productOf(step: RoutineStep, products: readonly Product[]): Product | null {
   return step.productId ? (products.find((item) => item.id === step.productId) ?? null) : null;
 }
+
+/** What a kind of step is for, when the step has no record of its own. */
+export function categoryPurpose(
+  category: string,
+  content: Pick<ContentBundle, 'productCategories'>,
+): string | null {
+  return content.productCategories.find((item) => item.category === category)?.description ?? null;
+}
