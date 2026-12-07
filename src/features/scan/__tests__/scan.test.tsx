@@ -76,7 +76,6 @@ describe('the scanner: paste, review, check', () => {
     ).toBeInTheDocument();
     const section = screen.getByRole('region', { name: t('scan.possibleTitle') });
     expect(within(section).getByText(/Niacinamlde/)).toBeInTheDocument();
-    expect(screen.getByText(t('scan.limit.possible_matches'))).toBeInTheDocument();
     // the key components do not include the possible match
     const key = screen.getByRole('region', { name: t('scan.keyTitle') });
     expect(within(key).queryByText('Ніацинамід')).not.toBeInTheDocument();

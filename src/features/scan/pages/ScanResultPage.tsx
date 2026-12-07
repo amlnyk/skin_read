@@ -133,7 +133,10 @@ function ResultView({ scan }: { scan: ScanResult }) {
       <div className={styles.stamp}>
         <StatusStamp status={scan.status} label={t(`scan.stamp.${scan.status}`)} />
       </div>
-      <p className={styles.text}>{t(`scan.status.${scan.status}.text`)}</p>
+      {/* The "why" card explains the status itself, so the sentence is only for results without it. */}
+      {observations.length === 0 ? (
+        <p className={styles.text}>{t(`scan.status.${scan.status}.text`)}</p>
+      ) : null}
 
       {photo.url ? (
         <PhotoPreview
@@ -267,14 +270,18 @@ function ResultView({ scan }: { scan: ScanResult }) {
             </p>
           ) : null}
           <ul className={styles.bullets} aria-label={t('scan.missingTitle')}>
-            {scan.insufficientInfo.map((entry) => (
-              <li key={entry.id}>{limitText(entry.key)}</li>
-            ))}
+            {scan.insufficientInfo
+              // The lists above already say what is unrecognised or only a possible match.
+              .filter(
+                (entry) => entry.key !== 'unrecognized_items' && entry.key !== 'possible_matches',
+              )
+              .map((entry) => (
+                <li key={entry.id}>{limitText(entry.key)}</li>
+              ))}
           </ul>
         </Card>
       ) : null}
 
-      <p className={styles.small}>{t('scan.shortNote')}</p>
       <MedicalDisclaimer text={disclaimer.text} />
 
       <section className={styles.footer} aria-label={t('scan.actionsTitle')}>
@@ -331,10 +338,6 @@ function limitText(key: string | null): string {
       return t('scan.limit.no_composition');
     case 'low_coverage':
       return t('scan.limit.low_coverage');
-    case 'unrecognized_items':
-      return t('scan.limit.unrecognized_items');
-    case 'possible_matches':
-      return t('scan.limit.possible_matches');
     case 'concentrations_unknown':
       return t('scan.limit.concentrations_unknown');
     case 'concentrations_declared':
