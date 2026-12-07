@@ -1,7 +1,18 @@
 import { t } from '@/i18n';
-import type { Ingredient } from '@/types';
-import { Button, Card, Sheet, Tag } from '@/ui';
-import styles from '../styles/scan.module.css';
+import { Button } from '../Button';
+import { Card } from '../Card';
+import { Sheet } from '../Sheet';
+import { Tag } from '../Tag';
+import styles from './IngredientSheet.module.css';
+
+// The fields of a component card the sheet shows.
+type Ingredient = {
+  inci: string;
+  nameUk?: string | null;
+  plainWhat?: string | null;
+  purpose?: string | null;
+  plainCaution?: string | null;
+};
 
 type Props = {
   ingredient: Ingredient | null;
@@ -9,8 +20,8 @@ type Props = {
   fallbackName: string;
   /** Said only when the match is not certain ("Можливий збіг"). */
   matchLabel: string | null;
-  /** The component is named in a personal warning of this check. */
-  personal: boolean;
+  /** The component is named in a personal warning; null when there was no check to say so. */
+  personal: boolean | null;
   onClose: () => void;
 };
 
@@ -71,9 +82,13 @@ export function IngredientSheet({
           ) : null,
         )
       )}
-      <Card title={t('scan.forYouCard')} tone={personal ? 'apricot' : 'eucalyptus'}>
-        <p className={styles.text}>{personal ? t('scan.forYouPersonal') : t('scan.forYouNone')}</p>
-      </Card>
+      {personal === null ? null : (
+        <Card title={t('scan.forYouCard')} tone={personal ? 'apricot' : 'eucalyptus'}>
+          <p className={styles.text}>
+            {personal ? t('scan.forYouPersonal') : t('scan.forYouNone')}
+          </p>
+        </Card>
+      )}
     </Sheet>
   );
 }

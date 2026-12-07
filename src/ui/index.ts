@@ -20,6 +20,7 @@ export { Pill } from './Pill';
 export { ProgressBar } from './ProgressBar';
 export { Segmented } from './Segmented';
 export { Select } from './Select';
+export { IngredientSheet } from './IngredientSheet';
 export { Sheet } from './Sheet';
 export { EmptyState, LoadingState, StateView } from './StateView';
 export { StatusStamp, type StampStatus } from './StatusStamp';

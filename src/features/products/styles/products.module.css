@@ -169,17 +169,17 @@
   overflow-wrap: anywhere;
 }
 
-.composition details {
+.component {
+  display: flex;
   width: 100%;
-}
-
-.composition summary {
-  cursor: pointer;
-}
-
-.composition details p {
-  margin-top: var(--space-2);
-  color: var(--color-text-muted);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .outline {

@@ -16,6 +16,7 @@ import {
   EmptyState,
   Header,
   Icon,
+  IngredientSheet,
   MedicalDisclaimer,
   PhotoPreview,
   Pill,
@@ -25,7 +26,6 @@ import {
   Tag,
   type Tone,
 } from '@/ui';
-import { IngredientSheet } from '../components/IngredientSheet';
 import { ObservationList } from '../components/ObservationList';
 import type { DescribeContext } from '../utils/describe';
 import { useChecks } from '../hooks/useChecks';
