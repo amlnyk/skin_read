@@ -8,6 +8,7 @@ import { ProfilePage, ProfileSkinPage, ResultPage } from '@/features/profile';
 import { AnalysisPage, CarePage, RoutineEditorPage } from '@/features/routine';
 import { OnboardingGuard } from './guards/OnboardingGuard';
 import { Layout } from './components/Layout';
+import { ScrollToTop } from './components/ScrollToTop';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 // Heavy features are loaded on demand (separate chunks): scan.
@@ -90,7 +91,7 @@ const devRoutes: RouteObject[] =
       ]
     : [];
 
-export const appRoutes: RouteObject[] = [
+const screenRoutes: RouteObject[] = [
   { path: '/onboarding', element: <OnboardingPage /> },
   { path: '/login', element: <LoginPage /> },
   ...devRoutes,
@@ -144,6 +145,8 @@ export const appRoutes: RouteObject[] = [
     ],
   },
 ];
+
+export const appRoutes: RouteObject[] = [{ element: <ScrollToTop />, children: screenRoutes }];
 
 export function createAppRouter() {
   return createBrowserRouter(appRoutes);
