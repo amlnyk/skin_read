@@ -76,7 +76,6 @@ function ResultView({ scan }: { scan: ScanResult }) {
   const products = useAppStore((state) => state.products);
   const { check } = useChecks();
   const [routineOpen, setRoutineOpen] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [openIngredient, setOpenIngredient] = useState<string | null>(null);
 
   const context: DescribeContext = { content: bundle, profile, products };
@@ -285,11 +284,6 @@ function ResultView({ scan }: { scan: ScanResult }) {
       <MedicalDisclaimer text={disclaimer.text} />
 
       <section className={styles.footer} aria-label={t('scan.actionsTitle')}>
-        {saved ? (
-          <p className="caps" role="status">
-            {t('scan.saved')}
-          </p>
-        ) : null}
         <p className={styles.small}>{t('scan.actionsHint')}</p>
         <Button
           fullWidth
@@ -298,7 +292,7 @@ function ResultView({ scan }: { scan: ScanResult }) {
         >
           {t('scan.addToRoutine')}
         </Button>
-        <SaveButton product={product} onSaved={() => setSaved(true)} />
+        <SaveButton product={product} />
         <Button fullWidth variant="secondary" onClick={() => navigate('/scan/paste')}>
           {t('scan.checkAnother')}
         </Button>
@@ -360,17 +354,18 @@ function useSaveProduct() {
   };
 }
 
-function SaveButton({ product, onSaved }: { product: Product; onSaved: () => void }) {
+// One button, two states: filled while the product is not in "my products", outlined once it is
+// (then it opens the product card).
+function SaveButton({ product }: { product: Product }) {
   const save = useSaveProduct();
-  return (
-    <Button
-      fullWidth
-      variant="secondary"
-      onClick={() => {
-        save(product);
-        onSaved();
-      }}
-    >
+  const navigate = useNavigate();
+  const saved = useAppStore((state) => state.products.some((entry) => entry.id === product.id));
+  return saved ? (
+    <Button fullWidth variant="secondary" onClick={() => navigate(`/care/products/${product.id}`)}>
+      {t('scan.savedButton')}
+    </Button>
+  ) : (
+    <Button fullWidth onClick={() => save(product)}>
       {t('scan.saveForLater')}
     </Button>
   );

@@ -161,8 +161,8 @@
 
 .composition li {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-2);
   padding: var(--space-3) 0;
   border-bottom: var(--border-width-thin) solid var(--color-ink);
@@ -170,7 +170,7 @@
 }
 
 .composition details {
-  flex: 1;
+  width: 100%;
 }
 
 .composition summary {

@@ -28,6 +28,14 @@ export function ProductPage() {
   return <Card product={product} />;
 }
 
+// A label often writes names in capitals; short codes (PEG-7, EDTA) stay as they are.
+const readable = (raw: string) =>
+  raw === raw.toUpperCase()
+    ? raw.replace(/[^\s/()-]{4,}/g, (word) =>
+        word === 'EDTA' ? word : word.charAt(0) + word.slice(1).toLowerCase(),
+      )
+    : raw;
+
 const dateOf = (iso: string) => new Date(iso).toLocaleDateString('uk-UA');
 
 // The card of a product: what is known about it (and what is not), the reaction button, and
@@ -164,20 +172,19 @@ function Card({ product }: { product: Product }) {
             <ol className={styles.composition}>
               {product.ingredients.map((item) => {
                 const info = bundle.ingredients.find((entry) => entry.id === item.ingredientId);
-                const title = item.ingredientId ? name(item.ingredientId) : item.raw;
+                const title = item.ingredientId ? name(item.ingredientId) : readable(item.raw);
                 const texts = [info?.plainWhat, info?.purpose, info?.plainCaution].filter(Boolean);
+                // every row looks the same: a name that opens, and a mark under it when needed
                 return (
                   <li key={item.position}>
-                    {texts.length > 0 ? (
-                      <details>
-                        <summary>{title}</summary>
-                        {texts.map((text) => (
-                          <p key={text}>{text}</p>
-                        ))}
-                      </details>
-                    ) : (
-                      <span>{title}</span>
-                    )}
+                    <details>
+                      <summary>{title}</summary>
+                      {texts.length > 0 ? (
+                        texts.map((text) => <p key={text}>{text}</p>)
+                      ) : (
+                        <p>{t('scan.plainPending')}</p>
+                      )}
+                    </details>
                     {item.matchType === 'unknown' ? <Tag>{t('scan.how.unknown')}</Tag> : null}
                     {item.matchType === 'fuzzy' && !item.confirmed ? (
                       <Tag>{t('scan.how.fuzzy')}</Tag>

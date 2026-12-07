@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
-import { dayStatus, lastDays, pickSlot, slotProgress } from '@/logic/journal';
+import { dayStatus, lastDays, slotProgress } from '@/logic/journal';
 import { doneStepIds } from '@/logic/routine';
 import type { Slot } from '@/types';
 import {
@@ -28,13 +28,13 @@ const MARK_KEYS = {
   none: 'diary.markNone',
 } as const;
 
-// Figma 09 «Сьогодні»: the week strip, the morning or the evening (chosen by the time of day),
+// Figma 09 «Сьогодні»: the week strip, the morning (opened first, author's rule 2026-12-07) or the evening,
 // the steps with check boxes saved at once, and «Як шкіра сьогодні?». A tap on a row opens the
 // step sheet (13); the pencil opens the routine editor (12), the calendar icon the month (10).
 export function TodayPage() {
   const navigate = useNavigate();
   const diary = useDiary();
-  const [slot, setSlot] = useState<Slot>(() => pickSlot(diary.localHour));
+  const [slot, setSlot] = useState<Slot>('am');
   const [openStepId, setOpenStepId] = useState<string | null>(null);
   const [skinOpen, setSkinOpen] = useState(false);
   const { today, routines, logs } = diary;
