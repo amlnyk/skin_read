@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { t } from '@/i18n';
-import { answersFromProfile, buildProfile } from '@/logic/profile';
+import { buildProfile } from '@/logic/profile';
 import { SAFETY_MESSAGE_IDS, type SkinProfile, type TestAnswers } from '@/schemas';
 import { PERSONAS } from '@/test/data/personas';
 import { TestProviders } from '@/test/helpers/TestProviders';
@@ -254,63 +254,6 @@ describe('ProfilePage', () => {
     );
   });
 
-  it('shows every group with its values and a "Change" button for each', () => {
-    const { store } = setup('/profile');
-    saved(store, PERSONAS.T2);
-    // the page is already open: a store update re-renders it
-    for (const key of [
-      'profile.typeTitle',
-      'profile.conditionsTitle',
-      'profile.goalsTitle',
-      'profile.restrictionsTitle',
-      'profile.sensitiveTitle',
-      'profile.habitsTitle',
-      'profile.safetyTitle',
-    ] as const) {
-      expect(screen.getByRole('heading', { name: t(key) })).toBeInTheDocument();
-    }
-    expect(screen.getAllByRole('button', { name: /^Змінити: / })).toHaveLength(7);
-    expect(screen.getByText(optionLabel(questions, 'q1_base_type', 'oily'))).toBeInTheDocument();
-    expect(screen.getByText(optionLabel(questions, 'q6_sex', 'female'))).toBeInTheDocument();
-    expect(screen.getByText(/2026/)).toBeInTheDocument();
-  });
-
-  it('a group without values says "not specified"', () => {
-    const { store } = setup('/profile');
-    saved(store, PERSONAS.T4);
-    const section = screen
-      .getByRole('heading', { name: t('profile.safetyTitle') })
-      .closest('section') as HTMLElement;
-    expect(within(section).getByText(t('profile.notSpecified'))).toBeInTheDocument();
-  });
-
-  it('"Change" asks only the questions of that group, starting from the saved answers', () => {
-    const { store, router } = setup('/profile');
-    const profile = saved(store, PERSONAS.T2);
-
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: t('profile.changeGroup', { group: t('profile.goalsTitle') }),
-      }),
-    );
-    expect(router.state.location.pathname).toBe('/test');
-    expect(router.state.location.search).toBe('?only=q3_goals');
-    const draft = store.getState().testDraft;
-    expect(draft.currentQuestionId).toBe('q3_goals');
-    expect(draft.answers).toEqual(answersFromProfile(profile));
-  });
-
-  it('the restrictions group asks both the reactions and the avoided components', () => {
-    const { store, router } = setup('/profile');
-    saved(store, PERSONAS.T2);
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: t('profile.changeGroup', { group: t('profile.restrictionsTitle') }),
-      }),
-    );
-    expect(router.state.location.search).toBe('?only=q4_reactions,q5_avoid');
-  });
-
   it('"Retake" clears the draft but keeps the saved profile until a new one is confirmed', () => {
     const { store, router } = setup('/profile');
     saved(store, PERSONAS.T1);
@@ -319,37 +262,5 @@ describe('ProfilePage', () => {
     expect(router.state.location.pathname).toBe('/test');
     expect(store.getState().testDraft.answers).toEqual({});
     expect(store.getState().profile?.baseType).toBe('oily');
-  });
-
-  it('"Delete sensitive data" asks first; "Cancel" changes nothing', () => {
-    const { store } = setup('/profile');
-    saved(store, PERSONAS.T2);
-    fireEvent.click(screen.getByRole('button', { name: t('profile.deleteSensitive') }));
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: t('profile.deleteCancel') }));
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(store.getState().profile?.sex).toBe('female');
-  });
-
-  it('"Delete sensitive data" removes sex and cycle from the profile and from the saved answers', () => {
-    const { store } = setup('/profile');
-    saved(store, PERSONAS.T2);
-    finish(store, PERSONAS.T2);
-    fireEvent.click(screen.getByRole('button', { name: t('profile.deleteSensitive') }));
-    fireEvent.click(screen.getByRole('button', { name: t('profile.deleteConfirm') }));
-
-    const profile = store.getState().profile;
-    expect(profile?.sex).toBeNull();
-    expect(profile?.cycle).toEqual({ status: null, phases: [], effects: [] });
-    expect(profile?.revision).toBe(2);
-    // everything else stays
-    expect(profile?.baseType).toBe('oily');
-    expect(profile?.reactions).toEqual(['acids']);
-    const answers = store.getState().testDraft.answers;
-    expect(answers).not.toHaveProperty('q6_sex');
-    expect(answers).not.toHaveProperty('q6_1_cycle');
-    expect(answers).not.toHaveProperty('q6_1_effects');
-    expect(answers.q1_base_type).toBe('oily');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

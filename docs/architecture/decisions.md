@@ -1366,3 +1366,9 @@ WeekStrip, зв'язка зі щоденником), що зачіпає лог�
 - Фото засобу обирається з галереї користувача, зменшується на пристрої (без EXIF) і зберігається лише в IndexedDB.
 - Перед першим вибором показується власне вікно згоди (`settings.galleryAllowed`). Веб-застосунок не має доступу до всієї галереї.
 - Без фото картка показується без зображення й без заглушки. Автоматичні фото з інтернету не підключені.
+
+## 2026-12-07: profile answers removed, product choice in a diary step
+
+- Author: the "your answers" card is removed from /profile/skin (retake the test; delete cycle data in settings).
+- A diary step lists the person's own products of that category; tap to choose, scan another (replaces), or take it off.
+- Done steps are crossed out.

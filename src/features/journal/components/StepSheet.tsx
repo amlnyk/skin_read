@@ -5,7 +5,7 @@ import type { ProfileAnalysis } from '@/logic/profile';
 import { explainStep } from '@/logic/routine';
 import { frequencySchema } from '@/schemas';
 import type { ContentBundle, Product, RoutineStep, Slot } from '@/types';
-import { Button, Pill, Sheet } from '@/ui';
+import { Button, Icon, Pill, Sheet } from '@/ui';
 import { productOf, purposeText, stepName } from '../utils/stepText';
 import styles from './diary.module.css';
 
@@ -16,6 +16,9 @@ type Props = {
   analysis: ProfileAnalysis;
   bundle: ContentBundle;
   products: readonly Product[];
+  /** Ids of products whose check found personal warnings. */
+  risky: readonly string[];
+  onProduct: (productId: string | null) => void;
   onFrequency: (frequency: RoutineStep['frequency']) => void;
   onClose: () => void;
 };
@@ -29,12 +32,18 @@ export function StepSheet({
   analysis,
   bundle,
   products,
+  risky,
+  onProduct,
   onFrequency,
   onClose,
 }: Props) {
   const navigate = useNavigate();
   const purpose = purposeText(explainStep(step, slot, analysis, bundle).purposeId, bundle);
   const product = productOf(step, products);
+  // the person's own products of this kind (and the ones with no kind chosen)
+  const choices = products.filter(
+    (entry) => entry.category === step.category || entry.category === 'other',
+  );
   const slotName = slot === 'am' ? t('diary.morning') : t('diary.evening');
 
   return (
@@ -59,19 +68,52 @@ export function StepSheet({
 
       <div className={`${styles.box} ${styles.dashed}`}>
         <span className="caps">{t('diary.yourProduct')}</span>
-        <p className={styles.product}>{product ? product.name : t('diary.noProduct')}</p>
-        {product ? null : (
-          <Button
-            fullWidth
-            icon="scan"
-            onClick={() => {
-              setScanTarget({ slot, category: step.category, name: stepName(step, bundle) });
-              navigate('/scan');
-            }}
-          >
-            {t('diary.scanProduct')}
-          </Button>
+        {choices.length === 0 ? (
+          <p className={styles.product}>{product ? product.name : t('diary.noProduct')}</p>
+        ) : (
+          <div role="radiogroup" aria-label={t('diary.yourProduct')} className={styles.choices}>
+            {choices.map((entry) => {
+              const selected = entry.id === product?.id;
+              return (
+                <button
+                  key={entry.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  className={selected ? `${styles.choice} ${styles.chosen}` : styles.choice}
+                  onClick={() => onProduct(entry.id)}
+                >
+                  <span>{entry.name}</span>
+                  {selected ? <Icon name="check" size={18} /> : null}
+                </button>
+              );
+            })}
+          </div>
         )}
+        {product && risky.includes(product.id) ? (
+          <p role="alert">{t('scan.routineWarnTitle')}</p>
+        ) : null}
+        <Button
+          fullWidth
+          icon="scan"
+          variant={product ? 'secondary' : 'primary'}
+          onClick={() => {
+            setScanTarget({
+              slot,
+              category: step.category,
+              name: stepName(step, bundle),
+              stepId: step.id,
+            });
+            navigate('/scan');
+          }}
+        >
+          {product ? t('diary.scanOther') : t('diary.scanProduct')}
+        </Button>
+        {product ? (
+          <Button fullWidth variant="text" onClick={() => onProduct(null)}>
+            {t('diary.removeProduct')}
+          </Button>
+        ) : null}
       </div>
 
       <span className="caps" id="step-frequency">

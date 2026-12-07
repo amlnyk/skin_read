@@ -37,7 +37,7 @@ export function StepRow({
     </span>
   );
   const text = (
-    <span className={styles.text}>
+    <span className={done ? `${styles.text} ${styles.crossed}` : styles.text}>
       <span id={id} className={styles.name}>
         {name}
       </span>

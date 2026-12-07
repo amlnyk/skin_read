@@ -6,7 +6,7 @@ import { t } from '@/i18n';
 import { getScanTarget, setScanTarget } from '@/lib/scanTarget';
 import { usePhoto, useServices } from '@/lib/services';
 import { ingredientName } from '@/logic/analyze';
-import { attachProduct, canAttach } from '@/logic/routine';
+import { attachProduct, canAttach, setStepProduct } from '@/logic/routine';
 import { frequencySchema } from '@/schemas';
 import { useAppStore, useAppStoreApi } from '@/store';
 import type { Frequency, ParsedIngredient, Product, ScanResult, Slot } from '@/types';
@@ -400,18 +400,22 @@ function RoutineSheet({
       return;
     }
     const { routine, actions } = store.getState();
+    const stepId = getScanTarget()?.stepId;
     const target = routine.find((entry) => entry.slot === slot);
     if (!target) {
       setMessage('none');
       return;
     }
+    const replaced = target.steps.some((step) => step.id === stepId) ? stepId : undefined;
     if (!canAttach(target, product)) {
       setMessage('cannot');
       return;
     }
     save(product, { slot, frequency });
     actions.routine.update(target.id, {
-      steps: attachProduct(target, product, `user-${ids.next()}`, frequency).steps,
+      steps: replaced
+        ? setStepProduct(target, replaced, product.id).steps
+        : attachProduct(target, product, `user-${ids.next()}`, frequency).steps,
     });
     setScanTarget(null);
     setMessage('done');

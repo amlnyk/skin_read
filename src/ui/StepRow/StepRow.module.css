@@ -83,3 +83,11 @@
 .tag {
   flex: none;
 }
+
+/* a done step: crossed out and quieter */
+.crossed .name,
+.crossed .detail {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}

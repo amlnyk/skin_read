@@ -180,6 +180,8 @@ export function TodayPage() {
           analysis={diary.analysis}
           bundle={diary.bundle}
           products={diary.products}
+          onProduct={(productId) => diary.setProduct(slot, openStep.id, productId)}
+          risky={diary.riskyProductIds}
           onFrequency={(frequency) => diary.setFrequency(slot, openStep.id, frequency)}
           onClose={() => setOpenStepId(null)}
         />

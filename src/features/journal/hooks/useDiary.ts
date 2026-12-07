@@ -9,7 +9,7 @@ import {
   utcDate,
 } from '@/logic/journal';
 import { analyzeSavedProfile, answersFromProfile } from '@/logic/profile';
-import { markStep, ROUTINE_IDS, setStepFrequency } from '@/logic/routine';
+import { markStep, ROUTINE_IDS, setStepFrequency, setStepProduct } from '@/logic/routine';
 import { QUESTION_IDS, SAFETY_MESSAGE_IDS } from '@/schemas';
 import { useAppStore, useAppStoreApi } from '@/store';
 import type { Frequency, JournalEntry, Routine, Slot } from '@/types';
@@ -34,6 +34,7 @@ export function useDiary() {
   const logs = useAppStore((state) => state.routineLog);
   const products = useAppStore((state) => state.products);
   const journal = useAppStore((state) => state.journal);
+  const scans = useAppStore((state) => state.scans);
   const settings = useAppStore((state) => state.settings);
   const testAnswers = useAppStore((state) => state.testDraft.answers);
   const bundle = content.bundle;
@@ -83,6 +84,25 @@ export function useDiary() {
       note: '',
       ...patch,
     });
+  };
+
+  /** Puts another product on a step, or takes the product off (null). */
+  const setProduct = (slot: Slot, stepId: string, productId: string | null) => {
+    const { routine: all, actions } = store.getState();
+    const routine = all.find((item) => item.id === ROUTINE_IDS[slot]);
+    if (!routine) return;
+    const previous = routine.steps.find((step) => step.id === stepId)?.productId;
+    actions.routine.update(routine.id, {
+      steps: setStepProduct(routine, stepId, productId).steps,
+    });
+    // keep the product cards truthful about when they are used
+    if (productId) actions.products.update(productId, { slot });
+    const stillUsed = store
+      .getState()
+      .routine.some((item) => item.steps.some((step) => step.productId === previous));
+    if (previous && !stillUsed) {
+      actions.products.update(previous, { slot: undefined, frequency: undefined });
+    }
   };
 
   const setFrequency = (slot: Slot, stepId: string, frequency: Frequency) => {
@@ -154,6 +174,11 @@ export function useDiary() {
     toggleStep,
     saveEntry,
     setFrequency,
+    setProduct,
+    // products whose last check found personal warnings: said before they are used
+    riskyProductIds: scans
+      .filter((scan) => scan.status === 'personal_warnings')
+      .map((scan) => scan.productSnapshot.id),
     snoozeSuggestion,
     startProfileUpdate,
   };
