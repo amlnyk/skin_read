@@ -5,8 +5,7 @@
   max-width: var(--content-width);
   min-height: 100dvh;
   margin: 0 auto;
-  padding: max(var(--space-7), calc(var(--space-5) + env(safe-area-inset-top))) var(--space-page)
-    120px;
+  padding: var(--page-top) var(--space-page) 120px;
 }
 
 .title {

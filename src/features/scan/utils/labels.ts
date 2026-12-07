@@ -1,5 +1,6 @@
 import { t } from '@/i18n';
 import { groupName, ingredientName } from '@/logic/analyze';
+import { conditionName } from '@/logic/profile';
 import { QUESTION_IDS, type ContentBundle } from '@/schemas';
 
 // Turns ids from the logic into the texts of the screen. Nothing is invented: when the
@@ -7,7 +8,7 @@ import { QUESTION_IDS, type ContentBundle } from '@/schemas';
 
 export type LabelContent = Pick<
   ContentBundle,
-  'ingredients' | 'ingredientGroups' | 'questionnaire' | 'compatRules'
+  'ingredients' | 'ingredientGroups' | 'questionnaire' | 'compatRules' | 'conditions'
 >;
 
 const filled = (value: string | null | undefined): value is string =>
@@ -25,7 +26,7 @@ export const reactionLabel = (content: LabelContent, id: string) =>
 export const avoidLabel = (content: LabelContent, id: string) =>
   optionLabel(content, QUESTION_IDS.avoid, id);
 export const conditionLabel = (content: LabelContent, id: string) =>
-  optionLabel(content, QUESTION_IDS.conditions, id);
+  conditionName(content, id) ?? t('scan.pending');
 export const goalLabel = (content: LabelContent, id: string) =>
   optionLabel(content, QUESTION_IDS.goals, id);
 export const safetyLabel = (content: LabelContent, id: string) =>
@@ -38,4 +39,10 @@ export function namesOf(ids: readonly string[], content: LabelContent): string {
 
 export function groupLabel(id: string, content: LabelContent): string {
   return groupName(id, content.ingredientGroups) ?? t('scan.pending');
+}
+
+/** A short "day.month" for the result kicker, e.g. "30.11". */
+export function formatDate(isoDateOrDateTime: string): string {
+  const [, month, day] = isoDateOrDateTime.slice(0, 10).split('-');
+  return `${day ?? ''}.${month ?? ''}`;
 }

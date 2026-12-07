@@ -35,13 +35,17 @@ describe('evaluateSafety', () => {
     expect(result.medicalNotes).toEqual(['prescribed_derm_treatment']);
   });
 
-  it('treatment, pregnancy and other limits only add notes, the level stays "none"', () => {
+  it('treatment, pregnancy and other limits send to a doctor and leave notes', () => {
     const result = evaluateSafety(
       flags('pregnancy_or_planning', 'prescribed_derm_treatment', 'other_limits'),
     );
-    expect(result.level).toBe('none');
-    expect(result.reasons).toEqual([]);
+    expect(result.level).toBe('see_doctor');
     // the order follows the enum, not the order of tapping
+    expect(result.reasons).toEqual([
+      'prescribed_derm_treatment',
+      'pregnancy_or_planning',
+      'other_limits',
+    ]);
     expect(result.medicalNotes).toEqual([
       'prescribed_derm_treatment',
       'pregnancy_or_planning',

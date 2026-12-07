@@ -10,7 +10,7 @@ import { useAppStore } from '@/store';
  * routine removes its observations at once.
  */
 export function useRoutineAnalysis() {
-  const { content, clock } = useServices();
+  const { content } = useServices();
   const profile = useAppStore((state) => state.profile);
   const routines = useAppStore((state) => state.routine);
   const products = useAppStore((state) => state.products);
@@ -18,8 +18,8 @@ export function useRoutineAnalysis() {
   const bundle = content.bundle;
 
   const analysis = useMemo(
-    () => (profile ? analyzeSavedProfile(profile, testAnswers, bundle, clock.now()) : null),
-    [profile, testAnswers, bundle, clock],
+    () => (profile ? analyzeSavedProfile(profile, testAnswers, bundle) : null),
+    [profile, testAnswers, bundle],
   );
 
   const productCount = useMemo(

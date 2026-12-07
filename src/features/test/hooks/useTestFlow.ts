@@ -1,22 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useServices } from '@/lib/services';
 import {
   applySelection,
-  findContradictions,
   getVisibleQuestions,
   isAnswered,
   otherTextKey,
   pruneHiddenAnswers,
   validateAnswers,
-  type Contradiction,
 } from '@/logic/test';
-import { QUESTION_IDS, type TestDraft } from '@/schemas';
+import type { TestDraft } from '@/schemas';
 import type { Question } from '@/types';
 import { useAppStore, useAppStoreApi } from '@/store';
-
-export type ContradictionChoice = 'keep_both' | 'remove_stable';
-
-const STABLE = 'stable';
 
 function applyScope(list: Question[], scopeKey: string): Question[] {
   if (scopeKey === '') return list;
@@ -36,7 +30,6 @@ export function useTestFlow(scope: readonly string[] | null = null) {
   const { content, clock } = useServices();
   const store = useAppStoreApi();
   const draft = useAppStore((state) => state.testDraft);
-  const [pending, setPending] = useState<Contradiction | null>(null);
 
   const questions = content.bundle.questionnaire;
   const answers = draft.answers;
@@ -109,13 +102,6 @@ export function useTestFlow(scope: readonly string[] | null = null) {
     if (!current) return;
     const now = freshAnswers();
     if (current.required && !isAnswered(current, now)) return;
-    if (current.id === QUESTION_IDS.conditions) {
-      const found = findContradictions(now)[0];
-      if (found) {
-        setPending(found);
-        return;
-      }
-    }
     goForward(current.id, now);
   };
 
@@ -129,22 +115,6 @@ export function useTestFlow(scope: readonly string[] | null = null) {
     if (previous) save({ currentQuestionId: previous.id });
   };
 
-  const resolveContradiction = (choice: ContradictionChoice) => {
-    const found = pending;
-    setPending(null);
-    if (!found) return;
-    const now = freshAnswers();
-    if (choice === 'remove_stable') {
-      const chosen = now[found.questionId];
-      const kept = Array.isArray(chosen) ? chosen.filter((id) => id !== STABLE) : [];
-      const updated = { ...now, [found.questionId]: kept };
-      save({ answers: updated });
-      goForward(found.questionId, updated);
-    } else {
-      goForward(found.questionId, now);
-    }
-  };
-
   return {
     hasQuestions: questions.length > 0,
     visible,
@@ -155,13 +125,11 @@ export function useTestFlow(scope: readonly string[] | null = null) {
     answers,
     finished,
     canGoNext: current !== null && (!current.required || isAnswered(current, answers)),
-    pending,
     select,
     setOtherText,
     setText,
     next,
     skip,
     back,
-    resolveContradiction,
   };
 }

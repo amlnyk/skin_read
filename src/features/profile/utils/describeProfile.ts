@@ -1,7 +1,8 @@
-import type { MessageKey } from '@/i18n';
+import { t, type MessageKey } from '@/i18n';
 import { QUESTION_IDS } from '@/schemas';
-import type { Question, SkinProfile } from '@/types';
-import { optionLabel, optionLabels } from './labels';
+import { conditionName, shownConditions } from '@/logic/profile';
+import type { ContentBundle, Question, SkinProfile } from '@/types';
+import { optionLabel, optionLabels, typeLabel } from './labels';
 
 export type ProfileGroupId =
   'type' | 'conditions' | 'goals' | 'restrictions' | 'sensitive' | 'habits' | 'safety';
@@ -14,8 +15,16 @@ export type ProfileGroup = {
 };
 
 export const PROFILE_GROUPS: readonly ProfileGroup[] = [
-  { id: 'type', titleKey: 'profile.typeTitle', questionIds: [QUESTION_IDS.baseType] },
-  { id: 'conditions', titleKey: 'profile.conditionsTitle', questionIds: [QUESTION_IDS.conditions] },
+  {
+    id: 'type',
+    titleKey: 'profile.typeTitle',
+    questionIds: [QUESTION_IDS.afterWash, QUESTION_IDS.pores, QUESTION_IDS.flaking],
+  },
+  {
+    id: 'conditions',
+    titleKey: 'profile.conditionsTitle',
+    questionIds: [QUESTION_IDS.tightOily, QUESTION_IDS.newProduct, QUESTION_IDS.noticed],
+  },
   { id: 'goals', titleKey: 'profile.goalsTitle', questionIds: [QUESTION_IDS.goals] },
   {
     id: 'restrictions',
@@ -48,16 +57,18 @@ function withOtherText(label: string, id: string, text: string | undefined): str
 export function groupValues(
   group: ProfileGroupId,
   profile: SkinProfile,
-  questions: readonly Question[],
+  content: Pick<ContentBundle, 'questionnaire' | 'skinTypes' | 'conditions'>,
 ): string[] {
+  const questions = content.questionnaire;
   const labels = (questionId: string, ids: readonly string[]) =>
     optionLabels(questions, questionId, ids);
+  const pending = t('common.contentPending');
 
   switch (group) {
     case 'type':
-      return labels(QUESTION_IDS.baseType, [profile.baseType]);
+      return [typeLabel(content, profile.baseType)];
     case 'conditions':
-      return labels(QUESTION_IDS.conditions, profile.conditions);
+      return shownConditions(profile.conditions).map((id) => conditionName(content, id) ?? pending);
     case 'goals':
       return profile.goals.map((id) =>
         withOtherText(optionLabel(questions, QUESTION_IDS.goals, id), id, profile.goalOtherText),

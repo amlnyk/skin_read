@@ -18,14 +18,10 @@ export function buildDictionaries(questionnaire: unknown, conditions: unknown): 
   const labels = (option: RawOption) => (option.label ? [option.label] : []);
 
   return {
-    conditions: options('q2_conditions').map((option) => ({
-      id: option.id,
-      labels: [
-        ...labels(option),
-        ...states
-          .filter((state) => state.condition === option.id && state.nameUk)
-          .map((state) => state.nameUk as string),
-      ],
+    // The states are derived from the test answers, so their names come from conditions.json.
+    conditions: states.map((state) => ({
+      id: state.condition,
+      labels: state.nameUk ? [state.nameUk] : [],
     })),
     goals: options('q3_goals').map((option) => ({ id: option.id, labels: labels(option) })),
     reactions: options('q4_reactions')

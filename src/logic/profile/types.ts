@@ -1,4 +1,3 @@
-import type { Contradiction } from '../test';
 import type {
   AvoidPref,
   BaseType,
@@ -35,7 +34,7 @@ export type TextBlockRef =
   | { kind: 'condition'; key: Condition; contentId: string | null };
 
 /** Service notes: ids only, the interface texts live in src/i18n. */
-export type ProfileNote = 'type_unsure_retest' | 'combination_text_pending' | 'suggest_cycle_diary';
+export type ProfileNote = 'type_unsure_retest' | 'suggest_cycle_diary';
 
 export type Restrictions = {
   reactions: ReactionGroup[];
@@ -45,7 +44,6 @@ export type Restrictions = {
 
 export type ProfileAnalysis = {
   mode: Mode;
-  contradictions: Contradiction[];
   restrictions: Restrictions;
   textBlocks: TextBlockRef[];
   notes: ProfileNote[];

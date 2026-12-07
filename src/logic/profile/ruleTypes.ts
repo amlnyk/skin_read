@@ -1,13 +1,11 @@
 import type { ContentBundle, Mode } from '@/types';
 import type { SafetyResult } from '../safety';
-import type { Contradiction } from '../test';
 import type { ProfileFields, ProfileNote, Restrictions, TextBlockRef } from './types';
 
 /** Everything a rule may look at. Rules read, they never change the context. */
 export type RuleContext = {
   readonly fields: ProfileFields;
   readonly safety: SafetyResult;
-  readonly contradictions: readonly Contradiction[];
   readonly content: ContentBundle;
 };
 

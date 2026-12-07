@@ -23,6 +23,9 @@ export type EntryPatch = Partial<
  * Everything the diary screens read and change. Marks and the skin entry are saved at once
  * (autosave): there is no "Save" button any more. Nothing new is calculated here.
  */
+// The questions the state of the skin is derived from (see logic/profile/deriveSkin.ts).
+const CONDITION_QUESTIONS = [QUESTION_IDS.tightOily, QUESTION_IDS.newProduct, QUESTION_IDS.noticed];
+
 export function useDiary() {
   const { content, clock, ids } = useServices();
   const store = useAppStoreApi();
@@ -37,8 +40,8 @@ export function useDiary() {
   const now = clock.now();
 
   const analysis = useMemo(
-    () => (profile ? analyzeSavedProfile(profile, testAnswers, bundle, now) : null),
-    [profile, testAnswers, bundle, now],
+    () => (profile ? analyzeSavedProfile(profile, testAnswers, bundle) : null),
+    [profile, testAnswers, bundle],
   );
 
   // The steps in their order; the two routines always come as morning, evening.
@@ -103,20 +106,34 @@ export function useDiary() {
    */
   const startProfileUpdate = (): string | null => {
     if (!profile || !suggestion) return null;
-    const answers = answersFromProfile(profile);
-    // "Stable" would contradict a state that keeps coming back, so it is not ticked again.
-    answers[QUESTION_IDS.conditions] = [
-      ...profile.conditions.filter((condition) => condition !== 'stable'),
-      ...suggestion.conditions,
-    ];
+    const answers = { ...store.getState().testDraft.answers, ...answersFromProfile(profile) };
+    // The state is derived from the answers about behaviour, so the suggested state ticks the
+    // answer that gives it. "Nothing of this" is exclusive, so it is dropped when something is ticked.
+    const suggested = new Set<string>(suggestion.conditions);
+    const noticedNow = answers[QUESTION_IDS.noticed];
+    const noticed = new Set(Array.isArray(noticedNow) ? noticedNow : []);
+    const add = (id: string) => {
+      noticed.delete('nothing');
+      noticed.add(id);
+    };
+    if (suggested.has('breakouts')) add('breakouts');
+    if (suggested.has('pigmentation')) add('pigmentation');
+    if (suggested.has('aging_signs')) add('aging');
+    if (suggested.has('combination')) add('mixed_areas');
+    if (noticed.size > 0) answers[QUESTION_IDS.noticed] = [...noticed];
+    if (suggested.has('reactive')) answers[QUESTION_IDS.newProduct] = 'strong_reaction';
+    else if (suggested.has('sensitive')) answers[QUESTION_IDS.newProduct] = 'mild_reaction';
+    if (suggested.has('dehydrated') && answers[QUESTION_IDS.tightOily] !== 'often') {
+      answers[QUESTION_IDS.tightOily] = 'sometimes';
+    }
     const stamp = new Date(now).toISOString();
     store.getState().actions.testDraft.set({
       answers,
-      currentQuestionId: QUESTION_IDS.conditions,
+      currentQuestionId: QUESTION_IDS.tightOily,
       startedAt: stamp,
       updatedAt: stamp,
     });
-    return `/test?only=${QUESTION_IDS.conditions}`;
+    return `/test?only=${CONDITION_QUESTIONS.join(',')}`;
   };
 
   return {

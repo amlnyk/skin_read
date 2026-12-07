@@ -173,7 +173,7 @@ describe('analyzeRoutine: persona T7', () => {
   });
 
   it('a conflict is not raised to "important" for a profile without sensitive skin', () => {
-    const calm = persona({ ...PERSONAS.T7, q2_conditions: ['breakouts'] });
+    const calm = persona({ ...PERSONAS.T7, q_new_product: 'not_tried', q_noticed: ['breakouts'] });
     const conflict = run(calm, routinesOf(calm, { pm: [toner, serum] }), T7_PRODUCTS).find(
       (entry) => entry.kind === 'conflict',
     );
@@ -328,7 +328,7 @@ describe('analyzeRoutine: the other kinds', () => {
   });
 
   it('the words for "many actives" depend on the sensitive skin, nothing else', () => {
-    const calm = persona({ ...PERSONAS.T7, q2_conditions: ['breakouts'] });
+    const calm = persona({ ...PERSONAS.T7, q_new_product: 'not_tried', q_noticed: ['breakouts'] });
     const result = run(calm, routinesOf(calm, { pm: [toner, serum] }), [toner, serum]);
     expect(result.find((entry) => entry.kind === 'many_actives_in_slot')?.templateId).toBe(
       OBSERVATION_TEMPLATE_IDS.manyActives,

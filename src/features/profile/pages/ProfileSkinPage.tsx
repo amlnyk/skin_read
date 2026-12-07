@@ -29,8 +29,8 @@ export function ProfileSkinPage() {
   const bundle = content.bundle;
 
   const analysis = useMemo(
-    () => (profile ? analyzeSavedProfile(profile, answers, bundle, clock.now()) : null),
-    [profile, answers, bundle, clock],
+    () => (profile ? analyzeSavedProfile(profile, answers, bundle) : null),
+    [profile, answers, bundle],
   );
 
   if (!profile || !analysis) return <Navigate to="/profile" replace />;
@@ -39,9 +39,10 @@ export function ProfileSkinPage() {
 
   // "Change": the profile becomes the answers again and only this group of questions is asked.
   const change = (group: ProfileGroup) => {
-    const { actions } = store.getState();
+    const { actions, testDraft } = store.getState();
     actions.testDraft.set({
-      answers: answersFromProfile(profile),
+      // The behaviour answers (type, states) stay in the draft; the profile fills the rest.
+      answers: { ...testDraft.answers, ...answersFromProfile(profile) },
       currentQuestionId: group.questionIds[0] ?? null,
       startedAt: nowIso(),
       updatedAt: nowIso(),
@@ -69,6 +70,7 @@ export function ProfileSkinPage() {
   return (
     <>
       <SkinDetails
+        typeOnly
         profile={profile}
         analysis={analysis}
         bundle={bundle}
@@ -84,7 +86,7 @@ export function ProfileSkinPage() {
             <ValueGroup
               key={group.id}
               title={t(group.titleKey)}
-              values={groupValues(group.id, profile, bundle.questionnaire)}
+              values={groupValues(group.id, profile, bundle)}
               action={
                 <Button
                   variant="text"

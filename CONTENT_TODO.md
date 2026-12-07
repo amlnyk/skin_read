@@ -147,7 +147,6 @@
 
 ### placeholder
 
-- recommendations.json: placeholder-recommendation-1
 - ingredient-groups.json: comedogenic_oils
 - safety-messages.json: safety-note-prescribed_derm_treatment
 - safety-messages.json: safety-note-pregnancy_or_planning
@@ -170,18 +169,22 @@
 
 ### draft
 
-- questionnaire.json: q1_base_type
-- questionnaire.json: q2_conditions
+- questionnaire.json: q10_age_band
+- questionnaire.json: q6_sex
+- questionnaire.json: q_after_wash
+- questionnaire.json: q_pores
+- questionnaire.json: q_flaking
+- questionnaire.json: q_tight_oily
+- questionnaire.json: q_new_product
+- questionnaire.json: q_noticed
 - questionnaire.json: q3_goals
 - questionnaire.json: q4_reactions
 - questionnaire.json: q5_avoid
-- questionnaire.json: q6_sex
-- questionnaire.json: q6_1_cycle
-- questionnaire.json: q6_1_effects
 - questionnaire.json: q7_products_count
 - questionnaire.json: q8_care_time
+- questionnaire.json: q6_1_cycle
+- questionnaire.json: q6_1_effects
 - questionnaire.json: q9_safety_flags
-- questionnaire.json: q10_age_band
 - skin-types.json: skin-type-oily
 - skin-types.json: skin-type-dry
 - skin-types.json: skin-type-normal
@@ -193,6 +196,16 @@
 - conditions.json: condition-pigmentation
 - conditions.json: condition-aging_signs
 - conditions.json: condition-stable
+- recommendations.json: rec-skin-type-dry
+- recommendations.json: rec-skin-type-oily
+- recommendations.json: rec-skin-type-normal
+- recommendations.json: rec-condition-dehydrated
+- recommendations.json: rec-condition-combination
+- recommendations.json: rec-condition-sensitive-reactive
+- recommendations.json: rec-condition-breakouts
+- recommendations.json: rec-condition-pigmentation
+- recommendations.json: rec-condition-aging-signs
+- recommendations.json: rec-condition-stable
 - ingredient-groups.json: aha
 - ingredient-groups.json: bha
 - ingredient-groups.json: pha

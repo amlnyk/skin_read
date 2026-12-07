@@ -73,8 +73,10 @@ describe('invariant 2: a restriction removes a recommendation of a lower priorit
 
   it('oily skin with breakouts and a reaction to acids gets no acid step', () => {
     const { analysis } = build({
-      q1_base_type: 'oily',
-      q2_conditions: ['breakouts'],
+      q_after_wash: 'all_shiny',
+      q_pores: 'most_of_face',
+      q_flaking: 'no',
+      q_noticed: ['breakouts'],
       q3_goals: ['reduce_breakouts'],
       q4_reactions: ['acids'],
     });
@@ -83,7 +85,7 @@ describe('invariant 2: a restriction removes a recommendation of a lower priorit
   });
 
   it('without the reaction the acid step stays a candidate', () => {
-    const { analysis } = build({ q1_base_type: 'oily', q4_reactions: ['none_noticed'] });
+    const { analysis } = build({ ...PERSONAS.T1, q4_reactions: ['none_noticed'] });
     expect(applyRestrictions([acidStep], analysis.restrictions)).toEqual([acidStep]);
   });
 
@@ -133,8 +135,8 @@ describe('invariant 3: the same answers, the same result', () => {
   });
 
   it('the order in which options were tapped does not matter', () => {
-    const a = build({ ...PERSONAS.T2, q2_conditions: ['breakouts', 'sensitive', 'dehydrated'] });
-    const b = build({ ...PERSONAS.T2, q2_conditions: ['dehydrated', 'sensitive', 'breakouts'] });
+    const a = build({ ...PERSONAS.T2, q_noticed: ['breakouts', 'mixed_areas'] });
+    const b = build({ ...PERSONAS.T2, q_noticed: ['mixed_areas', 'breakouts'] });
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
   });
 
@@ -173,19 +175,18 @@ describe('the rules', () => {
 
   it('a weaker rule cannot override the mode of a stronger one', () => {
     // danger (1) beats the barrier (3)
-    expect(build({ ...PERSONAS.T5a, q2_conditions: ['reactive'] }).analysis.mode).toBe(
+    expect(build({ ...PERSONAS.T5a, q_new_product: 'strong_reaction' }).analysis.mode).toBe(
       'see_doctor',
     );
     // without danger the barrier decides
     expect(
-      build({ ...PERSONAS.T5a, q9_safety_flags: [], q2_conditions: ['reactive'] }).analysis.mode,
+      build({ ...PERSONAS.T5a, q9_safety_flags: [], q_new_product: 'strong_reaction' }).analysis
+        .mode,
     ).toBe('barrier_first');
   });
 
   it('breakouts alone, without sensitivity or reactivity, do not call for the barrier mode', () => {
-    expect(build({ q1_base_type: 'oily', q2_conditions: ['breakouts'] }).analysis.mode).toBe(
-      'standard',
-    );
+    expect(build({ ...PERSONAS.T1, q_new_product: 'not_tried' }).analysis.mode).toBe('standard');
   });
 });
 
@@ -198,19 +199,19 @@ describe('analyzeSavedProfile', () => {
     for (const [name, answers] of Object.entries(PERSONAS)) {
       if (name === 'T5b') continue; // an emergency sign is not part of the profile, see below
       const { profile, analysis } = buildProfile(answers, content, NOW, IDENTITY);
-      expect(analyzeSavedProfile(profile, {}, content, NOW), name).toEqual(analysis);
+      expect(analyzeSavedProfile(profile, {}, content), name).toEqual(analysis);
     }
   });
 
   it('keeps the emergency of the last test: the saved profile alone cannot hold it', () => {
     const { profile, analysis } = buildProfile(PERSONAS.T5b, content, NOW, IDENTITY);
     expect(analysis.mode).toBe('emergency');
-    expect(analyzeSavedProfile(profile, {}, content, NOW).mode).not.toBe('emergency');
-    expect(analyzeSavedProfile(profile, PERSONAS.T5b, content, NOW).mode).toBe('emergency');
+    expect(analyzeSavedProfile(profile, {}, content).mode).not.toBe('emergency');
+    expect(analyzeSavedProfile(profile, PERSONAS.T5b, content).mode).toBe('emergency');
   });
 
   it('ignores other answers of the saved test', () => {
     const { profile, analysis } = buildProfile(PERSONAS.T1, content, NOW, IDENTITY);
-    expect(analyzeSavedProfile(profile, PERSONAS.T2, content, NOW)).toEqual(analysis);
+    expect(analyzeSavedProfile(profile, PERSONAS.T2, content)).toEqual(analysis);
   });
 });

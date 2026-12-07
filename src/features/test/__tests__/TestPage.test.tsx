@@ -69,50 +69,65 @@ const choose = (role: 'radio' | 'checkbox', name: string) =>
 const next = () => fireEvent.click(screen.getByRole('button', { name: t('test.next') }));
 const back = () => fireEvent.click(screen.getByRole('button', { name: t('test.back') }));
 
-const Q1 = 'Визнач свій тип шкіри';
-const Q2 = 'Опиши стан своєї шкіри зараз';
-const Q3 = 'Яка твоя головна мета у догляді?';
-const Q5 = 'Яких компонентів уникаєш у догляді?';
+const Q_AGE = 'Скільки тобі років?';
+const Q_SEX = 'Стать';
+const Q_WASH = 'Як почувається шкіра через пів години після вмивання, якщо нічого не наносити?';
+const Q_GOALS = 'Чого ти хочеш від догляду?';
+const Q_SAFETY = 'Чи стосується тебе щось із цього?';
 
+// The answers of every required question before the one that is being tested.
+const BEHAVIOUR: TestAnswers = {
+  q_after_wash: 'comfortable',
+  q_pores: 'barely_visible',
+  q_flaking: 'no',
+  q_tight_oily: 'no',
+  q_new_product: 'not_tried',
+  q_noticed: ['dull_uneven'],
+};
 const REQUIRED_DONE: TestAnswers = {
-  q1_base_type: 'dry',
-  q2_conditions: ['dehydrated'],
+  ...BEHAVIOUR,
   q3_goals: ['hydrate'],
   q4_reactions: ['none_noticed'],
 };
 
 describe('the first question', () => {
-  it('shows question 1 with progress, without "Back", and "Next" is off until an answer is chosen', () => {
+  it('shows the age question first, with progress, without "Back"; it is optional so it can be skipped', () => {
     setup();
-    expect(heading(Q1)).toBeInTheDocument();
+    expect(heading(Q_AGE)).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: t('test.progressLabel') })).toHaveAttribute(
       'aria-valuenow',
       '1',
     );
     expect(screen.queryByRole('button', { name: t('test.back') })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: t('test.skip') })).toBeInTheDocument();
+    expect(screen.getByText(t('test.optional'))).toBeInTheDocument();
+  });
+
+  it('a required question keeps "Next" off until an answer is chosen', () => {
+    const { store } = setup();
+    prefill(store, 'q_after_wash', {});
+    expect(heading(Q_WASH)).toBeInTheDocument();
+    expect(screen.getByText(t('test.required'))).toBeInTheDocument();
     expect(screen.getByRole('button', { name: t('test.next') })).toBeDisabled();
     expect(screen.queryByRole('button', { name: t('test.skip') })).not.toBeInTheDocument();
-    expect(screen.getByText(t('test.required'))).toBeInTheDocument();
 
-    choose('radio', 'Суха або схильна до сухості');
+    choose('radio', 'Стягнута, хочеться нанести крем');
     expect(screen.getByRole('button', { name: t('test.next') })).toBeEnabled();
   });
 
-  it('a description that is not supplied yet is not invented: only the option text is shown', () => {
-    setup();
-    expect(
-      screen.getByRole('radio', { name: 'Жирна або схильна до жирності' }),
-    ).toBeInTheDocument();
-    // no description lines under the options of question 1
+  it('shows the hint of the author under the title, and no invented option descriptions', () => {
+    const { store } = setup();
+    prefill(store, 'q_after_wash', {});
+    expect(screen.getByText(/Умий обличчя м’яким засобом/)).toBeInTheDocument();
     expect(screen.queryByText(t('common.contentPending'))).not.toBeInTheDocument();
   });
 
   it('saves every answer at once (autosave) with ISO dates', () => {
     const { store } = setup();
-    choose('radio', 'Нормальна / резистентна');
+    choose('radio', '25–34');
     const draft = store.getState().testDraft;
-    expect(draft.answers).toEqual({ q1_base_type: 'normal' });
-    expect(draft.currentQuestionId).toBe('q1_base_type');
+    expect(draft.answers).toEqual({ q10_age_band: '25_34' });
+    expect(draft.currentQuestionId).toBe('q10_age_band');
     expect(draft.startedAt).toBe('1970-01-01T00:00:00.000Z');
     expect(draft.updatedAt).toBe('1970-01-01T00:00:00.000Z');
   });
@@ -121,42 +136,38 @@ describe('the first question', () => {
 describe('moving between questions', () => {
   it('"Next" opens the next question and "Back" returns with the choice kept', () => {
     setup();
-    choose('radio', 'Суха або схильна до сухості');
+    choose('radio', '18–24');
     next();
-    expect(heading(Q2)).toBeInTheDocument();
+    expect(heading(Q_SEX)).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2');
 
     back();
-    expect(heading(Q1)).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Суха або схильна до сухості' })).toBeChecked();
+    expect(heading(Q_AGE)).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: '18–24' })).toBeChecked();
   });
 
-  it('the question is remembered: a reload in the middle of question 5 returns to question 5', () => {
+  it('the question is remembered: a reload in the middle of the test returns to the same question', () => {
     const adapter = createMemoryAdapter();
     setup({ adapter });
-    choose('radio', 'Суха або схильна до сухості');
+    choose('radio', '18–24');
     next();
-    choose('checkbox', 'Зневоднена');
+    choose('radio', 'Жіноча');
     next();
-    choose('checkbox', 'Зволожити шкіру, зменшити стягнутість і лущення');
-    next();
-    choose('checkbox', 'Ні, не помічала(-в)');
-    next();
-    expect(heading(Q5)).toBeInTheDocument();
-    choose('checkbox', 'Силікони');
+    expect(heading(Q_WASH)).toBeInTheDocument();
+    choose('radio', 'Комфортно, нічого не відчуваю');
 
     cleanup(); // the page is closed
     setup({ adapter }); // and opened again over the same saved data
-    expect(heading(Q5)).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: 'Силікони' })).toBeChecked();
+    expect(heading(Q_WASH)).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Комфортно, нічого не відчуваю' })).toBeChecked();
     back();
-    expect(screen.getByRole('checkbox', { name: 'Ні, не помічала(-в)' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Жіноча' })).toBeChecked();
   });
 
   it('starts from the first question when the saved question no longer exists', () => {
     const { store } = setup();
     prefill(store, 'a_question_that_was_removed', {});
-    expect(heading(Q1)).toBeInTheDocument();
+    expect(heading(Q_AGE)).toBeInTheDocument();
   });
 });
 
@@ -197,106 +208,70 @@ describe('exclusive options and free text', () => {
   });
 });
 
-describe('question 6.1 and the effects', () => {
+describe('the cycle question and the effects', () => {
   const ANSWERS = { ...REQUIRED_DONE, q5_avoid: ['none'] };
 
   it('"Not relevant" does not open the effects', () => {
     const { store } = setup();
     prefill(store, 'q6_1_cycle', ANSWERS);
-    choose('checkbox', 'Не актуально для мене');
+    choose('radio', 'Не актуально для мене (більше не питаємо)');
     next();
-    expect(heading('Скільки засобів ти зазвичай використовуєш у догляді?')).toBeInTheDocument();
+    expect(heading(Q_SAFETY)).toBeInTheDocument();
     expect(store.getState().testDraft.answers).not.toHaveProperty('q6_1_effects');
   });
 
-  it('"Yes, before menstruation" opens the effects, and "Back" from them returns to 6.1', () => {
+  it('"Yes, before menstruation" opens the effects, and "Back" from them returns to the cycle question', () => {
     const { store } = setup();
     prefill(store, 'q6_1_cycle', ANSWERS);
-    choose('checkbox', 'Так, перед менструацією');
+    choose('radio', 'Так, перед менструацією');
     next();
-    expect(
-      screen.getByRole('checkbox', { name: 'Поява або посилення висипань' }),
-    ).toBeInTheDocument();
-    // the question has its own title now (written at the author's request), not "pending"
+    expect(screen.getByRole('checkbox', { name: 'Більше висипань' })).toBeInTheDocument();
     expect(
       screen.queryByRole('heading', { name: t('common.contentPending') }),
     ).not.toBeInTheDocument();
     back();
-    expect(screen.getByRole('checkbox', { name: 'Так, перед менструацією' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Так, перед менструацією' })).toBeChecked();
   });
 
-  it('changing 6.1 to "Not relevant" drops the effects that were chosen before', () => {
+  it('changing the cycle answer to "Not relevant" drops the effects that were chosen before', () => {
     const { store } = setup();
     prefill(store, 'q6_1_cycle', {
       ...ANSWERS,
-      q6_1_cycle: ['pre_menstrual'],
+      q6_1_cycle: 'pre_menstrual',
       q6_1_effects: ['oilier'],
     });
-    choose('checkbox', 'Не актуально для мене');
+    choose('radio', 'Не актуально для мене (більше не питаємо)');
     expect(store.getState().testDraft.answers).toEqual({
       ...ANSWERS,
-      q6_1_cycle: ['not_relevant'],
+      q6_1_cycle: 'not_relevant',
     });
+  });
+
+  it('the cycle questions are not asked after the answer "Male"', () => {
+    const { store } = setup();
+    prefill(store, 'q6_sex', { q6_sex: 'male' });
+    choose('radio', 'Чоловіча');
+    expect(screen.getByRole('radio', { name: 'Чоловіча' })).toBeChecked();
+    expect(store.getState().testDraft.answers).toEqual({ q6_sex: 'male' });
   });
 });
 
-describe('the contradiction in question 2', () => {
-  const START: TestAnswers = { q1_base_type: 'dry' };
+describe('an option hidden by an earlier answer', () => {
+  it('the anti-age goal is not offered under 18, and is offered otherwise', () => {
+    const { store } = setup();
+    prefill(store, 'q3_goals', { ...BEHAVIOUR, q10_age_band: 'under_18' });
+    expect(heading(Q_GOALS)).toBeInTheDocument();
+    expect(
+      screen.queryByRole('checkbox', { name: 'Пружність, менше зморшок' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('checkbox', { name: 'Зволожити шкіру, менше стягнутості й лущення' }),
+    ).toBeInTheDocument();
+    cleanup();
 
-  function atQuestion2() {
-    const ctx = setup();
-    prefill(ctx.store, 'q2_conditions', START);
-    return ctx;
-  }
-
-  it('"Stable" with "Sensitive" asks to clarify, with two ways out', () => {
-    atQuestion2();
-    choose('checkbox', 'Стабільна');
-    choose('checkbox', 'Чутлива');
-    next();
-    expect(screen.getByRole('dialog', { name: t('test.contradictionTitle') })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: t('test.keepBoth') })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: t('test.removeStable') })).toBeInTheDocument();
-  });
-
-  it('"Keep both" continues with both answers', () => {
-    const { store } = atQuestion2();
-    choose('checkbox', 'Стабільна');
-    choose('checkbox', 'Реактивна');
-    next();
-    fireEvent.click(screen.getByRole('button', { name: t('test.keepBoth') }));
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(heading(Q3)).toBeInTheDocument();
-    expect(store.getState().testDraft.answers.q2_conditions).toEqual(['stable', 'reactive']);
-  });
-
-  it('"Remove Stable" removes it and continues', () => {
-    const { store } = atQuestion2();
-    choose('checkbox', 'Стабільна');
-    choose('checkbox', 'З висипаннями / запаленнями');
-    next();
-    fireEvent.click(screen.getByRole('button', { name: t('test.removeStable') }));
-    expect(heading(Q3)).toBeInTheDocument();
-    expect(store.getState().testDraft.answers.q2_conditions).toEqual(['breakouts']);
-  });
-
-  it('Escape means "keep both": the test is never blocked', () => {
-    const { store } = atQuestion2();
-    choose('checkbox', 'Стабільна');
-    choose('checkbox', 'Чутлива');
-    next();
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(heading(Q3)).toBeInTheDocument();
-    expect(store.getState().testDraft.answers.q2_conditions).toEqual(['stable', 'sensitive']);
-  });
-
-  it('"Stable" alone or with "Dehydrated" goes on without a question', () => {
-    atQuestion2();
-    choose('checkbox', 'Стабільна');
-    choose('checkbox', 'Зневоднена');
-    next();
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(heading(Q3)).toBeInTheDocument();
+    const adult = setup();
+    prefill(adult.store, 'q3_goals', { ...BEHAVIOUR, q10_age_band: '18_24' });
+    expect(screen.getByRole('checkbox', { name: 'Пружність, менше зморшок' })).toBeInTheDocument();
   });
 });
 
@@ -316,7 +291,7 @@ describe('the whole test', () => {
     }
   }
 
-  it('can be finished by answering only the required questions (6, 6.1 and the safety block skipped)', () => {
+  it('can be finished by answering only the required questions (age, sex, cycle and the safety block skipped)', () => {
     const { store, router } = setup();
     answerRequiredAndSkipTheRest();
 
@@ -326,8 +301,12 @@ describe('the whole test', () => {
     expect(draft.currentQuestionId).toBeNull();
     expect(draft.startedAt).not.toBeNull();
     expect(Object.keys(draft.answers)).toEqual([
-      'q1_base_type',
-      'q2_conditions',
+      'q_after_wash',
+      'q_pores',
+      'q_flaking',
+      'q_tight_oily',
+      'q_new_product',
+      'q_noticed',
       'q3_goals',
       'q4_reactions',
       'q5_avoid',
@@ -338,7 +317,7 @@ describe('the whole test', () => {
 
   it('the last question offers "Finish" instead of "Next"', () => {
     const { store } = setup();
-    prefill(store, 'q10_age_band', {});
+    prefill(store, 'q9_safety_flags', {});
     expect(screen.getByRole('button', { name: t('test.finish') })).toBeEnabled();
     expect(screen.queryByRole('button', { name: t('test.next') })).not.toBeInTheDocument();
   });
@@ -351,16 +330,17 @@ describe('the whole test', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(t('test.optional'))).toBeInTheDocument();
     expect(
-      screen.getByRole('checkbox', { name: 'Вагітність або планування вагітності' }),
+      screen.getByRole('checkbox', { name: 'Вагітність або плануєш вагітність' }),
     ).toBeInTheDocument();
+    // it is the last question: skipping finishes, and the first missing required one comes back
     fireEvent.click(screen.getByRole('button', { name: t('test.skip') }));
-    expect(screen.getByRole('radio', { name: '18–24' })).toBeInTheDocument();
+    expect(heading(Q_WASH)).toBeInTheDocument();
   });
 
   it('after the end the raw answers stay saved for the profile', () => {
     const { store } = setup();
     answerRequiredAndSkipTheRest();
-    expect(Object.keys(store.getState().testDraft.answers)).toHaveLength(7);
+    expect(Object.keys(store.getState().testDraft.answers)).toHaveLength(11);
   });
 
   it('a finished test sends /test to the result', async () => {
@@ -420,11 +400,11 @@ describe('edge cases of the content', () => {
 
   it('finishing with a required answer missing returns to that question', () => {
     const { store } = setup();
-    // 7 questions are required, but only the last visible one is answered and "finished" is pressed
-    prefill(store, 'q10_age_band', { q10_age_band: '18_24' });
+    // 11 questions are required, but only the last visible one is open and "finished" is pressed
+    prefill(store, 'q9_safety_flags', { q10_age_band: '18_24' });
     fireEvent.click(screen.getByRole('button', { name: t('test.finish') }));
-    expect(heading(Q1)).toBeInTheDocument();
-    expect(store.getState().testDraft.currentQuestionId).toBe('q1_base_type');
+    expect(heading(Q_WASH)).toBeInTheDocument();
+    expect(store.getState().testDraft.currentQuestionId).toBe('q_after_wash');
   });
 });
 
@@ -440,7 +420,7 @@ describe('a scoped test (changing one group on the profile screen)', () => {
     const { store, router } = setup({ path: '/test?only=q3_goals' });
     prefill(store, 'q3_goals', FULL);
 
-    expect(heading(Q3)).toBeInTheDocument();
+    expect(heading(Q_GOALS)).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '1');
     expect(screen.queryByRole('button', { name: t('test.back') })).not.toBeInTheDocument();
 
@@ -452,7 +432,7 @@ describe('a scoped test (changing one group on the profile screen)', () => {
 
   it('the cycle effects join the group only when the cycle answer opens them', () => {
     const { store } = setup({ path: '/test?only=q6_1_cycle,q6_1_effects' });
-    prefill(store, 'q6_1_cycle', { ...FULL, q6_1_cycle: ['pre_menstrual'] });
+    prefill(store, 'q6_1_cycle', { ...FULL, q6_1_cycle: 'pre_menstrual' });
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '2');
   });
 

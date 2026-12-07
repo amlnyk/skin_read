@@ -135,8 +135,10 @@ describe('buildBaseRoutine: rules', () => {
 
   it('a candidate that clashes with a reaction is not offered, with no restriction it is', () => {
     const base: TestAnswers = {
-      q1_base_type: 'oily',
-      q2_conditions: ['breakouts'],
+      q_after_wash: 'all_shiny',
+      q_pores: 'most_of_face',
+      q_flaking: 'no',
+      q_noticed: ['breakouts'],
       q3_goals: ['reduce_breakouts'],
       q4_reactions: ['none_noticed'],
     };
@@ -176,8 +178,10 @@ describe('buildBaseRoutine: rules', () => {
 
   it('a morning optional step stands before sunscreen, which stays the last step', () => {
     const answers: TestAnswers = {
-      q1_base_type: 'dry',
-      q2_conditions: ['dehydrated'],
+      q_after_wash: 'tight',
+      q_pores: 'barely_visible',
+      q_flaking: 'sometimes',
+      q_tight_oily: 'sometimes',
       q3_goals: ['hydrate'],
     };
     const { am } = routineOf(answers);
@@ -354,9 +358,9 @@ describe('buildShoppingNeeds', () => {
     expect(notNow.every((i) => i.reason === 'mode')).toBe(true);
   });
 
-  it('T8: the reason is the medical note', () => {
+  it('T8: the doctor advice (the mode) is the reason, no actives are offered', () => {
     const notNow = needsOf(PERSONAS.T8).filter((i) => i.priority === 'not_now');
-    expect(notNow.every((i) => i.reason === 'medical')).toBe(true);
+    expect(notNow.every((i) => i.reason === 'mode')).toBe(true);
   });
 
   it('T6: the anti-age candidate is "not needed now" because of the age', () => {

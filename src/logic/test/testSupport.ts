@@ -11,6 +11,7 @@ export function option(id: string, extra: Partial<Question['options'][number]> =
     proposed: false,
     hasText: false,
     ...extra,
+    showIf: extra.showIf ?? null,
   };
 }
 

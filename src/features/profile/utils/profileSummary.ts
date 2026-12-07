@@ -1,8 +1,7 @@
 import { t, type MessageKey } from '@/i18n';
-import type { ProfileAnalysis } from '@/logic/profile';
-import { QUESTION_IDS } from '@/schemas';
+import { conditionName, shownConditions, type ProfileAnalysis } from '@/logic/profile';
 import type { ContentBundle, Mode, SkinProfile } from '@/types';
-import { optionLabel } from './labels';
+import { typeLabel } from './labels';
 import { avoidChips, lookForChips, recommendationsFor } from './resultSummary';
 
 // "Головне зараз" follows the mode of the profile (the order of the algorithm).
@@ -46,7 +45,6 @@ export function summarizeProfile(
   analysis: ProfileAnalysis,
   bundle: ContentBundle,
 ): ProfileSummary {
-  const questions = bundle.questionnaire;
   // One chip per component group: a reaction and an avoided component of the same group
   // (for example essential oils) give one chip, under a short name.
   const restrictionIds = [
@@ -58,16 +56,11 @@ export function summarizeProfile(
     return key ? [t(key)] : [];
   });
   const recommendations = recommendationsFor(analysis.textBlocks, bundle.recommendations);
-  const typeName =
-    (profile.baseType &&
-      bundle.skinTypes.find((item) => item.baseType === profile.baseType)?.nameUk) ??
-    optionLabel(questions, QUESTION_IDS.baseType, profile.baseType ?? 'unsure');
-
   return {
-    typeName,
-    conditions: profile.conditions.map((id) => ({
+    typeName: typeLabel(bundle, profile.baseType),
+    conditions: shownConditions(profile.conditions).map((id) => ({
       id,
-      label: optionLabel(questions, QUESTION_IDS.conditions, id),
+      label: conditionName(bundle, id) ?? t('common.contentPending'),
     })),
     restrictions,
     lookFor: lookForChips(recommendations, analysis.restrictions.reactions, analysis.minorMode),

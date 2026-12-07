@@ -19,7 +19,6 @@ import styles from './ResultPage.module.css';
 // Service notes: the ids come from the algorithm, the interface texts from i18n.
 const NOTE_KEYS: Record<ProfileNote, MessageKey> = {
   type_unsure_retest: 'profile.noteTypeUnsureRetest',
-  combination_text_pending: 'profile.noteCombinationTextPending',
   suggest_cycle_diary: 'profile.noteSuggestCycleDiary',
 };
 
@@ -69,8 +68,7 @@ export function ResultPage() {
 
   const summary = summarizeProfile(profile, analysis, bundle);
   const seeDoctor = analysis.mode === 'see_doctor' || analysis.mode === 'emergency';
-  const hasNotes =
-    analysis.notes.length > 0 || analysis.contradictions.length > 0 || analysis.minorMode;
+  const hasNotes = analysis.notes.length > 0 || analysis.minorMode;
 
   const onNext = () => {
     confirm();
@@ -126,9 +124,6 @@ export function ResultPage() {
         {hasNotes ? (
           <Card title={t('profile.notesTitle')} tone="ink" variant="dashed">
             <ul className={styles.list}>
-              {analysis.contradictions.length > 0 ? (
-                <li>{t('profile.contradictionNote')}</li>
-              ) : null}
               {analysis.minorMode ? <li>{t('profile.minorNote')}</li> : null}
               {analysis.notes.map((note) => (
                 <li key={note}>{t(NOTE_KEYS[note])}</li>

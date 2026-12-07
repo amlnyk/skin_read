@@ -12,7 +12,7 @@ import styles from './ProfilePage.module.css';
 // Figma 23 «Профіль»: the skin by the test, «Головне зараз», the components to look for and to
 // avoid, the local account and the ways to the test and the settings.
 export function ProfilePage() {
-  const { content, clock } = useServices();
+  const { content } = useServices();
   const store = useAppStoreApi();
   const profile = useAppStore((state) => state.profile);
   const answers = useAppStore((state) => state.testDraft.answers);
@@ -23,9 +23,9 @@ export function ProfilePage() {
 
   const summary = useMemo(() => {
     if (!profile) return null;
-    const analysis = analyzeSavedProfile(profile, answers, bundle, clock.now());
+    const analysis = analyzeSavedProfile(profile, answers, bundle);
     return summarizeProfile(profile, analysis, bundle);
-  }, [profile, answers, bundle, clock]);
+  }, [profile, answers, bundle]);
 
   const retake = () => {
     store.getState().actions.testDraft.clear();

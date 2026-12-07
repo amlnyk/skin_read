@@ -39,11 +39,11 @@ describe('content/cosmetologist tables', () => {
     expect(result.groups).toEqual(json('ingredient-groups.json').items);
   });
 
-  it('the dictionaries are read from the questions the app really asks', () => {
+  it('the dictionaries are read from the questions and states the app really has', () => {
     const dict = buildDictionaries(json('questionnaire.json'), json('conditions.json'));
-    expect(QUESTION_IDS.conditions).toBe('q2_conditions');
     expect(QUESTION_IDS.goals).toBe('q3_goals');
     expect(QUESTION_IDS.reactions).toBe('q4_reactions');
+    // the states are derived from the answers: their names come from conditions.json
     expect(dict.conditions.map((entry) => entry.id)).toContain('sensitive');
     expect(dict.goals.map((entry) => entry.id)).toContain('hydrate');
     expect(dict.reactions.map((entry) => entry.id)).not.toContain('none_noticed');

@@ -131,6 +131,18 @@ export const safetyMessageSchema = z.object({
 export type SafetyMessage = z.infer<typeof safetyMessageSchema>;
 
 // ---- Questionnaire (the whole test is driven by this data) ----
+// shown only when the answer to `questionId` contains any of `anyOf` and none of `noneOf`
+// (a skipped answer passes `noneOf`)
+const showIfSchema = z
+  .object({
+    questionId: idSchema,
+    anyOf: z.array(idSchema).min(1).optional(),
+    noneOf: z.array(idSchema).min(1).optional(),
+  })
+  .refine((rule) => rule.anyOf !== undefined || rule.noneOf !== undefined, {
+    message: 'showIf needs anyOf or noneOf',
+  });
+
 export const questionOptionSchema = z.object({
   id: idSchema,
   label: text,
@@ -141,6 +153,8 @@ export const questionOptionSchema = z.object({
   proposed: z.boolean(),
   // the option has a free text field ("Other")
   hasText: z.boolean(),
+  // an option can be hidden by an earlier answer (for example no anti-age goal under 18)
+  showIf: showIfSchema.nullable().default(null),
 });
 export type QuestionOption = z.infer<typeof questionOptionSchema>;
 
@@ -151,18 +165,8 @@ export const questionSchema = z.object({
   description: text,
   required: z.boolean(),
   options: z.array(questionOptionSchema),
-  // shown only when the answer to `questionId` contains any of `anyOf` and none of `noneOf`
-  // (a skipped answer passes `noneOf`); null = always shown
-  showIf: z
-    .object({
-      questionId: idSchema,
-      anyOf: z.array(idSchema).min(1).optional(),
-      noneOf: z.array(idSchema).min(1).optional(),
-    })
-    .refine((rule) => rule.anyOf !== undefined || rule.noneOf !== undefined, {
-      message: 'showIf needs anyOf or noneOf',
-    })
-    .nullable(),
+  // null = always shown
+  showIf: showIfSchema.nullable(),
 });
 export type Question = z.infer<typeof questionSchema>;
 

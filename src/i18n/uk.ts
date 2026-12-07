@@ -225,7 +225,7 @@ export const uk = {
     welcomeTitle: 'Зрозумій свою шкіру',
     whatsNext: 'Що тебе чекає',
     featureTest: 'Тест про твою шкіру',
-    featureTestText: 'кілька хвилин, 10 питань',
+    featureTestText: 'кілька хвилин',
     featureRoutine: 'Рутина ранок і вечір',
     featureRoutineText: 'з того, що в тебе вже є',
     featureScan: 'Сканер складу',
@@ -266,8 +266,12 @@ export const uk = {
     selectedCount: 'Обрано {count}',
     analysing: 'Читаємо твою шкіру…',
     topic: {
-      q1_base_type: 'Базовий тип',
-      q2_conditions: 'Стан зараз',
+      q_after_wash: 'Базовий тип',
+      q_pores: 'Базовий тип',
+      q_flaking: 'Базовий тип',
+      q_tight_oily: 'Стан зараз',
+      q_new_product: 'Стан зараз',
+      q_noticed: 'Стан зараз',
       q3_goals: 'Цілі',
       q4_reactions: 'Реакції',
       q5_avoid: 'Уподобання',
@@ -284,10 +288,6 @@ export const uk = {
     optional: 'Можна пропустити',
     otherLabel: 'Уточнення',
     empty: 'Тест ще готується.',
-    contradictionTitle: 'Уточни, що ближче до істини зараз',
-    contradictionText: 'Деякі з вибраних варіантів можуть суперечити один одному.',
-    keepBoth: 'Залишити обидва',
-    removeStable: 'Прибрати «Стабільна»',
   },
   profile: {
     eyebrow: 'Твій профіль',
@@ -352,8 +352,6 @@ export const uk = {
     avoidLabel: 'Небажані компоненти',
     medicalTitle: 'Медичні примітки',
     notesTitle: 'Примітки',
-    contradictionNote:
-      'Обидві відповіді залишено, хоча вони можуть суперечити одна одній. Застосунок діятиме обережніше.',
     minorNote: 'Рекомендації для тебе будуть особливо обережними.',
     notSpecified: 'Не вказано',
     confirm: 'Сформувати рутину',
@@ -378,10 +376,9 @@ export const uk = {
     privacyLink: 'Конфіденційність',
     disclaimerLink: 'Медичне застереження',
     updatedAt: 'Оновлено: {date}',
+    typeUnsureName: 'Не визначено',
     noteTypeUnsureRetest:
-      'Тип шкіри поки не визначено. Пройди тест ще раз, коли зможеш його оцінити.',
-    noteCombinationTextPending:
-      'Окремого опису для комбінованої шкіри ще немає: показано опис базового типу.',
+      'Тип шкіри поки не визначено. Показуємо базову рутину. Пройди питання ще раз через тиждень.',
     noteSuggestCycleDiary:
       'Ти помічаєш зміни шкіри під час циклу. Їх можна відстежувати в щоденнику.',
   },

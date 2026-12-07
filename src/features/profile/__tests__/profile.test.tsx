@@ -172,11 +172,11 @@ describe('ResultPage', () => {
     expect(screen.getByText(t('profile.noteSuggestCycleDiary'))).toBeInTheDocument();
   });
 
-  it('T3: a kept contradiction is said out loud', () => {
+  it('T3: answers that disagree give an undefined type and the retest note', () => {
     setup('/test/result', 'demo', (s) => {
       finish(s, PERSONAS.T3);
     });
-    expect(screen.getByText(t('profile.contradictionNote'))).toBeInTheDocument();
+    expect(screen.getAllByText(t('profile.noteTypeUnsureRetest')).length).toBeGreaterThan(0);
   });
 
   it('T6: the minor note and the "retest" note', () => {
@@ -224,7 +224,7 @@ describe('ResultPage', () => {
     expect(screen.getByText(t('common.contentPending'))).toBeInTheDocument();
   });
 
-  it('T8: both flags are medical notes; the texts are not there yet, so nothing is invented', () => {
+  it('T8: both flags are medical notes and send to a doctor; the texts are not there yet, so nothing is invented', () => {
     setup('/test/result', 'demo', (s) => {
       finish(s, PERSONAS.T8);
     });
@@ -240,7 +240,7 @@ describe('ResultPage', () => {
       within(section).getByText(optionLabel(questions, 'q9_safety_flags', 'pregnancy_or_planning')),
     ).toBeInTheDocument();
     expect(within(section).getAllByText(t('common.contentPending'))).toHaveLength(2);
-    expect(screen.queryByText(t('profile.doctorBannerTitle'))).not.toBeInTheDocument();
+    expect(screen.getByText(t('profile.doctorBannerTitle'))).toBeInTheDocument();
   });
 });
 

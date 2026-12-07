@@ -1,5 +1,5 @@
 import type { Question, TestAnswers } from '@/types';
-import { getVisibleQuestions, selectedOptionIds } from './visibility';
+import { getVisibleOptions, getVisibleQuestions, selectedOptionIds } from './visibility';
 
 type Answer = TestAnswers[string];
 
@@ -31,7 +31,7 @@ export function applySelection(
 }
 
 /**
- * Removes answers that no longer count: answers of questions that are hidden now
+ * Removes answers that no longer count: answers of questions or options that are hidden now
  * (for example the cycle effects after "Not relevant"), and free texts of options that are
  * not selected any more. Answers to questions the questionnaire does not know are kept.
  */
@@ -52,7 +52,15 @@ export function pruneHiddenAnswers(
   for (const [key, value] of Object.entries(answers)) {
     const owner = known.get(key);
     if (owner) {
-      if (visibleIds.has(key)) result[key] = value;
+      if (!visibleIds.has(key)) continue;
+      // Options hidden by an earlier answer no longer count (anti-age goal after "under 18").
+      const hidden = new Set(
+        owner.options
+          .map((option) => option.id)
+          .filter((id) => !getVisibleOptions(owner, answers).some((option) => option.id === id)),
+      );
+      if (Array.isArray(value)) result[key] = value.filter((id) => !hidden.has(id));
+      else if (!hidden.has(value)) result[key] = value;
       continue;
     }
     const textOwner = textKeys.get(key);

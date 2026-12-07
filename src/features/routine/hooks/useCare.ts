@@ -34,8 +34,8 @@ export function useCare() {
   const bundle = content.bundle;
 
   const analysis = useMemo(
-    () => (profile ? analyzeSavedProfile(profile, testAnswers, bundle, clock.now()) : null),
-    [profile, testAnswers, bundle, clock],
+    () => (profile ? analyzeSavedProfile(profile, testAnswers, bundle) : null),
+    [profile, testAnswers, bundle],
   );
 
   const notes = useMemo(
@@ -83,6 +83,7 @@ export function useCare() {
     analysis,
     setup,
     routines,
+    products,
     notes,
     needs,
     needStates,

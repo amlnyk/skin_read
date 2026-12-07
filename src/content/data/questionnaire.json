@@ -1,332 +1,65 @@
 {
   "items": [
     {
-      "id": "q1_base_type",
-      "source": "Figma skin_read, тексти авторки (вузли 23:459, 27:565, 27:654), 2026-11-26; content/source/message.txt, розділ 09",
+      "id": "q10_age_band",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
       "reviewStatus": "draft",
       "type": "single",
-      "text": "Визнач свій тип шкіри",
-      "description": null,
-      "required": true,
+      "text": "Скільки тобі років?",
+      "description": "Ці відповіді роблять рекомендації безпечнішими; їх можна пропустити",
+      "required": false,
       "options": [
         {
-          "id": "oily",
-          "label": "Жирна або схильна до жирності",
-          "description": "Помітні пори, блиск у Т-зоні або на всьому обличчі, часті висипання, схильність до комедонів.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "dry",
-          "label": "Суха або схильна до сухості",
-          "description": "Відчуття стягнутості, тьмяність, можуть з’являтися лущення, пори майже непомітні.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "normal",
-          "label": "Нормальна / резистентна",
-          "description": "Збалансована, комфортна, не реагує на більшість засобів, пори майже непомітні, шкіра рівномірна й стійка до зовнішніх факторів.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "unsure",
-          "label": "Не впевнена(-ий)",
-          "description": null,
-          "exclusive": false,
-          "proposed": true,
-          "hasText": false
-        }
-      ],
-      "showIf": null
-    },
-    {
-      "id": "q2_conditions",
-      "source": "Figma skin_read, тексти авторки (вузли 23:459, 27:565, 27:654), 2026-11-26; content/source/message.txt, розділ 09",
-      "reviewStatus": "draft",
-      "type": "multi",
-      "text": "Опиши стан своєї шкіри зараз",
-      "description": null,
-      "required": true,
-      "options": [
-        {
-          "id": "dehydrated",
-          "label": "Зневоднена",
-          "description": "Шкіра може бути жирною, але відчувається стягнутою; дрібні зморшки, тьмяність.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "sensitive",
-          "label": "Чутлива",
-          "description": "Швидко реагує на нові засоби: почервоніння, поколювання або печіння.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "reactive",
-          "label": "Реактивна",
-          "description": "Сильне подразнення, свербіж чи висип одразу після контакту з косметикою або зовнішніми чинниками.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "combination",
-          "label": "Комбінована",
-          "description": "Різні ділянки поводяться по-різному: частково сухість, частково жирність або нормальні зони.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "breakouts",
-          "label": "З висипаннями / запаленнями",
-          "description": "Прищі, комедони, постакне.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "pigmentation",
-          "label": "З пігментацією",
-          "description": "Плями після сонця або запалень (PIH, PIE).",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "aging_signs",
-          "label": "З ознаками вікових змін",
-          "description": "Знижена пружність, зморшки, тьмяність, втрата еластичності.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "stable",
-          "label": "Стабільна",
-          "description": "Рівний тон, без подразнень, добре переносить більшість засобів.",
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        }
-      ],
-      "showIf": null
-    },
-    {
-      "id": "q3_goals",
-      "source": "Figma skin_read, тексти авторки (вузли 23:459, 27:565, 27:654), 2026-11-26; content/source/message.txt, розділ 09",
-      "reviewStatus": "draft",
-      "type": "multi",
-      "text": "Яка твоя головна мета у догляді?",
-      "description": null,
-      "required": true,
-      "options": [
-        {
-          "id": "reduce_breakouts",
-          "label": "Зменшити запалення, висипання або комедони",
+          "id": "under_18",
+          "label": "до 18",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
-          "id": "hydrate",
-          "label": "Зволожити шкіру, зменшити стягнутість і лущення",
+          "id": "18_24",
+          "label": "18–24",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
-          "id": "reduce_oiliness",
-          "label": "Зменшити жирність і блиск",
+          "id": "25_34",
+          "label": "25–34",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
-          "id": "even_tone",
-          "label": "Вирівняти тон, освітлити пігментацію або постакне",
+          "id": "35_plus",
+          "label": "35+",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
-          "id": "anti_aging",
-          "label": "Антивіковий догляд (пружність, зморшки)",
+          "id": "declined",
+          "label": "Не хочу вказувати",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "maintain_healthy",
-          "label": "Підтримка здорової, стабільної шкіри",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "other",
-          "label": "Інше (вкажи своє)",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": true
-        }
-      ],
-      "showIf": null
-    },
-    {
-      "id": "q4_reactions",
-      "source": "Figma skin_read, тексти авторки (вузли 23:459, 27:565, 27:654), 2026-11-26; content/source/message.txt, розділ 09",
-      "reviewStatus": "draft",
-      "type": "multi",
-      "text": "Чи є у тебе алергії або реакції на певні групи активів?",
-      "description": null,
-      "required": true,
-      "options": [
-        {
-          "id": "acids",
-          "label": "Так, на кислоти (AHA, BHA, PHA)",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "retinoids",
-          "label": "Так, на ретиноїди (ретинол, ретиналь, третиноїн)",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "fragrance_essential_oils",
-          "label": "Так, на ефірні олії / ароматизатори",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "preservatives_alcohol",
-          "label": "Так, на консерванти або спирт",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "other",
-          "label": "Так, на інші компоненти (вкажи які)",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": true
-        },
-        {
-          "id": "none_noticed",
-          "label": "Ні, не помічала(-в)",
-          "description": null,
-          "exclusive": true,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "unknown",
-          "label": "Не знаю / не перевіряла(-в)",
-          "description": null,
-          "exclusive": true,
-          "proposed": false,
-          "hasText": false
-        }
-      ],
-      "showIf": null
-    },
-    {
-      "id": "q5_avoid",
-      "source": "Figma skin_read, тексти авторки (вузли 23:459, 27:565, 27:654), 2026-11-26; content/source/message.txt, розділ 09",
-      "reviewStatus": "draft",
-      "type": "multi",
-      "text": "Яких компонентів уникаєш у догляді?",
-      "description": null,
-      "required": true,
-      "options": [
-        {
-          "id": "silicones",
-          "label": "Силікони",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "sulfates",
-          "label": "Сульфати (SLS/SLES)",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "parabens",
-          "label": "Парабени",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "fragrance_essential_oils",
-          "label": "Аромати / ефірні олії",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "alcohol",
-          "label": "Спирт",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "comedogenic_oils",
-          "label": "Комедогенні олії",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "none",
-          "label": "Не уникаю нічого, орієнтуюсь на загальну формулу",
-          "description": null,
-          "exclusive": true,
-          "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         }
       ],
       "showIf": null
     },
     {
       "id": "q6_sex",
-      "source": "content/source/message.txt, розділ 09",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
       "reviewStatus": "draft",
       "type": "single",
       "text": "Стать",
@@ -339,7 +72,8 @@
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "male",
@@ -347,7 +81,8 @@
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "other_or_undisclosed",
@@ -355,17 +90,675 @@
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q_after_wash",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "single",
+      "text": "Як почувається шкіра через пів години після вмивання, якщо нічого не наносити?",
+      "description": "Умий обличчя м’яким засобом і нічого не наноси. Через 30 хвилин подивись у дзеркало й легко притисни серветку окремо до лоба, носа й щік: жирний слід покаже, де шкіра виділяє більше себуму.",
+      "required": true,
+      "options": [
+        {
+          "id": "tight",
+          "label": "Стягнута, хочеться нанести крем",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "comfortable",
+          "label": "Комфортно, нічого не відчуваю",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "tzone_shiny_cheeks_comfortable",
+          "label": "Блищить лише Т-зона (лоб, ніс, підборіддя), щоки комфортні",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "tzone_shiny_cheeks_tight",
+          "label": "Блищить Т-зона, а щоки стягнуті",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "all_shiny",
+          "label": "Блищить усе обличчя",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "unsure",
+          "label": "Не знаю",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q_pores",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "single",
+      "text": "Наскільки помітні пори?",
+      "description": null,
+      "required": true,
+      "options": [
+        {
+          "id": "most_of_face",
+          "label": "Помітні на більшій частині обличчя",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "nose_only",
+          "label": "Помітні лише на носі й поруч",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "barely_visible",
+          "label": "Майже непомітні",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "unsure",
+          "label": "Не знаю",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q_flaking",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "single",
+      "text": "Чи буває, що шкіра лущиться?",
+      "description": null,
+      "required": true,
+      "options": [
+        {
+          "id": "often",
+          "label": "Часто",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "sometimes",
+          "label": "Іноді, наприклад узимку",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "no",
+          "label": "Ні",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q_tight_oily",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "single",
+      "text": "Чи буває так: шкіра блищить або жирна, але водночас відчувається стягнутою?",
+      "description": null,
+      "required": true,
+      "options": [
+        {
+          "id": "often",
+          "label": "Так, часто",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "sometimes",
+          "label": "Іноді",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "no",
+          "label": "Ні",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "unsure",
+          "label": "Не знаю",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q_new_product",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "single",
+      "text": "Як шкіра зазвичай реагує на новий засіб?",
+      "description": null,
+      "required": true,
+      "options": [
+        {
+          "id": "no_reaction",
+          "label": "Зазвичай ніяк, усе підходить",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "mild_reaction",
+          "label": "Буває почервоніння, поколювання або печіння",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "strong_reaction",
+          "label": "Сильне подразнення, свербіж чи висип одразу після контакту",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "not_tried",
+          "label": "Не пробувала(-в) нових засобів останнім часом",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q_noticed",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "multi",
+      "text": "Що з цього ти помічаєш зараз?",
+      "description": null,
+      "required": true,
+      "options": [
+        {
+          "id": "breakouts",
+          "label": "Прищі або запалення",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "comedones",
+          "label": "Чорні цятки, закриті комедони",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "pigmentation",
+          "label": "Плями після сонця або після прищів",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "aging",
+          "label": "Зморшки, шкіра стала менш пружною",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "dull_uneven",
+          "label": "Тьмяний, нерівний тон",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "mixed_areas",
+          "label": "Різні ділянки поводяться по-різному: десь сухо, десь жирно",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "nothing",
+          "label": "Нічого з цього",
+          "description": null,
+          "exclusive": true,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q3_goals",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "multi",
+      "text": "Чого ти хочеш від догляду?",
+      "description": null,
+      "required": true,
+      "options": [
+        {
+          "id": "reduce_breakouts",
+          "label": "Менше запалень, висипань або комедонів",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "hydrate",
+          "label": "Зволожити шкіру, менше стягнутості й лущення",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "reduce_oiliness",
+          "label": "Менше жирності й блиску",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "even_tone",
+          "label": "Рівніший тон, світліші плями й сліди після прищів",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "anti_aging",
+          "label": "Пружність, менше зморшок",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": {
+            "questionId": "q10_age_band",
+            "noneOf": ["under_18"]
+          }
+        },
+        {
+          "id": "maintain_healthy",
+          "label": "Підтримати здорову, спокійну шкіру",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "other",
+          "label": "Інше (вкажи своє)",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": true,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q4_reactions",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "multi",
+      "text": "Чи була в тебе реакція на якісь компоненти?",
+      "description": null,
+      "required": true,
+      "options": [
+        {
+          "id": "acids",
+          "label": "Так, на кислоти (AHA, BHA, PHA)",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "retinoids",
+          "label": "Так, на ретиноїди (ретинол, ретиналь, третиноїн)",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "fragrance_essential_oils",
+          "label": "Так, на ароматизатори або ефірні олії",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "preservatives_alcohol",
+          "label": "Так, на консерванти або спирт",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "other",
+          "label": "Так, на інше (вкажи що)",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": true,
+          "showIf": null
+        },
+        {
+          "id": "none_noticed",
+          "label": "Ні, не помічала(-в)",
+          "description": null,
+          "exclusive": true,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "unknown",
+          "label": "Не знаю, не перевіряла(-в)",
+          "description": null,
+          "exclusive": true,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q5_avoid",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "multi",
+      "text": "Яких компонентів ти хочеш уникати?",
+      "description": "Це твої вподобання. Ми не називаємо компоненти «поганими», а лише позначаємо їх у складі.",
+      "required": true,
+      "options": [
+        {
+          "id": "silicones",
+          "label": "Силікони",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "sulfates",
+          "label": "Сульфати (SLS, SLES)",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "parabens",
+          "label": "Парабени",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "fragrance_essential_oils",
+          "label": "Аромати та ефірні олії",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "alcohol",
+          "label": "Спирт",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "comedogenic_oils",
+          "label": "Комедогенні олії",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "none",
+          "label": "Нічого не уникаю, дивлюсь на склад загалом",
+          "description": null,
+          "exclusive": true,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q7_products_count",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "single",
+      "text": "Скільки засобів ти зазвичай використовуєш?",
+      "description": null,
+      "required": true,
+      "options": [
+        {
+          "id": "none",
+          "label": "Поки жодного",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "1_2",
+          "label": "1–2",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "3_4",
+          "label": "3–4",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "5_plus",
+          "label": "5 і більше",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        }
+      ],
+      "showIf": null
+    },
+    {
+      "id": "q8_care_time",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
+      "reviewStatus": "draft",
+      "type": "single",
+      "text": "Коли ти зазвичай робиш догляд?",
+      "description": null,
+      "required": true,
+      "options": [
+        {
+          "id": "morning_evening",
+          "label": "Вранці та ввечері",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "morning_only",
+          "label": "Лише вранці",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "evening_only",
+          "label": "Лише ввечері",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "occasionally",
+          "label": "Час від часу",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
+        },
+        {
+          "id": "none",
+          "label": "Поки не маю рутини",
+          "description": null,
+          "exclusive": false,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
         }
       ],
       "showIf": null
     },
     {
       "id": "q6_1_cycle",
-      "source": "Рішення авторки 2026-11-26: для відповіді «Чоловіча» питання про цикл не показується; content/source/message.txt, розділ 09",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
       "reviewStatus": "draft",
-      "type": "multi",
-      "text": "Чи помічаєш ти зміни стану шкіри, пов'язані з менструальним циклом?",
+      "type": "single",
+      "text": "Чи змінюється шкіра протягом менструального циклу?",
       "description": null,
       "required": false,
       "options": [
@@ -375,7 +768,8 @@
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "during_menstrual",
@@ -383,7 +777,8 @@
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "other_phase",
@@ -391,39 +786,44 @@
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "not_noticed",
           "label": "Ні, не помічаю",
           "description": null,
-          "exclusive": true,
+          "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "unsure",
           "label": "Не впевнена(-ий)",
           "description": null,
-          "exclusive": true,
+          "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "not_relevant",
-          "label": "Не актуально для мене",
+          "label": "Не актуально для мене (більше не питаємо)",
           "description": null,
-          "exclusive": true,
+          "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "declined",
           "label": "Не хочу відповідати",
           "description": null,
-          "exclusive": true,
+          "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         }
       ],
       "showIf": {
@@ -433,44 +833,48 @@
     },
     {
       "id": "q6_1_effects",
-      "source": "Сформульовано Claude на прохання авторки 2026-11-26, чекає перевірки (лише текст питання); content/source/message.txt, розділ 09",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
       "reviewStatus": "draft",
       "type": "multi",
-      "text": "Як саме змінюється шкіра в ці періоди?",
+      "text": "Як саме змінюється шкіра?",
       "description": null,
       "required": false,
       "options": [
         {
           "id": "more_breakouts",
-          "label": "Поява або посилення висипань",
+          "label": "Більше висипань",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "oilier",
-          "label": "Підвищена жирність",
+          "label": "Жирніша",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "more_sensitive",
-          "label": "Підвищена чутливість",
+          "label": "Чутливіша",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "dry_tight",
-          "label": "Сухість або стягнутість",
+          "label": "Суха або стягнута",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "redness",
@@ -478,7 +882,8 @@
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "other",
@@ -486,7 +891,8 @@
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": true
+          "hasText": true,
+          "showIf": null
         }
       ],
       "showIf": {
@@ -495,104 +901,8 @@
       }
     },
     {
-      "id": "q7_products_count",
-      "source": "content/source/message.txt, розділ 09",
-      "reviewStatus": "draft",
-      "type": "single",
-      "text": "Скільки засобів ти зазвичай використовуєш у догляді?",
-      "description": null,
-      "required": true,
-      "options": [
-        {
-          "id": "1_2",
-          "label": "1–2",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "3_4",
-          "label": "3–4",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "5_plus",
-          "label": "5 і більше",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "none",
-          "label": "Не користуюся доглядовими засобами",
-          "description": null,
-          "exclusive": false,
-          "proposed": true,
-          "hasText": false
-        }
-      ],
-      "showIf": null
-    },
-    {
-      "id": "q8_care_time",
-      "source": "content/source/message.txt, розділ 09",
-      "reviewStatus": "draft",
-      "type": "single",
-      "text": "Коли ти зазвичай робиш догляд?",
-      "description": null,
-      "required": true,
-      "options": [
-        {
-          "id": "evening_only",
-          "label": "Лише ввечері",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "morning_evening",
-          "label": "Вранці та ввечері",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "occasionally",
-          "label": "Час від часу",
-          "description": null,
-          "exclusive": false,
-          "proposed": false,
-          "hasText": false
-        },
-        {
-          "id": "morning_only",
-          "label": "Лише вранці",
-          "description": null,
-          "exclusive": false,
-          "proposed": true,
-          "hasText": false
-        },
-        {
-          "id": "none",
-          "label": "Не маю доглядової рутини",
-          "description": null,
-          "exclusive": false,
-          "proposed": true,
-          "hasText": false
-        }
-      ],
-      "showIf": null
-    },
-    {
       "id": "q9_safety_flags",
-      "source": "Сформульовано Claude на прохання авторки 2026-11-26, чекає перевірки (лише текст питання); content/source/message.txt, розділ 09, «Додаткові питання безпеки»",
+      "source": "Нова версія тесту: перелік питань від авторки проєкту, 2026-12-02",
       "reviewStatus": "draft",
       "type": "multi",
       "text": "Чи стосується тебе щось із цього?",
@@ -605,83 +915,53 @@
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "painful_swelling_or_burning",
-          "label": "Болісні запалення, значний набряк, виражене печіння",
+          "label": "Болісні запалення, значний набряк, сильне печіння",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "prescribed_derm_treatment",
-          "label": "Використання призначених лікарем дерматологічних препаратів",
+          "label": "Використовуєш препарати, які призначив дерматолог",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "pregnancy_or_planning",
-          "label": "Вагітність або планування вагітності",
+          "label": "Вагітність або плануєш вагітність",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
           "id": "other_limits",
-          "label": "Інші обставини, які можуть обмежувати використання активів",
+          "label": "Інші обставини, через які не можна використовувати активи",
           "description": null,
           "exclusive": false,
           "proposed": false,
-          "hasText": false
-        }
-      ],
-      "showIf": null
-    },
-    {
-      "id": "q10_age_band",
-      "source": "Сформульовано Claude на прохання авторки 2026-11-26, чекає перевірки (лише текст питання); content/source/message.txt, розділ 09, «Додаткові питання безпеки»",
-      "reviewStatus": "draft",
-      "type": "single",
-      "text": "Скільки тобі років?",
-      "description": "Ці відповіді роблять рекомендації безпечнішими; їх можна пропустити",
-      "required": false,
-      "options": [
-        {
-          "id": "under_18",
-          "label": "до 18",
-          "description": null,
-          "exclusive": false,
-          "proposed": true,
-          "hasText": false
+          "hasText": false,
+          "showIf": null
         },
         {
-          "id": "18_24",
-          "label": "18–24",
+          "id": "none",
+          "label": "Нічого з цього",
           "description": null,
-          "exclusive": false,
-          "proposed": true,
-          "hasText": false
-        },
-        {
-          "id": "25_34",
-          "label": "25–34",
-          "description": null,
-          "exclusive": false,
-          "proposed": true,
-          "hasText": false
-        },
-        {
-          "id": "35_plus",
-          "label": "35+",
-          "description": null,
-          "exclusive": false,
-          "proposed": true,
-          "hasText": false
+          "exclusive": true,
+          "proposed": false,
+          "hasText": false,
+          "showIf": null
         }
       ],
       "showIf": null

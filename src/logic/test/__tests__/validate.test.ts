@@ -1,38 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { findContradictions, validateAnswers } from '../validate';
+import { validateAnswers } from '../validate';
 import { all, conditions, question, reactions } from '../testSupport';
-
-describe('findContradictions', () => {
-  it('"Stable" with "Sensitive" is a contradiction', () => {
-    expect(findContradictions({ q2_conditions: ['stable', 'sensitive'] })).toEqual([
-      {
-        id: 'stable_with_active_condition',
-        questionId: 'q2_conditions',
-        optionIds: ['stable', 'sensitive'],
-      },
-    ]);
-  });
-
-  it.each(['sensitive', 'reactive', 'breakouts'])('"Stable" with "%s" is a contradiction', (id) => {
-    expect(findContradictions({ q2_conditions: ['stable', id] })).toHaveLength(1);
-  });
-
-  it('lists every active condition that was chosen', () => {
-    const [found] = findContradictions({ q2_conditions: ['reactive', 'stable', 'breakouts'] });
-    expect(found?.optionIds).toEqual(['stable', 'reactive', 'breakouts']);
-  });
-
-  it('"Stable" alone and "Stable" with "Dehydrated" are not contradictions', () => {
-    expect(findContradictions({ q2_conditions: ['stable'] })).toEqual([]);
-    expect(findContradictions({ q2_conditions: ['stable', 'dehydrated'] })).toEqual([]);
-  });
-
-  it('no stable, no contradiction', () => {
-    expect(findContradictions({ q2_conditions: ['sensitive', 'reactive'] })).toEqual([]);
-    expect(findContradictions({})).toEqual([]);
-    expect(findContradictions({ q2_conditions: 'stable' })).toEqual([]);
-  });
-});
 
 describe('validateAnswers', () => {
   it('reports the missing required answers of visible questions only', () => {
@@ -45,15 +13,6 @@ describe('validateAnswers', () => {
     const result = validateAnswers(all, { q2_conditions: ['dehydrated'], q4_reactions: ['acids'] });
     expect(result.valid).toBe(true);
     expect(result.missingRequired).toEqual([]);
-  });
-
-  it('a contradiction does not make the answers invalid', () => {
-    const result = validateAnswers(all, {
-      q2_conditions: ['stable', 'sensitive'],
-      q4_reactions: ['acids'],
-    });
-    expect(result.valid).toBe(true);
-    expect(result.contradictions).toHaveLength(1);
   });
 
   it('a required question that is hidden is not required', () => {

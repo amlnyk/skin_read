@@ -2,9 +2,7 @@ import {
   QUESTION_IDS,
   ageBandSchema,
   avoidPrefSchema,
-  baseTypeSchema,
   careTimeSchema,
-  conditionSchema,
   cycleEffectSchema,
   cyclePhaseSchema,
   cycleStatusSchema,
@@ -16,6 +14,7 @@ import {
 } from '@/schemas';
 import type { TestAnswers } from '@/types';
 import { otherTextKey } from '../test';
+import { deriveSkin } from './deriveSkin';
 import type { ProfileFields } from './types';
 
 type Enum<T extends string> = { readonly options: readonly T[] };
@@ -51,12 +50,14 @@ export function extractProfileFields(answers: TestAnswers): ProfileFields {
   // Any chosen phase means the user notices changes.
   const cycleStatus = phases.length > 0 ? 'noticed' : cycleChoice;
 
+  // The type and the states are not asked: they come from the behaviour questions.
+  const skin = deriveSkin(answers);
   const goalOtherText = text(answers, QUESTION_IDS.goals, 'other');
   const reactionOtherText = text(answers, QUESTION_IDS.reactions, 'other');
 
   return {
-    baseType: pickOne(baseTypeSchema, chosen(answers, QUESTION_IDS.baseType)) ?? 'unsure',
-    conditions: pick(conditionSchema, chosen(answers, QUESTION_IDS.conditions)),
+    baseType: skin.baseType,
+    conditions: skin.conditions,
     goals: pick(goalSchema, chosen(answers, QUESTION_IDS.goals)),
     ...(goalOtherText === undefined ? {} : { goalOtherText }),
     reactions: pick(reactionGroupSchema, chosen(answers, QUESTION_IDS.reactions)),

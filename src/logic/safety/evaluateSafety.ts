@@ -13,16 +13,14 @@ export type SafetyResult = {
   level: SafetyLevel;
   /** The flags that caused the level (empty for "none"). */
   reasons: (SafetyFlag | EmergencyFlag)[];
-  /** Flags that only add a note: they never change the mode. */
+  /** Flags that also leave a note in the profile (the doctor advice itself is the level). */
   medicalNotes: SafetyFlag[];
 };
 
-// Flags that send the user to a doctor.
-const SEE_DOCTOR_FLAGS: readonly SafetyFlag[] = [
-  'strong_or_prolonged_reaction',
-  'painful_swelling_or_burning',
-];
-// Flags that only produce a note.
+// Any answer in the safety question except "none of these" sends the user to a doctor
+// (author's rule, 2026-12-02: advice to see a doctor, no actives).
+const SEE_DOCTOR_FLAGS: readonly SafetyFlag[] = safetyFlagSchema.options;
+// Flags that, besides the doctor advice, also leave a note in the profile.
 const NOTE_FLAGS: readonly SafetyFlag[] = [
   'prescribed_derm_treatment',
   'pregnancy_or_planning',

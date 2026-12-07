@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { t, type MessageKey } from '@/i18n';
-import { selectedOptionIds, otherTextKey } from '@/logic/test';
+import { getVisibleOptions, selectedOptionIds, otherTextKey } from '@/logic/test';
 import { LIMITS, type TestAnswers } from '@/schemas';
 import type { Question } from '@/types';
 import { Chip, Field, Tag } from '@/ui';
@@ -69,7 +69,7 @@ export function QuestionView({ question, answers, onSelect, onOtherText, onText 
             {hint}
           </p>
           <div className={styles.options}>
-            {question.options.map((option, index) => {
+            {getVisibleOptions(question, answers).map((option, index) => {
               const isSelected = selected.includes(option.id);
               const text = answers[otherTextKey(question.id, option.id)];
               return (

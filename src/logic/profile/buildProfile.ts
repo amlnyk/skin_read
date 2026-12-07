@@ -1,10 +1,9 @@
 import type { ContentBundle, SkinProfile, TestAnswers } from '@/types';
-import { evaluateSafety } from '../safety';
-import { findContradictions } from '../test';
+import { evaluateSafety, type SafetyResult } from '../safety';
 import { extractProfileFields } from './extractProfile';
 import { RULES } from './rules';
 import type { AnalysisDraft } from './ruleTypes';
-import type { ProfileAnalysis, ProfileIdentity } from './types';
+import type { ProfileAnalysis, ProfileFields, ProfileIdentity } from './types';
 
 function emptyDraft(): AnalysisDraft {
   return {
@@ -14,6 +13,28 @@ function emptyDraft(): AnalysisDraft {
     conditionBlocks: [],
     notes: [],
     minorMode: false,
+  };
+}
+
+/**
+ * Runs the rules over the profile fields. The rules run from the strongest priority to the
+ * weakest; a weaker rule cannot undo a stronger one. Used for a fresh test (buildProfile) and
+ * for a profile that is already saved (analyzeSavedProfile).
+ */
+export function analyzeFields(
+  fields: ProfileFields,
+  safety: SafetyResult,
+  content: ContentBundle,
+): ProfileAnalysis {
+  const draft = emptyDraft();
+  for (const rule of RULES) rule.apply({ fields, safety, content }, draft);
+
+  return {
+    mode: draft.mode ?? 'standard',
+    restrictions: draft.restrictions,
+    textBlocks: [...draft.typeBlocks, ...draft.conditionBlocks],
+    notes: draft.notes,
+    minorMode: draft.minorMode,
   };
 }
 
@@ -32,27 +53,14 @@ export function buildProfile(
   identity: ProfileIdentity,
 ): { profile: SkinProfile; analysis: ProfileAnalysis } {
   const fields = extractProfileFields(answers);
-  const safety = evaluateSafety(answers);
-  const contradictions = findContradictions(answers);
-
-  // The rules run from the strongest priority to the weakest; a weaker rule cannot undo a stronger one.
-  const draft = emptyDraft();
-  for (const rule of RULES) rule.apply({ fields, safety, contradictions, content }, draft);
-
-  const analysis: ProfileAnalysis = {
-    mode: draft.mode ?? 'standard',
-    contradictions,
-    restrictions: draft.restrictions,
-    textBlocks: [...draft.typeBlocks, ...draft.conditionBlocks],
-    notes: draft.notes,
-    minorMode: draft.minorMode,
-  };
+  const analysis = analyzeFields(fields, evaluateSafety(answers), content);
 
   const profile: SkinProfile = {
     ...fields,
     id: identity.id,
     revision: identity.revision,
-    contradictions: contradictions.map((item) => item.id),
+    // Kept for saved data: the "stable + sensitive" question is gone (stable is derived now).
+    contradictions: [],
     reactionIngredients: [...(identity.reactionIngredients ?? [])],
     createdAt: identity.createdAt,
     updatedAt: new Date(now).toISOString(),

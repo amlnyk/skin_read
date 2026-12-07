@@ -18,6 +18,9 @@ function renderAt(path: string, completed = true) {
   return { router, store };
 }
 
+// The wording belongs to the content, so it is read from there.
+const firstQuestion = createRealContent().bundle.questionnaire[0]?.text ?? '';
+
 describe('app routes', () => {
   const pages: [string, MessageKey][] = [
     ['/', 'diary.noProfile'],
@@ -61,9 +64,7 @@ describe('app routes', () => {
       await screen.findByRole('heading', { name: t('onboarding.welcomeTitle') }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: t('onboarding.begin') }));
-    expect(
-      await screen.findByRole('heading', { name: 'Визнач свій тип шкіри' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: firstQuestion })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/test');
     expect(store.getState().onboarding.completed).toBe(true);
   });
@@ -71,9 +72,7 @@ describe('app routes', () => {
   it('the home page links to the test', async () => {
     renderAt('/');
     fireEvent.click(await screen.findByRole('button', { name: t('diary.startTest') }));
-    expect(
-      await screen.findByRole('heading', { name: 'Визнач свій тип шкіри' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: firstQuestion })).toBeInTheDocument();
   });
 
   it('the developer state screen exists in the dev build (tests run as dev)', async () => {

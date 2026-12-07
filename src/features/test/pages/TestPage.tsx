@@ -5,7 +5,6 @@ import { useBack } from '@/lib/useBack';
 import { useAppStore } from '@/store';
 import { Button, EmptyState, Header, ProgressBar } from '@/ui';
 import { AnalysisLoader, canAnimate } from '../components/AnalysisLoader';
-import { ContradictionDialog } from '../components/ContradictionDialog';
 import { QuestionView } from '../components/QuestionView';
 import { useTestFlow } from '../hooks/useTestFlow';
 import styles from './TestPage.module.css';
@@ -90,7 +89,6 @@ export function TestPage() {
           </Button>
         )}
       </div>
-      {flow.pending ? <ContradictionDialog onChoose={flow.resolveContradiction} /> : null}
     </main>
   );
 }

@@ -33,6 +33,22 @@ export function getVisibleQuestions(
   return visible;
 }
 
+/**
+ * The options of a question to show for the given answers: an option with `showIf` is shown
+ * only when the earlier answer it depends on contains one of `anyOf` and none of `noneOf`
+ * (for example the anti-age goal is hidden under 18).
+ */
+export function getVisibleOptions(question: Question, answers: TestAnswers): Question['options'] {
+  return question.options.filter((option) => {
+    const rule = option.showIf;
+    if (!rule) return true;
+    const chosen = selectedOptionIds(answers[rule.questionId]);
+    if (rule.anyOf && !rule.anyOf.some((id) => chosen.includes(id))) return false;
+    if (rule.noneOf?.some((id) => chosen.includes(id))) return false;
+    return true;
+  });
+}
+
 /** True when the question has a non-empty answer. */
 export function isAnswered(question: Question, answers: TestAnswers): boolean {
   const answer = answers[question.id];

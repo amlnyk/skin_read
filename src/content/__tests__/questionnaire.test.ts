@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { ZodType } from 'zod';
+import { z, type ZodType } from 'zod';
 import {
   ageBandSchema,
   avoidPrefSchema,
-  baseTypeSchema,
   careTimeSchema,
-  conditionSchema,
   cycleEffectSchema,
   cyclePhaseSchema,
   cycleStatusSchema,
@@ -29,8 +27,6 @@ const byId = (id: string) => {
 
 // Every option id must be a value of the vocabulary enum the profile stores (stage 4).
 const vocabulary: Record<string, ZodType[]> = {
-  [QUESTION_IDS.baseType]: [baseTypeSchema],
-  [QUESTION_IDS.conditions]: [conditionSchema],
   [QUESTION_IDS.goals]: [goalSchema],
   [QUESTION_IDS.reactions]: [reactionGroupSchema],
   [QUESTION_IDS.avoid]: [avoidPrefSchema],
@@ -39,8 +35,9 @@ const vocabulary: Record<string, ZodType[]> = {
   [QUESTION_IDS.cycleEffects]: [cycleEffectSchema],
   [QUESTION_IDS.productsCount]: [productsCountSchema],
   [QUESTION_IDS.careTime]: [careTimeSchema],
-  [QUESTION_IDS.safetyFlags]: [safetyFlagSchema],
-  [QUESTION_IDS.ageBand]: [ageBandSchema],
+  // "none" is the exclusive answer "nothing of this"; "declined" is a skipped age
+  [QUESTION_IDS.safetyFlags]: [safetyFlagSchema, z.literal('none')],
+  [QUESTION_IDS.ageBand]: [ageBandSchema, z.literal('declined')],
 };
 
 describe('questionnaire.json', () => {
@@ -53,17 +50,75 @@ describe('questionnaire.json', () => {
     }
   });
 
-  it('required questions are 1, 2, 3, 4, 5, 7, 8; the rest can be skipped', () => {
+  it('the new test asks 16 questions in the order of the list from the author', () => {
+    expect(questions.map((q) => q.id)).toEqual([
+      QUESTION_IDS.ageBand,
+      QUESTION_IDS.sex,
+      QUESTION_IDS.afterWash,
+      QUESTION_IDS.pores,
+      QUESTION_IDS.flaking,
+      QUESTION_IDS.tightOily,
+      QUESTION_IDS.newProduct,
+      QUESTION_IDS.noticed,
+      QUESTION_IDS.goals,
+      QUESTION_IDS.reactions,
+      QUESTION_IDS.avoid,
+      QUESTION_IDS.productsCount,
+      QUESTION_IDS.careTime,
+      QUESTION_IDS.cycle,
+      QUESTION_IDS.cycleEffects,
+      QUESTION_IDS.safetyFlags,
+    ]);
+  });
+
+  it('required questions: the six behaviour questions, goals, reactions, avoid, habits', () => {
     const required = questions.filter((q) => q.required).map((q) => q.id);
     expect(required).toEqual([
-      QUESTION_IDS.baseType,
-      QUESTION_IDS.conditions,
+      QUESTION_IDS.afterWash,
+      QUESTION_IDS.pores,
+      QUESTION_IDS.flaking,
+      QUESTION_IDS.tightOily,
+      QUESTION_IDS.newProduct,
+      QUESTION_IDS.noticed,
       QUESTION_IDS.goals,
       QUESTION_IDS.reactions,
       QUESTION_IDS.avoid,
       QUESTION_IDS.productsCount,
       QUESTION_IDS.careTime,
     ]);
+  });
+
+  it('the table of the author can be applied: every answer the derivation reads exists', () => {
+    const ids = (id: string) => byId(id).options.map((o) => o.id);
+    expect(ids(QUESTION_IDS.afterWash)).toEqual(
+      expect.arrayContaining([
+        'tight',
+        'comfortable',
+        'tzone_shiny_cheeks_comfortable',
+        'tzone_shiny_cheeks_tight',
+        'all_shiny',
+        'unsure',
+      ]),
+    );
+    expect(ids(QUESTION_IDS.pores)).toEqual(expect.arrayContaining(['most_of_face', 'unsure']));
+    expect(ids(QUESTION_IDS.flaking)).toEqual(['often', 'sometimes', 'no']);
+    expect(ids(QUESTION_IDS.tightOily)).toEqual(['often', 'sometimes', 'no', 'unsure']);
+    expect(ids(QUESTION_IDS.newProduct)).toEqual([
+      'no_reaction',
+      'mild_reaction',
+      'strong_reaction',
+      'not_tried',
+    ]);
+    expect(ids(QUESTION_IDS.noticed)).toEqual(
+      expect.arrayContaining([
+        'breakouts',
+        'comedones',
+        'pigmentation',
+        'aging',
+        'mixed_areas',
+        'nothing',
+      ]),
+    );
   });
 
   it('exclusive options are the "no / don\'t know / not relevant" answers', () => {
@@ -73,12 +128,8 @@ describe('questionnaire.json', () => {
         .map((o) => o.id);
     expect(exclusive(QUESTION_IDS.reactions)).toEqual(['none_noticed', 'unknown']);
     expect(exclusive(QUESTION_IDS.avoid)).toEqual(['none']);
-    expect(exclusive(QUESTION_IDS.cycle)).toEqual([
-      'not_noticed',
-      'unsure',
-      'not_relevant',
-      'declined',
-    ]);
+    expect(exclusive(QUESTION_IDS.noticed)).toEqual(['nothing']);
+    expect(exclusive(QUESTION_IDS.safetyFlags)).toEqual(['none']);
   });
 
   it('the conditions of showing live in the JSON, not in the screen code', () => {
@@ -95,40 +146,29 @@ describe('questionnaire.json', () => {
       QUESTION_IDS.cycle,
       QUESTION_IDS.cycleEffects,
     ]);
+    // the anti-age goal is hidden by the age answer, in the JSON too
+    expect(byId(QUESTION_IDS.goals).options.find((o) => o.id === 'anti_aging')?.showIf).toEqual({
+      questionId: QUESTION_IDS.ageBand,
+      noneOf: ['under_18'],
+    });
   });
 
-  it('options added as recommendations are flagged "proposed"', () => {
-    const proposed = questions.flatMap((q) =>
-      q.options.filter((o) => o.proposed).map((o) => `${q.id}:${o.id}`),
-    );
-    expect(proposed).toEqual(
-      expect.arrayContaining([
-        'q1_base_type:unsure',
-        'q7_products_count:none',
-        'q8_care_time:morning_only',
-        'q8_care_time:none',
-      ]),
-    );
-    // the options that are in the cosmetologist's questionnaire are not flagged
-    expect(byId(QUESTION_IDS.conditions).options.some((o) => o.proposed)).toBe(false);
-  });
-
-  it("option descriptions come only from the author's Figma texts", () => {
+  it('every question and option carries the source of the new test and a review status', () => {
     for (const question of questions) {
-      if (question.options.some((o) => o.description !== null)) {
-        expect(question.source, question.id).toContain('Figma skin_read');
-      }
+      expect(question.source, question.id).toContain('Нова версія тесту');
+      expect(question.reviewStatus, question.id).toBe('draft');
     }
-    // the "not sure" option is not in Figma, so it has no description
-    const unsure = byId(QUESTION_IDS.baseType).options.find((o) => o.id === 'unsure');
-    expect(unsure?.description).toBeNull();
   });
 
-  it("question titles written at the author's request say so in the source", () => {
-    for (const id of [QUESTION_IDS.cycleEffects, QUESTION_IDS.safetyFlags, QUESTION_IDS.ageBand]) {
-      expect(byId(id).text).toBeTruthy();
-      expect(byId(id).source).toContain('на прохання авторки');
-    }
+  it('the two hints of the author are question descriptions, nothing else is invented', () => {
+    const described = questions.filter((q) => q.description !== null).map((q) => q.id);
+    expect(described).toEqual([
+      QUESTION_IDS.ageBand,
+      QUESTION_IDS.afterWash,
+      QUESTION_IDS.avoid,
+      QUESTION_IDS.safetyFlags,
+    ]);
+    expect(questions.flatMap((q) => q.options).every((o) => o.description === null)).toBe(true);
   });
 
   it('only options that have a text field are flagged hasText ("Other")', () => {

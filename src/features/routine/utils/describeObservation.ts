@@ -1,5 +1,6 @@
 import { t } from '@/i18n';
 import { groupName, ingredientName } from '@/logic/analyze';
+import { conditionName } from '@/logic/profile';
 import { fillTemplate } from '@/logic/routine';
 import { productCategorySchema, QUESTION_IDS } from '@/schemas';
 import type {
@@ -18,7 +19,12 @@ import type {
 
 export type ObservationContent = Pick<
   ContentBundle,
-  'observationTemplates' | 'compatRules' | 'ingredients' | 'ingredientGroups' | 'questionnaire'
+  | 'observationTemplates'
+  | 'compatRules'
+  | 'ingredients'
+  | 'ingredientGroups'
+  | 'questionnaire'
+  | 'conditions'
 >;
 
 export type ObservationView = {
@@ -56,7 +62,7 @@ function optionLabel(
 /** A condition or a reaction group, worded the way the questionnaire worded it. */
 function profileValueLabel(content: ObservationContent, value: string): string {
   return (
-    optionLabel(content, QUESTION_IDS.conditions, value) ??
+    conditionName(content, value) ??
     optionLabel(content, QUESTION_IDS.reactions, value) ??
     pending()
   );

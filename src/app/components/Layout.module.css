@@ -12,7 +12,7 @@
   max-width: var(--content-width);
   margin: 0 auto;
   padding: var(--space-4) var(--space-page);
-  padding-top: max(var(--space-6), calc(var(--space-4) + env(safe-area-inset-top)));
+  padding-top: var(--page-top);
   padding-bottom: calc(var(--nav-height) + var(--space-7) + env(safe-area-inset-bottom));
 }
 

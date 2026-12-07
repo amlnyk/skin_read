@@ -17,8 +17,8 @@ export function useChecks() {
   const testAnswers = useAppStore((state) => state.testDraft.answers);
 
   const analysis = useMemo(
-    () => (profile ? analyzeSavedProfile(profile, testAnswers, content.bundle, clock.now()) : null),
-    [profile, testAnswers, content, clock],
+    () => (profile ? analyzeSavedProfile(profile, testAnswers, content.bundle) : null),
+    [profile, testAnswers, content],
   );
 
   const check = useCallback(

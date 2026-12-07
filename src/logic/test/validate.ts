@@ -1,4 +1,3 @@
-import { QUESTION_IDS } from '@/schemas';
 import type { Question, TestAnswers } from '@/types';
 import { getVisibleQuestions, isAnswered } from './visibility';
 
@@ -7,40 +6,12 @@ export type InvalidReason =
 
 export type InvalidAnswer = { questionId: string; reason: InvalidReason };
 
-/** A pair of answers that probably contradict each other. The user is asked, never blocked. */
-export type Contradiction = {
-  id: 'stable_with_active_condition';
-  questionId: string;
-  /** The option ids involved, "stable" first. */
-  optionIds: string[];
-};
-
 export type ValidationResult = {
   /** No missing required answers and no malformed answers. Contradictions do not count. */
   valid: boolean;
   missingRequired: string[];
   invalid: InvalidAnswer[];
-  contradictions: Contradiction[];
 };
-
-const STABLE = 'stable';
-// "Stable" together with any of these asks for a clarification.
-const ACTIVE_CONDITIONS = ['sensitive', 'reactive', 'breakouts'] as const;
-
-export function findContradictions(answers: TestAnswers): Contradiction[] {
-  const answer = answers[QUESTION_IDS.conditions];
-  const chosen = Array.isArray(answer) ? answer : [];
-  if (!chosen.includes(STABLE)) return [];
-  const active = ACTIVE_CONDITIONS.filter((id) => chosen.includes(id));
-  if (active.length === 0) return [];
-  return [
-    {
-      id: 'stable_with_active_condition',
-      questionId: QUESTION_IDS.conditions,
-      optionIds: [STABLE, ...active],
-    },
-  ];
-}
 
 function checkShape(question: Question, answer: TestAnswers[string]): InvalidReason | null {
   if (question.type === 'text') return typeof answer === 'string' ? null : 'wrong_type';
@@ -81,6 +52,5 @@ export function validateAnswers(
     valid: missingRequired.length === 0 && invalid.length === 0,
     missingRequired,
     invalid,
-    contradictions: findContradictions(answers),
   };
 }
