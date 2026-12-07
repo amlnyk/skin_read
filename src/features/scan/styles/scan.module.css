@@ -112,7 +112,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-  min-height: 360px;
+  overflow: hidden;
+  height: min(58dvh, 520px);
+  min-height: 320px;
   padding: var(--space-6) var(--space-5);
   border-radius: var(--radius-card);
   background: var(--color-ink);
@@ -167,16 +169,25 @@
   font-size: var(--font-size-text-m);
 }
 
+.still {
+  padding: var(--space-3);
+}
+
 .shot {
-  max-width: 80%;
-  max-height: 260px;
+  width: 100%;
+  height: 100%;
   border-radius: var(--radius-plate);
   object-fit: contain;
 }
 
 .aim {
   position: absolute;
-  bottom: 64px;
+  bottom: 68px;
+  max-width: calc(100% - 2 * var(--space-4));
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  text-align: center;
 }
 
 .shutterRow {
@@ -187,7 +198,10 @@
 }
 
 .textLink {
-  justify-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
   min-height: var(--tap-target);
   border: 0;
   background: transparent;
@@ -200,8 +214,7 @@
   cursor: pointer;
 }
 
-.shutter,
-.gallery {
+.shutter {
   position: relative;
   display: flex;
   align-items: center;
@@ -218,22 +231,41 @@
   background: var(--color-apricot);
 }
 
-.gallery {
-  justify-self: end;
-  width: var(--tap-target);
-  height: var(--tap-target);
-}
-
 .shutter:has(.fileInput:focus-visible),
-.gallery:has(.fileInput:focus-visible) {
+.fileLabel:has(.fileInput:focus-visible) {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.fileLabel {
+  position: relative;
+  overflow: hidden;
 }
 
 .fileInput {
   position: absolute;
   inset: 0;
+  width: 100%;
   opacity: 0;
+  cursor: pointer;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-button);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
 

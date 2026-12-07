@@ -1385,3 +1385,8 @@ WeekStrip, зв'язка зі щоденником), що зачіпає лог�
 - Packages: tesseract.js 7.0.0, @tesseract.js-data/eng 1.0.0 (author agreed). Files are self-hosted in /ocr; CSP gains 'wasm-unsafe-eval'.
 - No consent screen: the photo is not sent. VITE_FEATURE_PHOTO_SCAN is on unless set to false.
 - Known limit: quality on real labels is weak (small print, curved bottles); the person checks the text.
+
+## 2026-12-08: виправлення екрана сканування
+- Поле вибору файлу лежить лише в межах своєї кнопки (раніше накривало весь екран).
+- Відео запускається явно (muted, playsinline, play()), щоб не було чорного кадру на iPhone; на справжньому iPhone ще не перевірено.
+- Склад шукається насамперед перед "Aqua/Water", інакше після останнього "Ingredients:".

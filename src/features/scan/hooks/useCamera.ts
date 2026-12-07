@@ -26,7 +26,14 @@ export function useCamera(active: boolean) {
           return;
         }
         stream = opened;
-        if (video.current) video.current.srcObject = opened;
+        const element = video.current;
+        if (element) {
+          element.muted = true;
+          element.setAttribute('playsinline', '');
+          element.srcObject = opened;
+          // refused autoplay leaves a black frame; the phone's own camera is offered then
+          void element.play()?.catch(() => setState('off'));
+        }
         setState('live');
       })
       .catch(() => setState('off'));

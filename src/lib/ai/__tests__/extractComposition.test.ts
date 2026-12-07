@@ -12,4 +12,11 @@ describe('extractComposition', () => {
     expect(extractComposition('Aqua, Glycerin, Urea')).toBe('Aqua, Glycerin, Urea');
     expect(extractComposition('~ | 12 ml')).toBeNull();
   });
+
+  it('finds the full list when the colon is lost or the advert says "ingredients" too', () => {
+    expect(extractComposition('SKLADNIKI/ INGREDIENTS Aqua, Betaine')).toBe('Aqua, Betaine');
+    expect(extractComposition('Active ingredients: kiwi.\nINGREDIENTS:\nUrea, Betaine')).toBe(
+      'Urea, Betaine',
+    );
+  });
 });

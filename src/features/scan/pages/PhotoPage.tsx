@@ -135,35 +135,54 @@ export function PhotoPage() {
 
   const busy = status !== 'idle';
 
+  // the hidden file field stays inside its label: a tap anywhere else must not open the gallery
+  const gallery = (look: string | undefined) => (
+    <label className={`${look} ${styles.fileLabel}`}>
+      {t('scan.photoFromGallery')}
+      <input
+        className={styles.fileInput}
+        type="file"
+        accept="image/*"
+        aria-label={t('scan.photoGallery')}
+        disabled={busy}
+        onChange={pick}
+      />
+    </label>
+  );
+
   if (asking) return <ConsentDialog onAgree={agree} onDecline={decline} />;
 
   return (
     <section className={styles.page}>
       {header}
-      <div className={styles.viewfinder}>
-        <span className={`${styles.corner} ${styles.tl}`} aria-hidden="true" />
-        <span className={`${styles.corner} ${styles.tr}`} aria-hidden="true" />
-        <span className={`${styles.corner} ${styles.bl}`} aria-hidden="true" />
-        <span className={`${styles.corner} ${styles.br}`} aria-hidden="true" />
+      <div className={photo ? `${styles.viewfinder} ${styles.still}` : styles.viewfinder}>
         {photo ? (
           <img className={styles.shot} src={photo.url} alt={t('scan.photoPreviewAlt')} />
-        ) : live ? (
-          <video
-            ref={camera.video}
-            className={styles.video}
-            aria-label={t('scan.photoCamera')}
-            autoPlay
-            playsInline
-            muted
-          />
         ) : (
-          <ul className={styles.tips} aria-label={t('scan.photoTipsTitle')}>
-            {TIPS.map((tip) => (
-              <li key={tip}>{t(tip)}</li>
-            ))}
-          </ul>
+          <>
+            {live ? (
+              <video
+                ref={camera.video}
+                className={styles.video}
+                aria-label={t('scan.photoCamera')}
+                autoPlay
+                playsInline
+                muted
+              />
+            ) : (
+              <ul className={styles.tips} aria-label={t('scan.photoTipsTitle')}>
+                {TIPS.map((tip) => (
+                  <li key={tip}>{t(tip)}</li>
+                ))}
+              </ul>
+            )}
+            <span className={`${styles.corner} ${styles.tl}`} aria-hidden="true" />
+            <span className={`${styles.corner} ${styles.tr}`} aria-hidden="true" />
+            <span className={`${styles.corner} ${styles.bl}`} aria-hidden="true" />
+            <span className={`${styles.corner} ${styles.br}`} aria-hidden="true" />
+            <span className={`caps ${styles.aim}`}>{t('scan.photoAim')}</span>
+          </>
         )}
-        <span className={`caps ${styles.aim}`}>{t('scan.photoAim')}</span>
       </div>
 
       {status === 'preparing' ? (
@@ -191,55 +210,57 @@ export function PhotoPage() {
         />
       ) : null}
 
-      <div className={styles.shutterRow}>
-        <button type="button" className={styles.textLink} onClick={() => navigate('/scan/paste')}>
-          {t('scan.photoText')}
-        </button>
-        {/* with the live camera the shutter takes the frame; without it the phone's camera opens */}
-        {live ? (
-          <button
-            type="button"
-            className={styles.shutter}
-            disabled={busy || camera.state !== 'live'}
-            onClick={() => void shoot()}
-          >
-            <span className="visually-hidden">{t('scan.photoShoot')}</span>
-          </button>
-        ) : photo ? (
-          <button type="button" className={styles.textLink} onClick={() => setPhoto(null)}>
-            {t('scan.photoAgain')}
-          </button>
-        ) : (
-          <label className={styles.shutter}>
-            <span className="visually-hidden">{t('scan.photoCamera')}</span>
-            <input
-              className={styles.fileInput}
-              type="file"
-              accept="image/*"
-              capture="environment"
-              disabled={busy}
-              onChange={pick}
-            />
-          </label>
-        )}
-        <label className={styles.textLink}>
-          {t('scan.photoFromGallery')}
-          <input
-            className={styles.fileInput}
-            type="file"
-            accept="image/*"
-            aria-label={t('scan.photoGallery')}
-            disabled={busy}
-            onChange={pick}
-          />
-        </label>
-      </div>
-
       {photo ? (
-        <Button fullWidth disabled={busy} onClick={recognize}>
-          {error ? t('scan.photoRetry') : t('scan.photoRecognize')}
-        </Button>
-      ) : null}
+        <>
+          <Button fullWidth disabled={busy} onClick={recognize}>
+            {error ? t('scan.photoRetry') : t('scan.photoRecognize')}
+          </Button>
+          <div className={styles.pair}>
+            <button
+              type="button"
+              className={styles.choice}
+              disabled={busy}
+              onClick={() => {
+                setError(null);
+                setPhoto(null);
+              }}
+            >
+              {t('scan.photoAgain')}
+            </button>
+            {gallery(styles.choice)}
+          </div>
+        </>
+      ) : (
+        <div className={styles.shutterRow}>
+          <button type="button" className={styles.textLink} onClick={() => navigate('/scan/paste')}>
+            {t('scan.photoText')}
+          </button>
+          {/* with the live camera the shutter takes the frame; without it the phone's camera opens */}
+          {live ? (
+            <button
+              type="button"
+              className={styles.shutter}
+              disabled={busy || camera.state !== 'live'}
+              onClick={() => void shoot()}
+            >
+              <span className="visually-hidden">{t('scan.photoShoot')}</span>
+            </button>
+          ) : (
+            <label className={styles.shutter}>
+              <span className="visually-hidden">{t('scan.photoCamera')}</span>
+              <input
+                className={styles.fileInput}
+                type="file"
+                accept="image/*"
+                capture="environment"
+                disabled={busy}
+                onChange={pick}
+              />
+            </label>
+          )}
+          {gallery(styles.textLink)}
+        </div>
+      )}
     </section>
   );
 }
