@@ -1,7 +1,8 @@
+import { useBack } from '@/lib/useBack';
 import { Link } from 'react-router-dom';
 import { disclaimer } from '@/content';
 import { t } from '@/i18n';
-import { MedicalDisclaimer } from '@/ui';
+import { Header, MedicalDisclaimer } from '@/ui';
 import { ObservationCard } from '../components/ObservationCard';
 import { describeRoutineObservation } from '../utils/describeObservation';
 import { useRoutineAnalysis } from '../hooks/useRoutineAnalysis';
@@ -10,13 +11,10 @@ import styles from './AnalysisPage.module.css';
 // "Аналіз мого догляду": what is wrong with the set of products and why. A list of observations
 // with explanations, links to the products and the rule; no numbers and no overall grade.
 export function AnalysisPage() {
+  const goBack = useBack('/routine');
   const { profile, products, observations, productCount, bundle } = useRoutineAnalysis();
 
-  const back = (
-    <Link to="/routine" className={styles.back}>
-      {t('analysis.back')}
-    </Link>
-  );
+  const back = <Header back={{ onClick: goBack, label: t('common.back') }} />;
 
   if (!profile) {
     return (

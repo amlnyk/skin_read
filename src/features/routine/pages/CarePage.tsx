@@ -6,8 +6,8 @@ import { useCare } from '../hooks/useCare';
 import styles from './CarePage.module.css';
 
 // Figma 08 «Є засоби?»: asked once after the first result. "Yes" builds the routine with every
-// step still to choose and opens the scanner; "No" builds the base routine; "Skip" builds it
-// too, so the diary is never empty. Nothing is bought or added automatically.
+// step still to choose and opens the scanner; "No" builds the base routine; "Skip" builds
+// nothing: the diary offers to build the routine later. Nothing is bought or added automatically.
 export function CarePage() {
   const navigate = useNavigate();
   const care = useCare();
@@ -54,14 +54,7 @@ export function CarePage() {
         }}
       />
       <div className={styles.skip}>
-        <Button
-          fullWidth
-          variant="secondary"
-          onClick={() => {
-            care.build('skipped', []);
-            navigate('/');
-          }}
-        >
+        <Button fullWidth variant="secondary" onClick={() => navigate('/')}>
           {t('careStart.skip')}
         </Button>
       </div>

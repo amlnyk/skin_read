@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
+import { setScanTarget } from '@/lib/scanTarget';
 import type { ProfileAnalysis } from '@/logic/profile';
 import { explainStep } from '@/logic/routine';
 import { frequencySchema } from '@/schemas';
@@ -60,7 +61,14 @@ export function StepSheet({
         <span className="caps">{t('diary.yourProduct')}</span>
         <p className={styles.product}>{product ? product.name : t('diary.noProduct')}</p>
         {product ? null : (
-          <Button fullWidth icon="scan" onClick={() => navigate('/scan')}>
+          <Button
+            fullWidth
+            icon="scan"
+            onClick={() => {
+              setScanTarget({ slot, category: step.category, name: stepName(step, bundle) });
+              navigate('/scan');
+            }}
+          >
             {t('diary.scanProduct')}
           </Button>
         )}

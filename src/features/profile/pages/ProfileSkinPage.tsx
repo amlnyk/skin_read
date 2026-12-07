@@ -1,3 +1,4 @@
+import { useBack } from '@/lib/useBack';
 import { useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
@@ -20,6 +21,7 @@ const SENSITIVE_QUESTIONS: string[] = [
 // /profile/skin (Figma 07c for the saved profile): the details of the skin, then the answers of
 // the test with «Змінити» per group and the deletion of the sensitive answers (sex and cycle).
 export function ProfileSkinPage() {
+  const goBack = useBack('/profile');
   const { content, clock } = useServices();
   const store = useAppStoreApi();
   const navigate = useNavigate();
@@ -69,13 +71,7 @@ export function ProfileSkinPage() {
 
   return (
     <>
-      <SkinDetails
-        typeOnly
-        profile={profile}
-        analysis={analysis}
-        bundle={bundle}
-        onClose={() => navigate('/profile')}
-      >
+      <SkinDetails typeOnly profile={profile} analysis={analysis} bundle={bundle} onClose={goBack}>
         <Card title={t('profile.answersTitle')} tone="lavender">
           <p className={styles.text}>
             {t('profile.updatedAt', {

@@ -1,3 +1,4 @@
+import { Header } from '@/ui';
 import { Link } from 'react-router-dom';
 import { useBack } from '@/lib/useBack';
 import { t } from '@/i18n';
@@ -8,16 +9,7 @@ export function PrivacyPage() {
 
   return (
     <section className={styles.page}>
-      <Link
-        to="/profile/settings"
-        className={styles.back}
-        onClick={(event) => {
-          event.preventDefault();
-          goBack();
-        }}
-      >
-        {t('privacy.back')}
-      </Link>
+      <Header back={{ onClick: goBack, label: t('common.back') }} />
       <h1 className="display-l">{t('privacy.title')}</h1>
       <p>{t('privacy.intro')}</p>
 

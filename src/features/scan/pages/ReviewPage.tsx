@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
+import { getScanTarget } from '@/lib/scanTarget';
 import { useServices } from '@/lib/services';
 import {
   appendText,
@@ -49,7 +50,7 @@ function inputFrom(state: unknown): ReviewInput | null {
     source: fromPhoto ? 'photo' : 'pasted',
     name: fromPhoto ? stringOr(given['name']).slice(0, 120) : '',
     brand: fromPhoto ? stringOr(given['brand']).slice(0, 120) : '',
-    category: fromPhoto && guess.success ? guess.data : 'other',
+    category: fromPhoto && guess.success ? guess.data : (getScanTarget()?.category ?? 'other'),
     confidence: fromPhoto && typeof confidence === 'number' ? confidence : null,
     photo: fromPhoto && given['photo'] instanceof Blob ? given['photo'] : null,
   };
@@ -111,7 +112,7 @@ function Review({ input }: { input: ReviewInput }) {
     if (!result) return;
     // the photo stays on the device only if the user ticked it; if it cannot be kept, the check
     // still goes on (the photo is a convenience, not part of the result)
-    if (keepPhoto && input.photo) await photos.put(product.id, input.photo);
+    if (keepPhoto && input.photo) await photos.put(result.productSnapshot.id, input.photo);
     clearPasteDraft();
     navigate(`/scan/result/${result.id}`, { replace: true, state: { fresh: true } });
   };

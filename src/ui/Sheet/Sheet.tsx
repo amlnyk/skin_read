@@ -1,8 +1,10 @@
-import { useId, useRef, type ReactNode } from 'react';
+import { useId, useRef, type PointerEvent, type ReactNode } from 'react';
 import { IconButton } from '../IconButton';
 import { DismissOnBack } from '../hooks/DismissOnBack';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import styles from './Sheet.module.css';
+
+const SWIPE_CLOSE_PX = 60;
 
 type Props = {
   title: string;
@@ -31,6 +33,18 @@ export function Sheet({
   const titleId = useId();
   const ref = useRef<HTMLDivElement>(null);
   useFocusTrap(ref, onClose);
+  // A swipe down that starts on the handle or the title closes the sheet.
+  const dragStart = useRef<number | null>(null);
+  const swipe = {
+    onPointerDown: (event: PointerEvent) => {
+      dragStart.current = event.clientY;
+    },
+    onPointerUp: (event: PointerEvent) => {
+      const start = dragStart.current;
+      dragStart.current = null;
+      if (start !== null && event.clientY - start > SWIPE_CLOSE_PX) onClose();
+    },
+  };
 
   return (
     <div className={styles.root}>
@@ -49,9 +63,11 @@ export function Sheet({
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <span className={styles.handle} aria-hidden="true" />
+        <div className={styles.grip} aria-hidden="true" {...swipe}>
+          <span className={styles.handle} />
+        </div>
         <div className={styles.head}>
-          <div className={styles.titles}>
+          <div className={styles.titles} {...swipe}>
             {eyebrow ? <span className={styles.eyebrow}>{eyebrow}</span> : null}
             <h2 id={titleId} className={styles[titleStyle]}>
               {title}

@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { t, type MessageKey } from '@/i18n';
 import { useServices } from '@/lib/services';
+import { useBack } from '@/lib/useBack';
 import { ADDABLE_CATEGORIES, canAddCategory, type RoutineNote } from '@/logic/routine';
 import { useAppStore } from '@/store';
-import type { ProductCategory, Slot } from '@/types';
+import type { ProductCategory, RoutineStep, Slot } from '@/types';
 import { Button, Chip, EmptyState, Header, Modal, Segmented, Sheet } from '@/ui';
+import { UndoToast } from '../components/UndoToast';
 import { EditableStep } from '../components/EditableStep';
 import { useCare } from '../hooks/useCare';
 import { categoryName, stepName } from '../utils/describe';
@@ -23,6 +25,10 @@ const NOTE_KEYS: Record<RoutineNote, MessageKey> = {
 // step, «+ Додати крок» and the optional steps, «Готово» back to the diary.
 export function RoutineEditorPage() {
   const navigate = useNavigate();
+  const goBack = useBack('/');
+  const [removed, setRemoved] = useState<{ id: string; slot: Slot; steps: RoutineStep[] } | null>(
+    null,
+  );
   const { content } = useServices();
   const care = useCare();
   const products = useAppStore((state) => state.products);
@@ -62,7 +68,7 @@ export function RoutineEditorPage() {
   return (
     <section className={styles.page}>
       <Header
-        back={{ onClick: () => navigate('/'), label: t('journal.back') }}
+        back={{ onClick: goBack, label: t('journal.back') }}
         label={t('routineEditor.label')}
       />
       <h1 className="display-l">{t('routineEditor.title')}</h1>
@@ -105,7 +111,10 @@ export function RoutineEditorPage() {
                 hasProduct={Boolean(product)}
                 needsChoice={step.status === 'to_choose'}
                 onShift={(delta) => shift(step.id, delta)}
-                onRemove={() => care.remove(slot, step.id)}
+                onRemove={() => {
+                  setRemoved({ id: step.id, slot, steps });
+                  care.remove(slot, step.id);
+                }}
               />
             </li>
           );
@@ -154,6 +163,19 @@ export function RoutineEditorPage() {
           {t('routineEditor.rebuild')}
         </Button>
       </div>
+
+      {removed ? (
+        <UndoToast
+          key={removed.id}
+          message={t('routineEditor.removed')}
+          actionLabel={t('routineEditor.undo')}
+          onUndo={() => {
+            care.restore(removed.slot, removed.steps);
+            setRemoved(null);
+          }}
+          onExpire={() => setRemoved(null)}
+        />
+      ) : null}
 
       {adding ? (
         <Sheet

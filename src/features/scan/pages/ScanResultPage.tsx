@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useBack } from '@/lib/useBack';
 import { disclaimer } from '@/content';
 import { t } from '@/i18n';
+import { getScanTarget, setScanTarget } from '@/lib/scanTarget';
 import { usePhoto, useServices } from '@/lib/services';
 import { ingredientName } from '@/logic/analyze';
 import { attachProduct, canAttach } from '@/logic/routine';
@@ -384,7 +385,10 @@ function RoutineSheet({
   const { ids } = useServices();
   const store = useAppStoreApi();
   const save = useSaveProduct();
-  const [slot, setSlot] = useState<Slot>('pm');
+  const navigate = useNavigate();
+  // Opened from a routine step: its time of day is preselected and "Done" returns to the diary.
+  const [target] = useState(getScanTarget);
+  const [slot, setSlot] = useState<Slot>(target?.slot ?? 'pm');
   const [frequency, setFrequency] = useState<Frequency>('daily');
   const [message, setMessage] = useState<'done' | 'cannot' | 'none' | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -408,6 +412,7 @@ function RoutineSheet({
     actions.routine.update(target.id, {
       steps: attachProduct(target, product, `user-${ids.next()}`, frequency).steps,
     });
+    setScanTarget(null);
     setMessage('done');
   };
 
@@ -420,7 +425,7 @@ function RoutineSheet({
       footer={
         <>
           {message === 'done' ? (
-            <Button fullWidth onClick={onClose}>
+            <Button fullWidth onClick={() => (target ? navigate('/') : onClose())}>
               {t('scan.routineDone')}
             </Button>
           ) : (

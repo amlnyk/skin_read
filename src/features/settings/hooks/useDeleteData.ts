@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
 import { useServices } from '@/lib/services';
 import { createInitialData, pickPersisted, useAppStoreApi } from '@/store';
@@ -13,6 +14,7 @@ export type PendingDelete = DataCategory | 'all' | null;
 export function useDeleteData() {
   const { clock, photos } = useServices();
   const store = useAppStoreApi();
+  const navigate = useNavigate();
   const [pending, setPending] = useState<PendingDelete>(null);
   const [done, setDone] = useState(false);
   const [photoError, setPhotoError] = useState(false);
@@ -39,10 +41,15 @@ export function useDeleteData() {
     setPending(null);
     setDone(true);
     setPhotoError(false);
-    if (keep === null) return;
+    // After "delete everything" the app starts from the welcome screen.
+    const startOver = () => {
+      if (everything) navigate('/onboarding', { replace: true });
+    };
+    if (keep === null) return startOver();
     // a photo that cannot be deleted is not hidden: the screen says so
     void (everything ? photos.clear() : photos.retainOnly(keep)).then((cleaned) => {
-      if (!cleaned.ok) setPhotoError(true);
+      if (cleaned.ok) startOver();
+      else setPhotoError(true);
     });
   };
 

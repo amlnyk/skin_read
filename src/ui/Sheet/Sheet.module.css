@@ -41,8 +41,19 @@
   }
 }
 
+/* The swipe areas must not scroll the sheet while the finger moves. */
+.grip,
+.titles {
+  touch-action: none;
+}
+
+.grip {
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-2);
+}
+
 .handle {
-  align-self: center;
   width: 44px;
   height: 5px;
   border-radius: var(--radius-pill);

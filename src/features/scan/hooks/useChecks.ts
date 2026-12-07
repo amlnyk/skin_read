@@ -25,9 +25,20 @@ export function useChecks() {
     (product: Product): ScanResult | null => {
       if (!profile || !analysis || needsComposition(product)) return null;
       const state = store.getState();
+      // The same product or composition checked again updates its record: no doubles in the
+      // history (author's decision, 2026-12-07).
+      const inCollection = state.products.some((entry) => entry.id === product.id);
+      const previous = state.scans.find(
+        ({ productSnapshot: old }) =>
+          old.id === product.id ||
+          (!inCollection &&
+            old.inciRaw === product.inciRaw &&
+            old.name === product.name &&
+            old.category === product.category),
+      );
       const result = analyzeProduct({
-        id: `scan-${ids.next()}`,
-        product,
+        id: previous?.id ?? `scan-${ids.next()}`,
+        product: previous ? { ...product, id: previous.productSnapshot.id } : product,
         profile,
         analysis,
         routines: state.routine,
@@ -35,7 +46,8 @@ export function useChecks() {
         content: content.bundle,
         now: clock.now(),
       });
-      state.actions.scans.add(result);
+      if (previous) state.actions.scans.update(previous.id, result);
+      else state.actions.scans.add(result);
       return result;
     },
     [profile, analysis, store, ids, content, clock],

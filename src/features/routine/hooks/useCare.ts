@@ -96,6 +96,8 @@ export function useCare() {
     moveTo: (slot: Slot, stepId: string, target: number) =>
       replace(slot, (routine) => moveStepTo(routine, stepId, target)),
     remove: (slot: Slot, stepId: string) => replace(slot, (routine) => removeStep(routine, stepId)),
+    restore: (slot: Slot, steps: Routine['steps']) =>
+      replace(slot, (routine) => ({ ...routine, steps })),
     add: (slot: Slot, category: ProductCategory) =>
       replace(slot, (routine) => addStep(routine, `user-${ids.next()}`, category)),
     setDone: (slot: Slot, stepId: string, done: boolean) => {

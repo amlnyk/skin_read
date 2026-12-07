@@ -152,11 +152,11 @@ describe('«Є засоби?» (08)', () => {
     expect(router.state.location.pathname).toBe('/scan');
   });
 
-  it('"Пропустити" builds the routine too, so the diary is not empty', () => {
+  it('"Пропустити" builds nothing and leads to the diary', () => {
     const { store } = setup({ prepare: (s) => savedProfile(s, PERSONAS.T1) });
     fireEvent.click(screen.getByRole('button', { name: t('careStart.skip') }));
-    expect(store.getState().careSetup.scenario).toBe('skipped');
-    expect(store.getState().routine.length).toBeGreaterThan(0);
+    expect(store.getState().careSetup.scenario).toBeNull();
+    expect(store.getState().routine).toHaveLength(0);
   });
 
   it('when the routine exists /care leads to the editor', () => {

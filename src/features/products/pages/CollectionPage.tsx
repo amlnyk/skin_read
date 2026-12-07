@@ -1,3 +1,5 @@
+import { Header } from '@/ui';
+import { useBack } from '@/lib/useBack';
 import { Link } from 'react-router-dom';
 import { t } from '@/i18n';
 import { needsComposition } from '@/logic/analyze';
@@ -6,13 +8,12 @@ import styles from '../styles/products.module.css';
 
 // "Мої засоби": the collection. A product with only a name has the status "Потрібен склад".
 export function CollectionPage() {
+  const goBack = useBack('/scan');
   const products = useAppStore((state) => state.products);
 
   return (
     <section className={styles.page}>
-      <Link to="/scan" className={styles.back}>
-        {t('products.back')}
-      </Link>
+      <Header back={{ onClick: goBack, label: t('common.back') }} />
       <h1 className="display-l">{t('products.title')}</h1>
       <Link to="/care/products/new" className={styles.linkButton}>
         {t('products.add')}

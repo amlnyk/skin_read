@@ -1,3 +1,4 @@
+import { Header } from '@/ui';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useBack } from '@/lib/useBack';
@@ -15,16 +16,7 @@ export function AboutPage() {
 
   return (
     <section className={styles.page}>
-      <Link
-        to="/profile/settings"
-        className={styles.back}
-        onClick={(event) => {
-          event.preventDefault();
-          goBack();
-        }}
-      >
-        {t('about.back')}
-      </Link>
+      <Header back={{ onClick: goBack, label: t('common.back') }} />
       <h1 className="display-l">{t('about.title')}</h1>
 
       <section className={styles.section}>

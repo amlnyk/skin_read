@@ -1,3 +1,4 @@
+import { useBack } from '@/lib/useBack';
 import { useNavigate } from 'react-router-dom';
 import { disclaimer } from '@/content';
 import { t } from '@/i18n';
@@ -11,6 +12,7 @@ import styles from '../styles/settings.module.css';
 // Figma 24 «Налаштування і дані»: the data (export and deleting), privacy (the photo consent),
 // the optional diary fields and about the app. Every deletion asks first (24b).
 export function SettingsPage() {
+  const goBack = useBack('/profile');
   const navigate = useNavigate();
   const { clock } = useServices();
   const store = useAppStoreApi();
@@ -30,7 +32,7 @@ export function SettingsPage() {
   return (
     <section className={styles.page}>
       <Header
-        back={{ onClick: () => navigate('/profile'), label: t('settings.toProfile') }}
+        back={{ onClick: goBack, label: t('settings.toProfile') }}
         label={t('settings.label')}
       />
       <h1 className="display-l">{t('settings.title')}</h1>

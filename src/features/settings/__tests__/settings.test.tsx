@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { downloadTextFile } from '@/lib/download';
 import { parseImport } from '@/lib/exportImport';
@@ -513,7 +513,10 @@ describe('the whole way: export, "Delete all", import: everything is back and id
       journalEntry('a', ago(1), 'first note', { feeling: 'so_so', cyclePeriod: 'pre_menstrual' }),
       journalEntry('b', ago(2), 'second', { symptoms: { breakouts: 3 }, newProductIds: ['p-1'] }),
     ];
-    const { store } = open('/profile/settings/data', { products: [PRODUCT], journal: entries });
+    const { store, router } = open('/profile/settings/data', {
+      products: [PRODUCT],
+      journal: entries,
+    });
     await screen.findByRole('button', { name: t('settings.exportButton') });
     const original: PersistedState = pickPersisted(store.getState());
     const text = exportText();
@@ -523,6 +526,10 @@ describe('the whole way: export, "Delete all", import: everything is back and id
     expect(store.getState().journal).toEqual([]);
     expect(store.getState().profile).toBeNull();
 
+    // the app starts over from the welcome screen; the copy is restored from the settings
+    await waitFor(() => expect(router.state.location.pathname).toBe('/onboarding'));
+    await act(() => router.navigate('/profile/settings/data'));
+    await screen.findByRole('button', { name: t('settings.exportButton') });
     choose(jsonFile(text));
     fireEvent.click(await screen.findByRole('button', { name: t('settings.importConfirm') }));
 

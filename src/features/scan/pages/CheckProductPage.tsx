@@ -1,15 +1,17 @@
 import { useEffect, useRef } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { t } from '@/i18n';
+import { useBack } from '@/lib/useBack';
 import { needsComposition } from '@/logic/analyze';
 import { useAppStore } from '@/store';
-import { LoadingState } from '@/ui';
+import { Header, LoadingState } from '@/ui';
 import { useChecks } from '../hooks/useChecks';
 import styles from '../styles/scan.module.css';
 
 // /scan/check/:productId: checks a product of the collection and opens the result.
 // The check runs once (the guard keeps a second render from saving a second result).
 export function CheckProductPage() {
+  const goBack = useBack('/scan');
   const { productId } = useParams();
   const navigate = useNavigate();
   const product = useAppStore((state) => state.products.find((entry) => entry.id === productId));
@@ -28,10 +30,8 @@ export function CheckProductPage() {
   if (needsComposition(product)) return <Navigate to={`/care/products/${product.id}`} replace />;
   return (
     <section className={styles.page}>
+      <Header back={{ onClick: goBack, label: t('common.back') }} />
       <LoadingState label={t('scan.checking')} />
-      <Link to="/scan" className={styles.back}>
-        {t('scan.back')}
-      </Link>
     </section>
   );
 }

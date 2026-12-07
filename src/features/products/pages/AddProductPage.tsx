@@ -1,5 +1,6 @@
+import { useBack } from '@/lib/useBack';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
 import { useServices } from '@/lib/services';
 import { compositionText } from '@/logic/analyze';
@@ -14,7 +15,7 @@ import type {
   ProductCategory,
   Slot,
 } from '@/types';
-import { Button, Chip, Select, TextInput } from '@/ui';
+import { Header, Button, Chip, Select, TextInput } from '@/ui';
 import { CompositionBuilder } from '../components/CompositionBuilder';
 import styles from '../styles/products.module.css';
 
@@ -39,6 +40,7 @@ const SOURCES: Record<Mode, CompositionSource> = {
 // text, by picking components, or not at all (then the product is "Потрібен склад" and it is
 // never analysed). The label photo is announced but not available yet.
 export function AddProductPage() {
+  const goBack = useBack('/care/products');
   const { content, ids, clock } = useServices();
   const store = useAppStoreApi();
   const navigate = useNavigate();
@@ -86,9 +88,7 @@ export function AddProductPage() {
 
   return (
     <section className={styles.page}>
-      <Link to="/care/products" className={styles.back}>
-        {t('products.title')}
-      </Link>
+      <Header back={{ onClick: goBack, label: t('common.back') }} />
       <h1 className="display-l">{t('products.addTitle')}</h1>
 
       <TextInput label={t('products.nameLabel')} value={name} maxLength={120} onChange={setName} />

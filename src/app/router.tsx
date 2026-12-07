@@ -53,10 +53,6 @@ const DisclaimerPage = lazy(() =>
 // The test has its own full-screen layout (no bottom navigation) and loads on demand.
 const TestPage = lazy(() => import('@/features/test').then((m) => ({ default: m.TestPage })));
 
-// Design review page (temporary, see features/design/README.md): kept in every build so the
-// author can check the design on Vercel Preview from a phone.
-const DesignPage = lazy(() => import('@/features/design').then((m) => ({ default: m.DesignPage })));
-
 function Loading() {
   return <LoadingState label={t('common.loading')} />;
 }
@@ -67,30 +63,36 @@ const DevStatePage = import.meta.env.DEV
   ? lazy(() => import('@/features/dev').then((m) => ({ default: m.DevStatePage })))
   : null;
 
-const devRoutes: RouteObject[] = DevStatePage
-  ? [
-      {
-        path: '/dev/state',
-        element: (
-          <Suspense fallback={<Loading />}>
-            <DevStatePage />
-          </Suspense>
-        ),
-      },
-    ]
-  : [];
+// The design review page is a developer screen too.
+const DesignPage = import.meta.env.DEV
+  ? lazy(() => import('@/features/design').then((m) => ({ default: m.DesignPage })))
+  : null;
+
+const devRoutes: RouteObject[] =
+  DevStatePage && DesignPage
+    ? [
+        {
+          path: '/design',
+          element: (
+            <Suspense fallback={<Loading />}>
+              <DesignPage />
+            </Suspense>
+          ),
+        },
+        {
+          path: '/dev/state',
+          element: (
+            <Suspense fallback={<Loading />}>
+              <DevStatePage />
+            </Suspense>
+          ),
+        },
+      ]
+    : [];
 
 export const appRoutes: RouteObject[] = [
   { path: '/onboarding', element: <OnboardingPage /> },
   { path: '/login', element: <LoginPage /> },
-  {
-    path: '/design',
-    element: (
-      <Suspense fallback={<Loading />}>
-        <DesignPage />
-      </Suspense>
-    ),
-  },
   ...devRoutes,
   {
     element: <OnboardingGuard />,

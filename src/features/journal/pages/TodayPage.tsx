@@ -168,6 +168,10 @@ export function TodayPage() {
         </button>
       )}
 
+      <Button variant="text" onClick={() => navigate('/care/products')}>
+        {t('diary.myProducts')}
+      </Button>
+
       {openStep && routine ? (
         <StepSheet
           step={openStep}

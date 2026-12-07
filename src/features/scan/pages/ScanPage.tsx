@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
+import { setScanTarget, useScanTarget } from '@/lib/scanTarget';
 import { useServices } from '@/lib/services';
 import { useAppStore } from '@/store';
 import { ActionCard, Button, EmptyState, IconButton, Pattern } from '@/ui';
@@ -11,6 +12,7 @@ export function ScanPage() {
   const navigate = useNavigate();
   const profile = useAppStore((state) => state.profile);
   const { features } = useServices();
+  const target = useScanTarget();
 
   return (
     <section className={styles.page}>
@@ -25,6 +27,20 @@ export function ScanPage() {
       <h1 className={styles.hero}>{t('scan.heroTitle')}</h1>
       <p className={styles.text}>{t('scan.heroText')}</p>
       <Pattern kind="checker" />
+
+      {target ? (
+        <div role="status">
+          <p className={styles.text}>
+            {t('scan.targetText', {
+              name: target.name,
+              slot: t(target.slot === 'am' ? 'products.slotAm' : 'products.slotPm'),
+            })}
+          </p>
+          <Button variant="text" onClick={() => setScanTarget(null)}>
+            {t('scan.targetCancel')}
+          </Button>
+        </div>
+      ) : null}
 
       {!profile ? (
         <EmptyState title={t('scan.noProfile')}>

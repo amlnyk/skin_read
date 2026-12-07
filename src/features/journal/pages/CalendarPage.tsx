@@ -1,3 +1,4 @@
+import { useBack } from '@/lib/useBack';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
@@ -31,6 +32,7 @@ const MARK_KEYS = {
 // Figma 10 «Календар · місяць»: the month with a dot for a day with all steps done and a ring
 // for a partial day; a tap opens the day (11). Days after today cannot be opened.
 export function CalendarPage() {
+  const goBack = useBack('/');
   const navigate = useNavigate();
   const diary = useDiary();
   const [month, setMonth] = useState(() => monthOf(diary.today));
@@ -40,7 +42,7 @@ export function CalendarPage() {
   return (
     <section className={styles.page}>
       <Header
-        back={{ onClick: () => navigate('/'), label: t('journal.back') }}
+        back={{ onClick: goBack, label: t('journal.back') }}
         label={t('diary.calendarLabel')}
       />
       <div className={styles.monthNav}>

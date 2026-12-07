@@ -10,11 +10,13 @@ export const uk = {
     profile: 'Профіль',
   },
   common: {
+    back: 'Назад',
     loading: 'Завантаження…',
     inDevelopment: 'Розділ ще в розробці.',
     contentPending: 'Інформація готується',
   },
   diary: {
+    myProducts: 'Мої засоби',
     week: 'Тиждень',
     calendar: 'Календар',
     editRoutine: 'Редагувати рутину',
@@ -383,6 +385,8 @@ export const uk = {
       'Ти помічаєш зміни шкіри під час циклу. Їх можна відстежувати в щоденнику.',
   },
   routineEditor: {
+    removed: 'Крок прибрано',
+    undo: 'Повернути',
     label: 'Моя рутина',
     title: 'Рутина',
     slotsLabel: 'Час дня',
@@ -981,6 +985,8 @@ export const uk = {
     removed: 'Фото видалено з цього пристрою.',
   },
   scan: {
+    targetText: 'Шукаємо засіб для кроку: {name} · {slot}',
+    targetCancel: 'Не для цього кроку',
     title: 'Сканер',
     label: 'Сканер',
     heroTitle: 'Перевір засіб',

@@ -1,3 +1,4 @@
+import { useBack } from '@/lib/useBack';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { t } from '@/i18n';
@@ -5,19 +6,18 @@ import { usePhoto, useServices } from '@/lib/services';
 import { compositionText, ingredientName, markReaction, needsComposition } from '@/logic/analyze';
 import { useAppStore, useAppStoreApi } from '@/store';
 import type { DeclaredConcentration, ParsedIngredient, Product } from '@/types';
-import { Button, Chip, Modal, PhotoPreview } from '@/ui';
+import { Header, Button, Chip, Modal, PhotoPreview } from '@/ui';
 import { CompositionBuilder } from '../components/CompositionBuilder';
 import styles from '../styles/products.module.css';
 
 export function ProductPage() {
+  const goBack = useBack('/care/products');
   const { id } = useParams();
   const product = useAppStore((state) => state.products.find((entry) => entry.id === id));
   if (!product) {
     return (
       <section className={styles.page}>
-        <Link to="/care/products" className={styles.back}>
-          {t('products.title')}
-        </Link>
+        <Header back={{ onClick: goBack, label: t('common.back') }} />
         <p role="status">{t('products.notFound')}</p>
       </section>
     );
@@ -30,6 +30,7 @@ const dateOf = (iso: string) => new Date(iso).toLocaleDateString('uk-UA');
 // The card of a product: what is known about it (and what is not), the reaction button, and
 // the way to check it. Nothing is invented: with no composition the card says so.
 function Card({ product }: { product: Product }) {
+  const goBack = useBack('/care/products');
   const { content, clock } = useServices();
   const store = useAppStoreApi();
   const profile = useAppStore((state) => state.profile);
@@ -84,9 +85,7 @@ function Card({ product }: { product: Product }) {
 
   return (
     <section className={styles.page}>
-      <Link to="/care/products" className={styles.back}>
-        {t('products.title')}
-      </Link>
+      <Header back={{ onClick: goBack, label: t('common.back') }} />
       <h1 className="display-l">{product.name}</h1>
       {product.brand ? <p>{product.brand}</p> : null}
       <p className={styles.hint}>{t(`category.${product.category}`)}</p>
