@@ -67,7 +67,7 @@ describe('vercel.json: security headers', () => {
     const csp = header('Content-Security-Policy');
     for (const directive of [
       "default-src 'self'",
-      "script-src 'self'",
+      "script-src 'self' 'wasm-unsafe-eval';",
       "style-src 'self'",
       "connect-src 'self'",
       "object-src 'none'",
@@ -76,7 +76,8 @@ describe('vercel.json: security headers', () => {
     ]) {
       expect(csp).toContain(directive);
     }
-    expect(csp).not.toMatch(/unsafe-inline|unsafe-eval|\*|https?:/);
+    // wasm-unsafe-eval only lets our own WebAssembly run (text recognition); eval stays off
+    expect(csp).not.toMatch(/unsafe-inline|'unsafe-eval'|\*|https?:/);
   });
 
   it('HSTS lasts at least a year, and the microphone and location are off', () => {

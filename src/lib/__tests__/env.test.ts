@@ -10,7 +10,7 @@ describe('parseEnv', () => {
         appEnv: 'development',
         contentPolicy: 'demo',
         freshStart: false,
-        features: { photoScan: false, simplifyAI: false },
+        features: { photoScan: true, simplifyAI: false },
       },
     });
   });

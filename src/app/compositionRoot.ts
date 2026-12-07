@@ -1,4 +1,4 @@
-import { createHttpLabelReader } from '@/lib/ai';
+import { createDeviceLabelReader } from '@/lib/ai';
 import { systemClock } from '@/lib/clock';
 import type { Env } from '@/lib/env';
 import { browserImageDeps } from '@/lib/image';
@@ -21,7 +21,8 @@ export function createServices(env: Env, content: ContentProvider): Services {
     ids: createCryptoIdGenerator(),
     logger: createConsoleLogger(env.appEnv === 'development' ? 'debug' : 'warn'),
     content,
-    labelReader: createHttpLabelReader(),
+    // free MVP: read on the phone (the server reader, createHttpLabelReader, stays for later)
+    labelReader: createDeviceLabelReader(),
     imageDeps: browserImageDeps,
     photos: createPhotoStore(createIdbBackend()),
     features: { photoScan: env.features.photoScan },

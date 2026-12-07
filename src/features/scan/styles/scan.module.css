@@ -368,3 +368,12 @@
 .short {
   width: 60%;
 }
+
+/* the live camera fills the frame: what is seen is what gets read */
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

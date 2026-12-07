@@ -27,15 +27,16 @@ describe('createServices', () => {
   });
 
   it('has the photo services, and the photo switch follows the env', () => {
-    const off = createServices(envFor('development'), createTestContent());
-    expect(typeof off.labelReader.analyze).toBe('function');
-    expect(typeof off.photos.put).toBe('function');
-    expect(typeof off.imageDeps.decode).toBe('function');
-    expect(off.features.photoScan).toBe(false);
+    const on = createServices(envFor('development'), createTestContent());
+    // the MVP reads the label on the phone
+    expect(on.labelReader.onDevice).toBe(true);
+    expect(typeof on.photos.put).toBe('function');
+    expect(typeof on.imageDeps.decode).toBe('function');
+    expect(on.features.photoScan).toBe(true);
 
-    const parsed = parseEnv({ VITE_APP_ENV: 'development', VITE_FEATURE_PHOTO_SCAN: 'true' });
+    const parsed = parseEnv({ VITE_APP_ENV: 'development', VITE_FEATURE_PHOTO_SCAN: 'false' });
     if (!parsed.ok) throw new Error('test env must be valid');
-    expect(createServices(parsed.value, createTestContent()).features.photoScan).toBe(true);
+    expect(createServices(parsed.value, createTestContent()).features.photoScan).toBe(false);
   });
 
   it('passes the loaded content to the services', () => {

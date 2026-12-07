@@ -1,3 +1,4 @@
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -34,15 +35,39 @@ const pwa = VitePWA({
     globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,json,woff2}'],
     navigateFallback: '/index.html',
     navigateFallbackDenylist: [/^\/api\//],
+    // the recognition files are big: not precached, kept after the first scan
+    globIgnores: ['ocr/**'],
     cleanupOutdatedCaches: true,
     runtimeCaching: [
       {
         urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
         handler: 'NetworkOnly',
       },
+      {
+        urlPattern: ({ url }) => url.pathname.startsWith('/ocr/'),
+        handler: 'CacheFirst',
+        options: { cacheName: 'ocr-files' },
+      },
     ],
   },
 });
+
+// The text recognition engine and its English data, copied from node_modules into public/ocr
+// (ignored by git), so that nothing is loaded from other servers.
+function copyOcrFiles() {
+  const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+  const core = ['', '-simd', '-relaxedsimd'].map((kind) => `tesseract-core${kind}-lstm.wasm.js`);
+  const files: [string, string][] = [
+    ['tesseract.js/dist/worker.min.js', 'worker.min.js'],
+    ['@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz', 'lang/eng.traineddata.gz'],
+    ...core.map((file): [string, string] => [`tesseract.js-core/${file}`, `core/${file}`]),
+  ];
+  mkdirSync(at('./public/ocr/core'), { recursive: true });
+  mkdirSync(at('./public/ocr/lang'), { recursive: true });
+  for (const [from, to] of files)
+    copyFileSync(at(`./node_modules/${from}`), at(`./public/ocr/${to}`));
+}
+if (!process.env['VITEST']) copyOcrFiles();
 
 // Review mode on Vercel (Preview and Production) unless VITE_FRESH_START is set there:
 // every visit starts from the loading screen and the onboarding. Local builds are not affected.

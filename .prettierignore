@@ -7,3 +7,4 @@ content/source
 # Hand-written documents and plain text are not auto-formatted.
 *.md
 *.txt
+public/ocr

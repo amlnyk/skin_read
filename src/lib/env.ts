@@ -10,7 +10,7 @@ const flagSchema = z.enum(['true', 'false']);
 const rawEnvSchema = z.object({
   VITE_APP_ENV: z.enum(['development', 'preview', 'production']).default('development'),
   VITE_CONTENT_POLICY: contentPolicySchema.default('demo'),
-  VITE_FEATURE_PHOTO_SCAN: flagSchema.default('false'),
+  VITE_FEATURE_PHOTO_SCAN: flagSchema.default('true'),
   VITE_FEATURE_SIMPLIFY_AI: flagSchema.default('false'),
   // Review mode: nothing is saved between visits, so every visit starts from the loading
   // screen and the onboarding (decision 2026-11-26). On Vercel it is on unless set to false.

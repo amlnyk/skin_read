@@ -68,6 +68,8 @@ export type LabelReading = {
 };
 
 export interface LabelReader {
+  /** The photo is read on the phone and sent nowhere, so no consent is asked. */
+  readonly onDevice?: boolean;
   analyze(image: Blob): Promise<Result<LabelReading, LabelReaderError>>;
 }
 

@@ -1378,3 +1378,10 @@ WeekStrip, зв'язка зі щоденником), що зачіпає лог�
 - Author asked to take step explanations from the internet: product-categories.json now has draft texts with source links (some sources are media quoting dermatologists; they need a cosmetologist's review).
 - Result chips were grouped by type/state; the author then chose grouping by what the components do (chip-categories.json, draft, needs a cosmetologist).
 - "How is your skin" on the diary of today is closed by default and can be folded.
+
+## 2026-12-07: free label reading on the phone (MVP)
+
+- Author: scanning must be fully free. LabelReader is now tesseract.js on the device (createDeviceLabelReader); the Anthropic server reader stays in the code, unused. This replaces STACK.md's AI vision choice for the MVP.
+- Packages: tesseract.js 7.0.0, @tesseract.js-data/eng 1.0.0 (author agreed). Files are self-hosted in /ocr; CSP gains 'wasm-unsafe-eval'.
+- No consent screen: the photo is not sent. VITE_FEATURE_PHOTO_SCAN is on unless set to false.
+- Known limit: quality on real labels is weak (small print, curved bottles); the person checks the text.

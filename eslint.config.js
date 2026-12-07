@@ -96,7 +96,7 @@ const CYRILLIC = '/[А-Яа-яІіЇїЄєҐґ]/';
 const I18N_MESSAGE = 'Текст інтерфейсу пиши в src/i18n/uk.ts і підставляй через t("ключ").';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'coverage', '.husky/_'] },
+  { ignores: ['public/ocr/**', 'dist', 'node_modules', 'coverage', '.husky/_'] },
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
