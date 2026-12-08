@@ -79,6 +79,24 @@ describe('LoginPage', () => {
     expect(store.getState().onboarding.accountEmail).toBe('anna@example.com');
   });
 
+  it('lets the person choose; signing in without an account is not possible', () => {
+    setup();
+    press(t('login.submit'));
+    expect(screen.getByRole('status')).toHaveTextContent(t('account.none'));
+    expect(screen.getByRole('button', { name: t('login.submit') })).toBeDisabled();
+    press(t('profile.createAccount'));
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('does not overwrite the account of the device', async () => {
+    const storage = createMemoryAdapter();
+    await saveAccount(storage, { name: '', email: 'anna@example.com', password: 'secret1' });
+    setup(storage);
+    press(t('profile.createAccount'));
+    expect(screen.getByRole('status')).toHaveTextContent(t('account.exists'));
+    expect(screen.getByRole('button', { name: t('profile.createAccount') })).toBeDisabled();
+  });
+
   it('"Back" returns to onboarding', () => {
     const { router } = setup();
     press(t('onboarding.back'));

@@ -87,9 +87,18 @@ export function ProfilePage() {
             {t('account.signOut')}
           </Button>
         ) : (
-          <Button fullWidth variant="secondary" onClick={() => navigate('/login')}>
-            {t(account ? 'login.submit' : 'profile.createAccount')}
-          </Button>
+          <>
+            <Button fullWidth onClick={() => navigate('/login', { state: { mode: 'signin' } })}>
+              {t('login.submit')}
+            </Button>
+            <Button
+              fullWidth
+              variant="secondary"
+              onClick={() => navigate('/login', { state: { mode: 'create' } })}
+            >
+              {t('profile.createAccount')}
+            </Button>
+          </>
         )}
       </Card>
 

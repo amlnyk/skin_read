@@ -53,7 +53,11 @@ export function OnboardingPage() {
           {t('onboarding.begin')}
         </Button>
         {/* Opens the login screen with a local account (decision 2026-11-26). */}
-        <Button fullWidth variant="secondary" onClick={() => navigate('/login')}>
+        <Button
+          fullWidth
+          variant="secondary"
+          onClick={() => navigate('/login', { state: { mode: 'signin' } })}
+        >
           {`${t('onboarding.loginQuestion')} ${t('onboarding.loginAction')}`}
         </Button>
       </div>
