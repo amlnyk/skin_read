@@ -11,7 +11,7 @@ import {
 } from '@/lib/exportImport';
 import { migrate, pickPersisted, STORE_VERSION, useAppStoreApi } from '@/store';
 import type { ExportFile } from '@/types';
-import { Button, Chip } from '@/ui';
+import { Button, Card, Chip } from '@/ui';
 import { photoIdsAfterImport } from '../utils/dataCategories';
 import { formatDate } from '../utils/format';
 import styles from '../styles/settings.module.css';
@@ -74,8 +74,7 @@ export function ImportSection() {
   const summary = state.kind === 'preview' ? summarizeImport(state.file) : null;
 
   return (
-    <section className={styles.card} aria-labelledby="import-title">
-      <h2 id="import-title">{t('settings.importTitle')}</h2>
+    <Card title={t('settings.importTitle')} tone="apricot">
       <p>{t('settings.importText')}</p>
 
       <div className={styles.field}>
@@ -147,6 +146,6 @@ export function ImportSection() {
           </div>
         </div>
       ) : null}
-    </section>
+    </Card>
   );
 }

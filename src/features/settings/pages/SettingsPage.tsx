@@ -4,7 +4,7 @@ import { disclaimer } from '@/content';
 import { t } from '@/i18n';
 import { useServices } from '@/lib/services';
 import { useAppStore, useAppStoreApi } from '@/store';
-import { Card, Header, Icon, ListRow, Tag, Toggle } from '@/ui';
+import { Card, Header, Icon, ListRow, Toggle } from '@/ui';
 import { DeleteDialog } from '../components/DeleteDialog';
 import { useDeleteData } from '../hooks/useDeleteData';
 import styles from '../styles/settings.module.css';
@@ -53,12 +53,6 @@ export function SettingsPage() {
             icon="trash"
             label={t('settings.deleteJournalRow')}
             onClick={() => remove.ask('journal')}
-          />
-          <ListRow
-            icon="trash"
-            label={t('settings.deleteAllRow')}
-            trailing={<Tag tone="lavender">{t('settings.forever')}</Tag>}
-            onClick={() => remove.ask('all')}
           />
         </div>
         {remove.done ? (

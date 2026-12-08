@@ -61,12 +61,10 @@
   font-size: var(--font-size-accent-s);
   line-height: var(--line-height-accent-s);
   text-transform: uppercase;
-  /* Dela Gothic One has no lighter weight: a background-coloured edge makes it a bit thinner */
-  -webkit-text-stroke: 0.35px var(--color-paper);
-}
-
-.active .label {
-  -webkit-text-stroke-color: var(--color-ink);
+  /* the face has one weight: without this the active tab gets a smeared fake bold */
+  font-weight: var(--font-weight-regular);
+  /* air between the letters keeps the small size readable */
+  letter-spacing: var(--letter-spacing-label);
 }
 
 /* The active tab is ink in every section (author's rule, 2026-12-07). */

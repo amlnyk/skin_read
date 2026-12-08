@@ -1,5 +1,6 @@
 import { t } from '@/i18n';
 import type { PersistedState } from '@/types';
+import { Card } from '@/ui';
 import { summarizeData } from '../utils/dataCategories';
 import styles from '../styles/settings.module.css';
 
@@ -13,8 +14,7 @@ export function StoredList({
 }) {
   const summary = summarizeData(data);
   return (
-    <section className={styles.card} aria-labelledby="stored-title">
-      <h2 id="stored-title">{t('settings.storedTitle')}</h2>
+    <Card title={t('settings.storedTitle')} tone="lavender">
       <p>{t('settings.storedIntro')}</p>
       <ul className={styles.lines}>
         <li>
@@ -34,6 +34,6 @@ export function StoredList({
       <p role="note" className={styles.notice}>
         {t('settings.browserWarning')}
       </p>
-    </section>
+    </Card>
   );
 }

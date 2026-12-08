@@ -1,5 +1,7 @@
 .page {
   display: grid;
+  /* the file field must not stretch the page wider than the phone */
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-4);
   /* the layout already pads the page */
@@ -34,15 +36,6 @@
   line-height: 1;
 }
 
-.card {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: var(--border-width) solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-}
-
 .group {
   display: grid;
   gap: var(--space-3);
@@ -67,6 +60,8 @@
 }
 
 .control {
+  width: 100%;
+  min-width: 0;
   min-height: var(--tap-target);
   padding: var(--space-2) var(--space-3);
   border: var(--border-width) solid var(--color-line);

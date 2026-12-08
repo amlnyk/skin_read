@@ -9,7 +9,7 @@ import styles from '../styles/settings.module.css';
 export function DeleteSection() {
   const remove = useDeleteData();
   return (
-    <Card title={t('settings.deletePartTitle')} tone="lavender">
+    <Card title={t('settings.deletePartTitle')} tone="ink">
       <div className={styles.actions}>
         {DATA_CATEGORIES.map((category) => (
           <Button

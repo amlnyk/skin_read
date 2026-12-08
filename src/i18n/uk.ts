@@ -770,8 +770,6 @@ export const uk = {
     exportRow: 'Експортувати дані',
     deleteScansRow: 'Видалити історію сканувань',
     deleteJournalRow: 'Видалити записи щоденника',
-    deleteAllRow: 'Видалити всі дані',
-    forever: 'Назавжди',
     privacyCard: 'Приватність',
     photoConsent: 'Згода на фото етикеток',
     aboutCard: 'Про застосунок',
