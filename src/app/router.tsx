@@ -119,7 +119,16 @@ const screenRoutes: RouteObject[] = [
           { path: 'day/:date', element: <DayPage /> },
           { path: 'journal', element: <Navigate to="/calendar" replace /> },
           { path: 'routine', element: <RoutineEditorPage /> },
-          { path: 'care', element: <CarePage /> },
+          // the diary stays visible behind the "Є засоби?" pop-up
+          {
+            path: 'care',
+            element: (
+              <>
+                <TodayPage />
+                <CarePage />
+              </>
+            ),
+          },
           { path: 'care/analysis', element: <AnalysisPage /> },
           { path: 'care/products', element: <CollectionPage /> },
           { path: 'care/products/new', element: <AddProductPage /> },
