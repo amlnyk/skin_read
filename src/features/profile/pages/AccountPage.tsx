@@ -8,6 +8,7 @@ import {
   saveAccount,
   type Account,
 } from '@/lib/account';
+import { removeAvatar } from '@/lib/avatar';
 import { useServices } from '@/lib/services';
 import { useAppStore } from '@/store';
 import { Button, Header, TextInput } from '@/ui';
@@ -67,6 +68,7 @@ function AccountForm({ account: saved }: { account: Account }) {
   const remove = () =>
     void withPassword(async () => {
       removeAccount(storage);
+      removeAvatar(storage);
       setOnboarding({ accountEmail: undefined });
       navigate('/profile', { replace: true });
       return null;

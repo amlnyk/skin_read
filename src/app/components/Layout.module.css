@@ -32,6 +32,16 @@
   background: var(--color-paper);
 }
 
+.band {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-page) var(--space-2);
+}
+
+.band:empty {
+  display: none;
+}
+
 .wave {
   display: block;
   width: 100%;

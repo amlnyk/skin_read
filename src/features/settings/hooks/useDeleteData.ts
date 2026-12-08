@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
 import { removeAccount } from '@/lib/account';
+import { removeAvatar } from '@/lib/avatar';
 import { useServices } from '@/lib/services';
 import { createInitialData, pickPersisted, useAppStoreApi } from '@/store';
 import { deleteCategory, photoIdsToKeep, type DataCategory } from '../utils/dataCategories';
@@ -33,6 +34,7 @@ export function useDeleteData() {
     const keep = photoIdsToKeep(pickPersisted(store.getState()), pending);
     if (pending === 'all') {
       removeAccount(storage);
+      removeAvatar(storage);
       // The welcome screens stay "seen": the app opens empty, and a copy can be restored.
       actions.replaceAll({ ...createInitialData(), onboarding: { completed: true } });
     } else {

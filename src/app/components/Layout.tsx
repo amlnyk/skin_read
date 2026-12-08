@@ -1,7 +1,15 @@
 import { Suspense, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { t, type MessageKey } from '@/i18n';
-import { Icon, LoadingState, Logo, StrayLayerExit, TopSlotContext, type IconName } from '@/ui';
+import {
+  Icon,
+  LoadingState,
+  Logo,
+  StrayLayerExit,
+  TopBandContext,
+  TopSlotContext,
+  type IconName,
+} from '@/ui';
 import { ErrorBoundary } from './ErrorBoundary';
 import styles from './Layout.module.css';
 
@@ -26,6 +34,7 @@ export function Layout() {
   const { pathname } = useLocation();
   const active = sectionOf(pathname);
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
+  const [band, setBand] = useState<HTMLDivElement | null>(null);
   return (
     <div className={styles.shell}>
       <StrayLayerExit />
@@ -34,6 +43,7 @@ export function Layout() {
           <Logo variant={active === 'diary' ? 'headerInverse' : 'header'} label={t('brand.name')} />
           <div ref={setSlot} className={styles.topActions} />
         </div>
+        <div ref={setBand} className={styles.band} />
       </header>
       {/* the lower edge of the header is a wave in the same color */}
       <svg
@@ -47,11 +57,13 @@ export function Layout() {
       </svg>
       <main className={styles.main}>
         <TopSlotContext.Provider value={slot}>
-          <ErrorBoundary>
-            <Suspense fallback={<LoadingState label={t('common.loading')} />}>
-              <Outlet />
-            </Suspense>
-          </ErrorBoundary>
+          <TopBandContext.Provider value={band}>
+            <ErrorBoundary>
+              <Suspense fallback={<LoadingState label={t('common.loading')} />}>
+                <Outlet />
+              </Suspense>
+            </ErrorBoundary>
+          </TopBandContext.Provider>
         </TopSlotContext.Provider>
       </main>
       <nav className={`${styles.nav} ${styles[active]}`} aria-label={t('nav.label')}>

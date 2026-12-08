@@ -1,1 +1,1 @@
-export { TopActions, TopSlotContext } from './TopActions';
+export { TopActions, TopBand, TopBandContext, TopSlotContext } from './TopActions';

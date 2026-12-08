@@ -5,13 +5,14 @@ import { loadAccount } from '@/lib/account';
 import { useServices } from '@/lib/services';
 import { analyzeSavedProfile } from '@/logic/profile';
 import { useAppStore, useAppStoreApi } from '@/store';
-import { ActionCard, Button, Card, EmptyState, Tag } from '@/ui';
+import { ActionCard, Button, Card, EmptyState, Tag, TopBand } from '@/ui';
 import { ProfileCard } from '../components/ProfileCard';
+import { ProfileHead } from '../components/ProfileHead';
 import { shortDate, summarizeProfile } from '../utils/profileSummary';
 import styles from './ProfilePage.module.css';
 
-// Figma 23 «Профіль»: the skin by the test, «Головне зараз», the components to look for and to
-// avoid, the local account and the ways to the test and the settings.
+// «Профіль»: the person in the header, signing in, the skin by the test, «Головне зараз», the
+// components to look for and to avoid, the ways to the test and the settings.
 export function ProfilePage() {
   const { content, storage } = useServices();
   const [account] = useState(() => loadAccount(storage));
@@ -36,7 +37,25 @@ export function ProfilePage() {
 
   return (
     <section className={styles.page}>
-      <h1 className="display-l">{t('profile.myHeading')}</h1>
+      <h1 className="visually-hidden">{t('profile.myHeading')}</h1>
+      <TopBand>
+        <ProfileHead name={account?.name || null} email={email} />
+      </TopBand>
+
+      {email ? null : (
+        <div className={styles.auth}>
+          <Button fullWidth onClick={() => navigate('/login', { state: { mode: 'signin' } })}>
+            {t('login.submit')}
+          </Button>
+          <Button
+            fullWidth
+            variant="secondary"
+            onClick={() => navigate('/login', { state: { mode: 'create' } })}
+          >
+            {t('profile.createAccount')}
+          </Button>
+        </div>
+      )}
 
       {profile && summary ? (
         <>
@@ -65,42 +84,6 @@ export function ProfilePage() {
         </EmptyState>
       )}
 
-      <Card title={t('profile.accountTitle')} tone="lavender">
-        <p className={styles.text}>
-          {email ? t('profile.accountText', { email }) : t('profile.guestText')}
-        </p>
-        {email && account?.name ? (
-          <p className={styles.text}>{t('account.nameText', { name: account.name })}</p>
-        ) : null}
-        {email && account ? (
-          <Button fullWidth onClick={() => navigate('/profile/account')}>
-            {t('account.edit')}
-          </Button>
-        ) : null}
-        {email ? (
-          <Button
-            fullWidth
-            variant="secondary"
-            onClick={() => setOnboarding({ accountEmail: undefined })}
-          >
-            {t('account.signOut')}
-          </Button>
-        ) : (
-          <>
-            <Button fullWidth onClick={() => navigate('/login', { state: { mode: 'signin' } })}>
-              {t('login.submit')}
-            </Button>
-            <Button
-              fullWidth
-              variant="secondary"
-              onClick={() => navigate('/login', { state: { mode: 'create' } })}
-            >
-              {t('profile.createAccount')}
-            </Button>
-          </>
-        )}
-      </Card>
-
       <ActionCard icon="edit" size="m" title={t('profile.retakeLink')} onClick={retake} />
       <ActionCard
         icon="lock"
@@ -108,6 +91,23 @@ export function ProfilePage() {
         title={t('profile.settingsLink')}
         onClick={() => navigate('/profile/settings')}
       />
+
+      {email ? (
+        <div className={styles.auth}>
+          {account ? (
+            <Button fullWidth onClick={() => navigate('/profile/account')}>
+              {t('account.edit')}
+            </Button>
+          ) : null}
+          <Button
+            fullWidth
+            variant="secondary"
+            onClick={() => setOnboarding({ accountEmail: undefined })}
+          >
+            {t('account.signOut')}
+          </Button>
+        </div>
+      ) : null}
     </section>
   );
 }

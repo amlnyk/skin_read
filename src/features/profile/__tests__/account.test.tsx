@@ -2,6 +2,7 @@ import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { t, type MessageKey } from '@/i18n';
 import { checkPassword, loadAccount, saveAccount } from '@/lib/account';
+import { loadAvatar } from '@/lib/avatar';
 import { createMemoryAdapter } from '@/lib/storage';
 import { renderApp } from '@/test/helpers/appHarness';
 
@@ -52,5 +53,29 @@ describe('editing the local account', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/profile'));
     expect(loadAccount(storage)).toBeNull();
     expect(store.getState().onboarding.accountEmail).toBeUndefined();
+  });
+});
+
+describe('the profile photo', () => {
+  const openPhoto = async (storage: ReturnType<typeof createMemoryAdapter>) => {
+    renderApp('/profile', { services: { storage } });
+    fireEvent.click(await screen.findByRole('button', { name: t('avatar.button') }));
+  };
+
+  it('asks before the first photo; "not now" keeps nothing', async () => {
+    const storage = createMemoryAdapter();
+    await openPhoto(storage);
+    press('avatar.notNow');
+    expect(loadAvatar(storage).allowed).toBe(false);
+  });
+
+  it('remembers the agreement and does not ask again', async () => {
+    const storage = createMemoryAdapter();
+    await openPhoto(storage);
+    press('avatar.allow');
+    expect(loadAvatar(storage).allowed).toBe(true);
+    cleanup();
+    await openPhoto(storage);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

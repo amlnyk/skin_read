@@ -11,3 +11,12 @@ export function TopActions({ children }: { children: ReactNode }) {
   if (slot === undefined) return <>{children}</>;
   return slot ? createPortal(children, slot) : null;
 }
+
+/** The place under the logo line, still inside the colored header. */
+export const TopBandContext = createContext<HTMLElement | null | undefined>(undefined);
+
+export function TopBand({ children }: { children: ReactNode }) {
+  const slot = useContext(TopBandContext);
+  if (slot === undefined) return <>{children}</>;
+  return slot ? createPortal(children, slot) : null;
+}

@@ -1405,3 +1405,9 @@ WeekStrip, зв'язка зі щоденником), що зачіпає лог�
 
 - Author: the photo reading is not good enough yet. `VITE_FEATURE_PHOTO_SCAN` is off by default and the screen says "Сканер у розробці". The code stays; typing the composition works.
 - Author asked for a simple local login and password with editing. Replaces "the password is never saved" (2026-11-26): one account per device, a salted PBKDF2-SHA256 hash under `skinbarrier:account`, outside the exported data. `/profile/account` edits name, email, password, or removes the account. Not a lock on the data, no recovery; "delete everything" removes it too.
+
+## 2026-12-08: profile photo
+
+- The person (photo or first letter, name, e-mail) sits in the colored header of the profile tab.
+- The photo is optional, asked once with an explanation, shrunk to 320 px (EXIF dropped), stored only on the device under `skinbarrier:avatar`, never sent anywhere and not part of the exported copy.
+- It is removed by "delete all data" and by deleting the account.
