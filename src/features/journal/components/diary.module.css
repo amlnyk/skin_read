@@ -151,7 +151,12 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: var(--tap-target);
+  /* a square, so today reads as a filled tile */
+  width: 100%;
+  max-width: var(--tap-target);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: 0;
   border: 0;
   border-radius: var(--radius-plate);
   background: transparent;
@@ -245,4 +250,14 @@
 .chosen {
   background: var(--color-ink);
   color: var(--color-on-ink);
+}
+
+/* the care dot sits under the number without pushing it off center */
+.cell {
+  position: relative;
+}
+
+.cell .mark {
+  position: absolute;
+  bottom: var(--space-1);
 }

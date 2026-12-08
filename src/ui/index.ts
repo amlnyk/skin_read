@@ -31,3 +31,4 @@ export { Toggle } from './Toggle';
 export { WeekStrip, type DayMark, type WeekDay } from './WeekStrip';
 export type { BackgroundVariant } from './Background';
 export { StrayLayerExit } from './hooks/DismissOnBack';
+export { TopActions, TopSlotContext } from './TopActions';

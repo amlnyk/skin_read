@@ -10,6 +10,7 @@ import {
   EmptyState,
   Icon,
   IconButton,
+  TopActions,
   Segmented,
   WeekStrip,
   type WeekDay,
@@ -54,7 +55,7 @@ export function TodayPage() {
   const header = (
     <div className={styles.top}>
       <span className="caps">{longDay(today)}</span>
-      <div className={styles.actions}>
+      <TopActions>
         <IconButton icon="cal" label={t('diary.calendar')} onClick={() => navigate('/calendar')} />
         {routines.length > 0 ? (
           <IconButton
@@ -63,7 +64,7 @@ export function TodayPage() {
             onClick={() => navigate('/routine')}
           />
         ) : null}
-      </div>
+      </TopActions>
     </div>
   );
 

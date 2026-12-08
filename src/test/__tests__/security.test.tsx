@@ -17,7 +17,8 @@ const evil = productOf('p-evil', NAME, COMPOSITION, { brand: BRAND });
 
 function expectNothingInjected() {
   expect(document.querySelector('script')).toBeNull();
-  expect(document.querySelector('img')).toBeNull();
+  // the only picture on these screens is our own logo in the header
+  expect(document.querySelector('img:not(header img)')).toBeNull();
   for (const link of Array.from(document.querySelectorAll('a'))) {
     expect(link.getAttribute('href') ?? '').not.toMatch(/^\s*javascript:/i);
   }

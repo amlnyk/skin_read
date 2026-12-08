@@ -3,7 +3,7 @@ import { t } from '@/i18n';
 import { setScanTarget, useScanTarget } from '@/lib/scanTarget';
 import { useServices } from '@/lib/services';
 import { useAppStore } from '@/store';
-import { ActionCard, Button, EmptyState, IconButton } from '@/ui';
+import { ActionCard, Button, EmptyState, IconButton, TopActions } from '@/ui';
 import styles from '../styles/scan.module.css';
 
 // Figma 14 «Сканер»: the entrance. Pasting the composition always works; the label photo is
@@ -16,14 +16,13 @@ export function ScanPage() {
 
   return (
     <section className={styles.page}>
-      <div className={styles.top}>
-        <span />
+      <TopActions>
         <IconButton
           icon="clock"
           label={t('scan.history')}
           onClick={() => navigate('/scan/history')}
         />
-      </div>
+      </TopActions>
       <h1 className={styles.hero}>{t('scan.heroTitle')}</h1>
       <p className={styles.text}>{t('scan.heroText')}</p>
 

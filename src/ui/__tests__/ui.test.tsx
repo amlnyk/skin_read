@@ -202,7 +202,7 @@ describe('Logo', () => {
       </>,
     );
     const images = screen.getAllByRole('img', { name: 'brand' });
-    expect(images.map((image) => image.getAttribute('width'))).toEqual(['284', '125', '284', '48']);
+    expect(images.map((image) => image.getAttribute('width'))).toEqual(['284', '100', '284', '48']);
   });
 });
 

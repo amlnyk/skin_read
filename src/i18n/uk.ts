@@ -194,7 +194,7 @@ export const uk = {
     later: 'Пізніше',
   },
   brand: {
-    name: 'skinread',
+    name: 'Skin Read',
   },
   design: {
     title: 'Дизайн-система',
