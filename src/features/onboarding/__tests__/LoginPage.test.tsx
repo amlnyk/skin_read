@@ -1,12 +1,14 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { t } from '@/i18n';
 import { TestProviders } from '@/test/helpers/TestProviders';
-import { createTestStore } from '@/test/helpers/fakes';
+import { createTestServices, createTestStore } from '@/test/helpers/fakes';
+import { ACCOUNT_KEY, saveAccount } from '@/lib/account';
+import { createMemoryAdapter } from '@/lib/storage';
 import { LoginPage } from '../pages/LoginPage';
 
-function setup() {
+function setup(storage = createMemoryAdapter()) {
   const store = createTestStore();
   const router = createMemoryRouter(
     [
@@ -18,49 +20,68 @@ function setup() {
     { initialEntries: ['/login'] },
   );
   render(
-    <TestProviders store={store}>
+    <TestProviders store={store} services={createTestServices({ storage })}>
       <RouterProvider router={router} />
     </TestProviders>,
   );
-  return { store, router };
+  return { store, router, storage };
 }
 
 const type = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe('LoginPage', () => {
-  beforeEach(() => vi.useFakeTimers());
-  afterEach(() => vi.useRealTimers());
+  afterEach(cleanup);
+
+  const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+  const fill = (email: string, password: string) => {
+    type(t('login.email'), email);
+    type(t('login.password'), password);
+  };
 
   it('shows hints and stays on the screen when the form is wrong', () => {
     const { store, router } = setup();
-    type(t('login.email'), 'anna');
-    type(t('login.password'), '123');
-    fireEvent.click(screen.getByRole('button', { name: t('login.submit') }));
+    fill('anna', '123');
+    press(t('profile.createAccount'));
     expect(screen.getByText(t('login.emailError'))).toBeInTheDocument();
     expect(screen.getByText(t('login.passwordError'))).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/login');
     expect(store.getState().onboarding.accountEmail).toBeUndefined();
   });
 
-  it('signs in: keeps the email, never the password, and opens the test', () => {
-    const { store, router } = setup();
-    type(t('login.email'), 'anna@example.com');
-    type(t('login.password'), 'secret1');
-    fireEvent.click(screen.getByRole('button', { name: t('login.submit') }));
-    expect(screen.getByRole('button', { name: t('login.busy') })).toBeDisabled();
-    act(() => {
-      vi.runAllTimers();
+  it('creates the account: the password is never saved as it was typed', async () => {
+    const { store, router, storage } = setup();
+    type(t('account.name'), 'Anna');
+    fill('anna@example.com', 'secret1');
+    press(t('profile.createAccount'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/test'));
+    expect(store.getState().onboarding).toEqual({
+      completed: true,
+      accountEmail: 'anna@example.com',
     });
-    const saved = store.getState().onboarding;
-    expect(saved).toEqual({ completed: true, accountEmail: 'anna@example.com' });
+    const saved = storage.getItem(ACCOUNT_KEY);
+    expect(saved.ok && saved.value).toContain('Anna');
     expect(JSON.stringify(saved)).not.toContain('secret1');
-    expect(router.state.location.pathname).toBe('/test');
+  });
+
+  it('signs in only with the right password', async () => {
+    const storage = createMemoryAdapter();
+    await saveAccount(storage, { name: '', email: 'anna@example.com', password: 'secret1' });
+    const { store, router } = setup(storage);
+    fill('anna@example.com', 'secret2');
+    press(t('login.submit'));
+    expect(await screen.findByRole('alert')).toHaveTextContent(t('account.wrong'));
+    expect(store.getState().onboarding.accountEmail).toBeUndefined();
+
+    fill('Anna@example.com', 'secret1');
+    press(t('login.submit'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/test'));
+    expect(store.getState().onboarding.accountEmail).toBe('anna@example.com');
   });
 
   it('"Back" returns to onboarding', () => {
     const { router } = setup();
-    fireEvent.click(screen.getByRole('button', { name: t('onboarding.back') }));
+    press(t('onboarding.back'));
     expect(router.state.location.pathname).toBe('/onboarding');
   });
 });

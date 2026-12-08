@@ -121,7 +121,8 @@ function Review({ input }: { input: ReviewInput }) {
     <section className={styles.page}>
       <Header
         back={{
-          onClick: () => navigate(input.source === 'photo' ? '/scan/photo' : '/scan/paste'),
+          // after a photo, back keeps the history entry that holds the reading
+          onClick: () => (input.source === 'photo' ? navigate(-1) : navigate('/scan/paste')),
           label: t('scan.back'),
         }}
         label={t('scan.reviewLabel')}

@@ -44,8 +44,10 @@ describe('attacks through the text of a product (A.6: 9, 10, 11)', () => {
     fireEvent.change(await screen.findByLabelText(t('scan.pasteLabel')), {
       target: { value: COMPOSITION },
     });
-    fireEvent.click(screen.getByRole('button', { name: t('scan.parse') }));
-    expect(await screen.findByRole('heading', { name: t('scan.reviewTitle') })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: t('scan.check') }));
+    expect(
+      await screen.findByRole('heading', { name: t('scan.reviewHeading') }),
+    ).toBeInTheDocument();
     expect((await screen.findAllByText(/script/)).length).toBeGreaterThan(0);
     expectNothingInjected();
   });

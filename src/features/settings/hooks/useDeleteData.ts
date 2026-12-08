@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
+import { removeAccount } from '@/lib/account';
 import { useServices } from '@/lib/services';
 import { createInitialData, pickPersisted, useAppStoreApi } from '@/store';
 import { deleteCategory, photoIdsToKeep, type DataCategory } from '../utils/dataCategories';
@@ -12,7 +13,7 @@ export type PendingDelete = DataCategory | 'all' | null;
  * and «Мої дані». Every deletion asks first and cannot be undone.
  */
 export function useDeleteData() {
-  const { clock, photos } = useServices();
+  const { clock, photos, storage } = useServices();
   const store = useAppStoreApi();
   const navigate = useNavigate();
   const [pending, setPending] = useState<PendingDelete>(null);
@@ -31,6 +32,7 @@ export function useDeleteData() {
     // ones belonged to the deleted part
     const keep = photoIdsToKeep(pickPersisted(store.getState()), pending);
     if (pending === 'all') {
+      removeAccount(storage);
       // The welcome screens stay "seen": the app opens empty, and a copy can be restored.
       actions.replaceAll({ ...createInitialData(), onboarding: { completed: true } });
     } else {

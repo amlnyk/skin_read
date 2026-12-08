@@ -26,7 +26,7 @@
 |---|---|---|---|
 | Runtime | Vercel Functions (Node.js, TypeScript), папка api/ | проксі до ШІ | 11 |
 | ШІ | Anthropic API (vision) через @anthropic-ai/sdk; модель із ANTHROPIC_MODEL | читання складу з фото | 11 |
-| Фото (MVP) | tesseract.js на пристрої, файли в /ocr (2026-12-07, замість ШІ вище) | безкоштовно, фото не залишає телефон | MVP | tesseract.js 7.0.0 |
+| Фото (MVP) | tesseract.js (англійська й польська) на пристрої, файли в /ocr (2026-12-07, замість ШІ вище) | безкоштовно, фото не залишає телефон | MVP | tesseract.js 7.0.0 |
 | Ліміти | стартово in-memory; опційно @upstash/ratelimit і @upstash/redis | захист від зловживань і витрат | 11 |
 | Валідація | zod, ті самі схеми з src/schemas/api.ts | єдиний контракт клієнта і сервера | 11 |
 

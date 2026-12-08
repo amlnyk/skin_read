@@ -48,30 +48,22 @@ async function take(label: MessageKey = 'scan.photoCamera', file = picture()) {
   fireEvent.change(input, { target: { files: [file] } });
 }
 
-const recognize = () =>
-  fireEvent.click(screen.getByRole('button', { name: t('scan.photoRecognize') }));
+const button = (key: MessageKey) => screen.getByRole('button', { name: t(key) });
+const card = (key: MessageKey) => new RegExp(`^${t(key)}`);
 
 describe('the entrance of the scanner', () => {
-  it('with the photo switched on there is a link to the photo screen and one to typing by hand', async () => {
-    open('/scan');
-    expect(await screen.findByRole('link', { name: t('scan.photoLink') })).toHaveAttribute(
-      'href',
-      '/scan/photo',
-    );
-    expect(screen.getByRole('link', { name: t('scan.manualLink') })).toHaveAttribute(
-      'href',
-      '/care/products/new',
-    );
-    expect(screen.getByRole('link', { name: t('scan.pasteLink') })).toBeInTheDocument();
+  it('with the photo switched on: the photo card leads to the photo screen', async () => {
+    const { router } = open('/scan');
+    expect(await screen.findByRole('button', { name: card('scan.pasteCard') })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: card('scan.photoLink') }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/scan/photo'));
   });
 
-  it('with the photo switched off the old announcement stays and nothing links to the photo screen', async () => {
+  it('with the photo switched off nothing leads to the photo screen', async () => {
     open('/scan', { photoScan: false });
-    expect(
-      await screen.findByRole('button', { name: new RegExp(t('scan.photoSoon')) }),
-    ).toBeDisabled();
-    expect(screen.queryByRole('link', { name: t('scan.photoLink') })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: t('scan.manualLink') })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: card('scan.pasteCard') })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: card('scan.photoLink') })).not.toBeInTheDocument();
+    expect(screen.getByText(new RegExp(t('scan.photoSoon')))).toBeInTheDocument();
   });
 });
 
@@ -79,43 +71,40 @@ describe('the photo screen', () => {
   it('switched off: says it comes later and offers pasting', async () => {
     open('/scan/photo', { photoScan: false });
     expect(await screen.findByText(t('scan.photoSoon'))).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: t('scan.pasteLink') })).toBeInTheDocument();
+    expect(button('scan.pasteCard')).toBeInTheDocument();
     expect(screen.queryByLabelText(t('scan.photoCamera'))).not.toBeInTheDocument();
   });
 
   it('gives the tips and two ways to take a photo: the camera and the gallery', async () => {
     open();
-    expect(await screen.findByRole('heading', { name: t('scan.photoTitle') })).toBeInTheDocument();
+    expect(await screen.findByLabelText(t('scan.photoCamera'))).toHaveAttribute(
+      'capture',
+      'environment',
+    );
     for (const tip of ['scan.tipClose', 'scan.tipLight', 'scan.tipOnlyList'] as const) {
       expect(screen.getByText(t(tip))).toBeInTheDocument();
     }
-    expect(screen.getByLabelText(t('scan.photoCamera'))).toHaveAttribute('capture', 'environment');
     const gallery = screen.getByLabelText(t('scan.photoGallery'));
     expect(gallery).not.toHaveAttribute('capture');
     expect(gallery).toHaveAttribute('accept', 'image/*');
   });
 
-  it('a chosen photo is shown first; nothing is sent until the button is pressed', async () => {
-    const { reader } = open();
-    await take();
-    expect(await screen.findByRole('img', { name: t('scan.photoPreviewAlt') })).toBeInTheDocument();
-    expect(reader.calls).toHaveLength(0);
-  });
-
-  it('the photo from the gallery works the same way', async () => {
-    open();
-    await take('scan.photoGallery');
-    expect(
-      await screen.findByRole('button', { name: t('scan.photoRecognize') }),
-    ).toBeInTheDocument();
-  });
+  for (const label of ['scan.photoCamera', 'scan.photoGallery'] as const) {
+    it(`${label}: the photo is read at once and the "Склад" field is filled in`, async () => {
+      const reader = createFakeLabelReader(readingOk({ ingredientsText: 'Aqua, Urea' }));
+      const { router } = open('/scan/photo', { reader, granted: true });
+      await take(label);
+      await waitFor(() => expect(router.state.location.pathname).toBe('/scan/paste'));
+      expect(await screen.findByLabelText(t('scan.pasteLabel'))).toHaveValue('Aqua, Urea');
+      expect(screen.getByText(t('scan.reviewFromPhoto'))).toBeInTheDocument();
+      expect(reader.calls).toHaveLength(1);
+    });
+  }
 
   it('the picture is shrunk before it can be sent', async () => {
     const deps = createFakeImageDeps({ width: 4000, height: 3000 });
     const { reader } = open('/scan/photo', { imageDeps: deps, granted: true });
     await take();
-    await screen.findByRole('img', { name: t('scan.photoPreviewAlt') });
-    recognize();
     await waitFor(() => expect(reader.calls).toHaveLength(1));
     expect(deps.encoded[0]).toMatchObject({ width: 1600, height: 1200 });
     expect(reader.calls[0]?.type).toBe('image/jpeg');
@@ -126,10 +115,9 @@ describe('the consent comes before the first photo is sent', () => {
   it('asks first and sends nothing while the question is open', async () => {
     const { reader, store } = open();
     await take();
-    await screen.findByRole('img', { name: t('scan.photoPreviewAlt') });
-    recognize();
-    const dialog = await screen.findByRole('dialog', { name: t('scan.consentTitle') });
-    expect(within(dialog).getByText(t('scan.consentText'))).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: t('scan.consentHeading') }),
+    ).toBeInTheDocument();
     expect(reader.calls).toHaveLength(0);
     expect(store.getState().settings.consents.photoToAi.granted).toBe(false);
   });
@@ -137,10 +125,8 @@ describe('the consent comes before the first photo is sent', () => {
   it('"No, type it by hand": nothing is sent, nothing is saved, the paste screen opens', async () => {
     const { reader, store, router } = open();
     await take();
-    await screen.findByRole('img', { name: t('scan.photoPreviewAlt') });
-    recognize();
-    fireEvent.click(await screen.findByRole('button', { name: t('scan.consentNo') }));
-    expect(router.state.location.pathname).toBe('/scan/paste');
+    fireEvent.click(await screen.findByRole('button', { name: t('scan.consentPaste') }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/scan/paste'));
     expect(reader.calls).toHaveLength(0);
     expect(store.getState().settings.consents.photoToAi.granted).toBe(false);
   });
@@ -148,10 +134,8 @@ describe('the consent comes before the first photo is sent', () => {
   it('"I agree": the consent is saved with the date and the photo is read', async () => {
     const { reader, store, router } = open();
     await take();
-    await screen.findByRole('img', { name: t('scan.photoPreviewAlt') });
-    recognize();
-    fireEvent.click(await screen.findByRole('button', { name: t('scan.consentYes') }));
-    await waitFor(() => expect(router.state.location.pathname).toBe('/scan/review'));
+    fireEvent.click(await screen.findByRole('button', { name: t('scan.consentAgree') }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/scan/paste'));
     expect(reader.calls).toHaveLength(1);
     expect(store.getState().settings.consents.photoToAi).toEqual({
       granted: true,
@@ -162,10 +146,8 @@ describe('the consent comes before the first photo is sent', () => {
   it('with the consent already given the question is not asked again', async () => {
     const { reader, router } = open('/scan/photo', { granted: true });
     await take();
-    await screen.findByRole('img', { name: t('scan.photoPreviewAlt') });
-    recognize();
-    await waitFor(() => expect(router.state.location.pathname).toBe('/scan/review'));
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.pathname).toBe('/scan/paste'));
+    expect(screen.queryByText(t('scan.consentHeading'))).not.toBeInTheDocument();
     expect(reader.calls).toHaveLength(1);
   });
 
@@ -175,9 +157,9 @@ describe('the consent comes before the first photo is sent', () => {
       .getState()
       .actions.settings.update({ consents: { photoToAi: { granted: false, at: null } } });
     await take();
-    await screen.findByRole('img', { name: t('scan.photoPreviewAlt') });
-    recognize();
-    expect(await screen.findByRole('dialog', { name: t('scan.consentTitle') })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: t('scan.consentHeading') }),
+    ).toBeInTheDocument();
   });
 });
 
@@ -199,14 +181,9 @@ describe('when the photo cannot be read', () => {
       const reader = createFakeLabelReader(err({ code }));
       const { router } = open('/scan/photo', { reader, granted: true });
       await take();
-      await screen.findByRole('img', { name: t('scan.photoPreviewAlt') });
-      recognize();
       const alert = await screen.findByRole('alert');
       expect(alert).toHaveTextContent(t(`scan.photoError.${code}`));
-      expect(within(alert).getByRole('link', { name: t('scan.photoManual') })).toHaveAttribute(
-        'href',
-        '/scan/paste',
-      );
+      expect(within(alert).getByRole('button', { name: t('scan.photoManual') })).toBeEnabled();
       expect(screen.getByRole('img', { name: t('scan.photoPreviewAlt') })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: t('scan.photoRetry') })).toBeEnabled();
       expect(router.state.location.pathname).toBe('/scan/photo');
@@ -242,9 +219,9 @@ describe('from the reading to the check', () => {
       ...opts,
     });
     await take();
-    await screen.findByRole('img', { name: t('scan.photoPreviewAlt') });
-    recognize();
-    await screen.findByRole('heading', { name: t('scan.reviewTitle') });
+    await screen.findByLabelText(t('scan.pasteLabel'));
+    fireEvent.click(button('scan.check'));
+    await screen.findByRole('heading', { name: t('scan.reviewHeading') });
     return view;
   }
 
@@ -269,14 +246,25 @@ describe('from the reading to the check', () => {
     expect(screen.getByText(t('scan.reviewLowConfidence'))).toBeInTheDocument();
   });
 
-  it('the text from the photo can be corrected like any other before the check', async () => {
-    await readPhoto();
-    expect(screen.getByRole('button', { name: t('scan.check') })).toBeEnabled();
+  it('a correction made in the "Склад" field is what gets checked, also after going back', async () => {
+    const { store } = await readPhoto();
+    fireEvent.click(button('scan.back'));
+    fireEvent.change(await screen.findByLabelText(t('scan.pasteLabel')), {
+      target: { value: 'Aqua, Panthenol' },
+    });
+    fireEvent.click(button('scan.check'));
+    await screen.findByRole('heading', { name: t('scan.reviewHeading') });
+    fireEvent.click(button('scan.reviewDone'));
+    await waitFor(() => expect(store.getState().scans).toHaveLength(1));
+    expect(store.getState().scans[0]?.productSnapshot).toMatchObject({
+      inciRaw: 'Aqua, Panthenol',
+      compositionSource: 'photo',
+    });
   });
 
   it('the check saves the product as "from a photo" with the brand', async () => {
     const { store } = await readPhoto();
-    fireEvent.click(screen.getByRole('button', { name: t('scan.check') }));
+    fireEvent.click(screen.getByRole('button', { name: t('scan.reviewDone') }));
     await waitFor(() => expect(store.getState().scans).toHaveLength(1));
     const snapshot = store.getState().scans[0]?.productSnapshot;
     expect(snapshot?.compositionSource).toBe('photo');
@@ -288,7 +276,7 @@ describe('from the reading to the check', () => {
     const { photos, router } = await readPhoto();
     const keep = screen.getByRole('checkbox', { name: new RegExp(t('scan.reviewKeepPhoto')) });
     expect(keep).not.toBeChecked();
-    fireEvent.click(screen.getByRole('button', { name: t('scan.check') }));
+    fireEvent.click(screen.getByRole('button', { name: t('scan.reviewDone') }));
     await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/scan\/result\//));
     expect(await photos.keys()).toEqual({ ok: true, value: [] });
     expect(screen.queryByRole('button', { name: t('photo.remove') })).not.toBeInTheDocument();
@@ -297,7 +285,7 @@ describe('from the reading to the check', () => {
   it('with the tick the photo is kept on the device, shown on the result, and can be deleted', async () => {
     const { photos, router, store } = await readPhoto();
     fireEvent.click(screen.getByRole('checkbox', { name: new RegExp(t('scan.reviewKeepPhoto')) }));
-    fireEvent.click(screen.getByRole('button', { name: t('scan.check') }));
+    fireEvent.click(screen.getByRole('button', { name: t('scan.reviewDone') }));
     await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/scan\/result\//));
 
     const id = store.getState().scans[0]?.productSnapshot.id ?? '';
@@ -316,8 +304,8 @@ describe('from the reading to the check', () => {
     fireEvent.change(await screen.findByLabelText(t('scan.pasteLabel')), {
       target: { value: 'Aqua, Glycerin' },
     });
-    fireEvent.click(screen.getByRole('button', { name: t('scan.parse') }));
-    await screen.findByRole('heading', { name: t('scan.reviewTitle') });
+    fireEvent.click(screen.getByRole('button', { name: t('scan.check') }));
+    await screen.findByRole('heading', { name: t('scan.reviewHeading') });
     expect(screen.queryByLabelText(t('scan.reviewBrandLabel'))).not.toBeInTheDocument();
     expect(screen.queryByText(t('scan.reviewFromPhoto'))).not.toBeInTheDocument();
     expect(

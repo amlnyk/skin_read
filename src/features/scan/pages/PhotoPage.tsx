@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { t, type MessageKey } from '@/i18n';
 import { resizeImage } from '@/lib/image';
@@ -7,6 +7,7 @@ import { useAppStore, useAppStoreApi } from '@/store';
 import { Button, Header, StateView } from '@/ui';
 import { ConsentDialog } from '../components/ConsentDialog';
 import { useCamera } from '../hooks/useCamera';
+import { setPasteDraft } from '../utils/pasteDraft';
 import styles from '../styles/scan.module.css';
 
 /** blob: the small copy that is shown and may be kept; source: the full picture that is read. */
@@ -15,10 +16,9 @@ type Status = 'idle' | 'preparing' | 'reading';
 
 const TIPS: readonly MessageKey[] = ['scan.tipClose', 'scan.tipLight', 'scan.tipOnlyList'];
 
-// "Сфотографувати етикетку": a photo from the camera or the gallery, shrunk on the device, shown
-// for a look, and (after the consent) sent to be read. The text that comes back goes to the same
-// review screen as a pasted one, where it can be corrected. Every failure has a plain message
-// and the way to type the composition instead.
+// "Сфотографувати етикетку": a photo from the camera or the gallery is read at once (a reader that
+// sends it away asks for the consent first). The text that comes back fills the "Склад" screen,
+// where it can be corrected. Every failure has a plain message and the way to type it instead.
 export function PhotoPage() {
   const { labelReader, imageDeps, clock, features } = useServices();
   const store = useAppStoreApi();
@@ -33,6 +33,15 @@ export function PhotoPage() {
   const live = camera.state !== 'off' && photo === null;
 
   // the address of the shown picture is freed when it changes or the screen goes away
+  // a reading that ends after the person has left must not pull them back
+  const here = useRef(true);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+    };
+  }, []);
+
   const previewUrl = photo?.url ?? null;
   useEffect(() => {
     return () => {
@@ -74,7 +83,9 @@ export function PhotoPage() {
       setError(`scan.photoError.${resized.error.code}`);
       return;
     }
-    setPhoto({ blob: resized.value, source: file, url: URL.createObjectURL(resized.value) });
+    const taken = { blob: resized.value, source: file, url: URL.createObjectURL(resized.value) };
+    setPhoto(taken);
+    recognize(taken);
   };
 
   const pick = (event: ChangeEvent<HTMLInputElement>) => {
@@ -88,20 +99,20 @@ export function PhotoPage() {
     if (shot) await take(shot);
   };
 
-  const read = async () => {
-    if (!photo) return;
+  const read = async (photo: Photo) => {
     setError(null);
     setStatus('reading');
     const result = await labelReader.analyze(labelReader.onDevice ? photo.source : photo.blob);
+    if (!here.current) return;
     setStatus('idle');
     if (!result.ok) {
       setError(`scan.photoError.${result.error.code}`);
       return;
     }
     const { value } = result;
-    navigate('/scan/review', {
+    setPasteDraft(value.ingredientsText);
+    navigate('/scan/paste', {
       state: {
-        text: value.ingredientsText,
         source: 'photo',
         name: value.productName,
         brand: value.brand,
@@ -112,12 +123,12 @@ export function PhotoPage() {
     });
   };
 
-  const recognize = () => {
+  const recognize = (taken: Photo) => {
     if (!consent.granted && !labelReader.onDevice) {
       setAsking(true);
       return;
     }
-    void read();
+    void read(taken);
   };
 
   const agree = () => {
@@ -125,7 +136,7 @@ export function PhotoPage() {
       consents: { photoToAi: { granted: true, at: new Date(clock.now()).toISOString() } },
     });
     setAsking(false);
-    void read();
+    if (photo) void read(photo);
   };
 
   const decline = () => {
@@ -212,9 +223,11 @@ export function PhotoPage() {
 
       {photo ? (
         <>
-          <Button fullWidth disabled={busy} onClick={recognize}>
-            {error ? t('scan.photoRetry') : t('scan.photoRecognize')}
-          </Button>
+          {error ? (
+            <Button fullWidth disabled={busy} onClick={() => recognize(photo)}>
+              {t('scan.photoRetry')}
+            </Button>
+          ) : null}
           <div className={styles.pair}>
             <button
               type="button"

@@ -19,4 +19,18 @@ describe('extractComposition', () => {
       'Urea, Betaine',
     );
   });
+
+  it('stops where the other text of the label begins', () => {
+    expect(extractComposition('INGREDIENTS: Aqua, Urea.\nMade in Poland')).toBe('Aqua, Urea.');
+    expect(extractComposition('Składniki: Aqua, Urea. Sposób użycia: nanieść')).toBe('Aqua, Urea.');
+    expect(extractComposition('INGREDIENTS: Aqua, CI 77891 www.example.com')).toBe(
+      'Aqua, CI 77891',
+    );
+  });
+
+  it('cuts nothing when the start of the list was not found', () => {
+    expect(extractComposition('Sposób użycia: rano. Aqua, Urea, Betaine')).toBe(
+      'Sposób użycia: rano. Aqua, Urea, Betaine',
+    );
+  });
 });

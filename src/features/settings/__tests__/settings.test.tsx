@@ -62,27 +62,18 @@ function exportText(): string {
 }
 
 describe('the settings start', () => {
-  it('has the title, two links and a way back', async () => {
-    open('/profile/settings');
+  it('has the title, the rows of the data and a way back', async () => {
+    const { router } = open('/profile/settings');
     expect(await screen.findByRole('heading', { name: t('settings.title') })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: t('settings.consentsLink') })).toHaveAttribute(
-      'href',
-      '/profile/settings/consents',
-    );
-    expect(screen.getByRole('link', { name: t('settings.dataLink') })).toHaveAttribute(
-      'href',
-      '/profile/settings/data',
-    );
-    expect(screen.getByRole('link', { name: t('settings.toProfile') })).toHaveAttribute(
-      'href',
-      '/profile',
-    );
+    expect(screen.getByRole('button', { name: t('settings.toProfile') })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: t('settings.exportRow') }));
+    expect(router.state.location.pathname).toBe('/profile/settings/data');
   });
 
   it('the two journal switches are off by default and are saved when changed', async () => {
     const { store } = open('/profile/settings');
-    const cycle = await screen.findByRole('checkbox', { name: t('settings.cycleToggle') });
-    const shaving = screen.getByRole('checkbox', { name: t('settings.shavingToggle') });
+    const cycle = await screen.findByRole('switch', { name: new RegExp(t('settings.cycleField')) });
+    const shaving = screen.getByRole('switch', { name: new RegExp(t('settings.shavingField')) });
     expect(cycle).not.toBeChecked();
     expect(shaving).not.toBeChecked();
 
@@ -238,8 +229,8 @@ describe('import: a good file', () => {
     await screen.findByRole('button', { name: t('settings.exportButton') });
     choose(jsonFile(text));
     fireEvent.click(await screen.findByRole('button', { name: t('settings.importConfirm') }));
-    await router.navigate('/journal');
-    expect(await screen.findByText('<script>alert(1)</script>')).toBeInTheDocument();
+    await router.navigate(`/day/${ago(1).slice(0, 10)}`);
+    expect(await screen.findByText('«<script>alert(1)</script>»')).toBeInTheDocument();
     expect(document.querySelector('script')).toBeNull();
     expect(store.getState().journal[0]?.note).toBe('<script>alert(1)</script>');
   });
@@ -488,10 +479,10 @@ describe('deleting', () => {
   });
 
   it('"Delete all" asks, warns, and then empties everything but the welcome screens', async () => {
-    const { store } = open('/profile/settings/data', full());
+    const { store, router } = open('/profile/settings/data', full());
     await screen.findByRole('heading', { name: t('settings.deletePartTitle') });
     press(t('settings.deleteAllButton'));
-    const dialog = screen.getByRole('dialog', { name: t('settings.deleteAllTitle') });
+    const dialog = screen.getByRole('dialog', { name: t('settings.deleteAllQuestion') });
     expect(within(dialog).getByText(t('settings.deleteAllText'))).toBeInTheDocument();
     press(t('settings.deleteAllConfirm'));
 
@@ -501,9 +492,9 @@ describe('deleting', () => {
     expect(state.journal).toEqual([]);
     expect(state.routine).toEqual([]);
     expect(state.settings.cycleTrackingVisible).toBe(false);
-    // the app stays open (no new welcome screens), so a copy can be restored right here
+    // the welcome screens stay "seen"; the app opens empty from the welcome screen
     expect(state.onboarding.completed).toBe(true);
-    expect(screen.getByRole('heading', { name: t('settings.dataTitle') })).toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.pathname).toBe('/onboarding'));
   });
 });
 

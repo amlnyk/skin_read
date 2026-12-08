@@ -52,14 +52,17 @@ const pwa = VitePWA({
   },
 });
 
-// The text recognition engine and its English data, copied from node_modules into public/ocr
+// The text recognition engine and its English and Polish data, copied from node_modules into public/ocr
 // (ignored by git), so that nothing is loaded from other servers.
 function copyOcrFiles() {
   const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
   const core = ['', '-simd', '-relaxedsimd'].map((kind) => `tesseract-core${kind}-lstm.wasm.js`);
   const files: [string, string][] = [
     ['tesseract.js/dist/worker.min.js', 'worker.min.js'],
-    ['@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz', 'lang/eng.traineddata.gz'],
+    ...['eng', 'pol'].map((lang): [string, string] => [
+      `@tesseract.js-data/${lang}/4.0.0_best_int/${lang}.traineddata.gz`,
+      `lang/${lang}.traineddata.gz`,
+    ]),
     ...core.map((file): [string, string] => [`tesseract.js-core/${file}`, `core/${file}`]),
   ];
   mkdirSync(at('./public/ocr/core'), { recursive: true });

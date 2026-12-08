@@ -52,9 +52,7 @@ describe('adding a product', () => {
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: t('products.saveAndCheck') }));
 
-    expect(
-      await screen.findByRole('group', { name: t('scan.status.personal_warnings.title') }),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(t('scan.stamp.personal_warnings'))).toBeInTheDocument();
     expect(router.state.location.pathname).toMatch(/^\/scan\/result\//);
     const [saved] = store.getState().products;
     expect(saved).toMatchObject({ name: 'Acid toner', compositionSource: 'pasted' });
@@ -159,9 +157,7 @@ describe('"I had a reaction to this product" (scenario 4)', () => {
 
     // another product with the same ingredient now gives a personal warning
     router.navigate('/scan/check/p2');
-    expect(
-      await screen.findByRole('group', { name: t('scan.status.personal_warnings.title') }),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(t('scan.stamp.personal_warnings'))).toBeInTheDocument();
   });
 
   it('the button needs a saved profile and a composition', async () => {

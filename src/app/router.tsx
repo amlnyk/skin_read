@@ -4,7 +4,7 @@ import { t } from '@/i18n';
 import { LoadingState } from '@/ui';
 import { TodayPage } from '@/features/journal';
 import { LoginPage, OnboardingPage } from '@/features/onboarding';
-import { ProfilePage, ProfileSkinPage, ResultPage } from '@/features/profile';
+import { AccountPage, ProfilePage, ProfileSkinPage, ResultPage } from '@/features/profile';
 import { AnalysisPage, CarePage, RoutineEditorPage } from '@/features/routine';
 import { OnboardingGuard } from './guards/OnboardingGuard';
 import { Layout } from './components/Layout';
@@ -132,6 +132,7 @@ const screenRoutes: RouteObject[] = [
           { path: 'scan/result/:id', element: <ScanResultPage /> },
           { path: 'scan/history', element: <HistoryPage /> },
           { path: 'profile', element: <ProfilePage /> },
+          { path: 'profile/account', element: <AccountPage /> },
           { path: 'profile/skin', element: <ProfileSkinPage /> },
           { path: 'profile/settings', element: <SettingsPage /> },
           { path: 'profile/settings/consents', element: <ConsentsPage /> },

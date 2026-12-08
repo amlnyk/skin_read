@@ -32,11 +32,12 @@ describe('createServices', () => {
     expect(on.labelReader.onDevice).toBe(true);
     expect(typeof on.photos.put).toBe('function');
     expect(typeof on.imageDeps.decode).toBe('function');
-    expect(on.features.photoScan).toBe(true);
+    // paused by default while the reading is being worked on
+    expect(on.features.photoScan).toBe(false);
 
-    const parsed = parseEnv({ VITE_APP_ENV: 'development', VITE_FEATURE_PHOTO_SCAN: 'false' });
+    const parsed = parseEnv({ VITE_APP_ENV: 'development', VITE_FEATURE_PHOTO_SCAN: 'true' });
     if (!parsed.ok) throw new Error('test env must be valid');
-    expect(createServices(parsed.value, createTestContent()).features.photoScan).toBe(false);
+    expect(createServices(parsed.value, createTestContent()).features.photoScan).toBe(true);
   });
 
   it('passes the loaded content to the services', () => {

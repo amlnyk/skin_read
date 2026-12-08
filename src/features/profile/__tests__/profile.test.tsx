@@ -34,6 +34,7 @@ function setup(
       { path: '/test/result', element: <ResultPage /> },
       { path: '/profile', element: <ProfilePage /> },
       { path: '/care', element: <h1>care stub</h1> },
+      { path: '/routine', element: <h1>routine stub</h1> },
     ],
     { initialEntries: [path] },
   );
@@ -71,6 +72,12 @@ function saved(store: ReturnType<typeof createTestStore>, answers: TestAnswers):
   return profile;
 }
 
+// A guest is offered an account first; "later" saves the profile and goes on.
+const saveAsGuest = () => {
+  fireEvent.click(screen.getByRole('button', { name: t('profile.nextRoutine') }));
+  fireEvent.click(screen.getByRole('button', { name: t('profile.saveOfferLater') }));
+};
+
 const messageText = (id: string) =>
   content.bundle.safetyMessages.find((message) => message.id === id)?.text ?? null;
 
@@ -80,30 +87,21 @@ describe('ResultPage', () => {
     expect(router.state.location.pathname).toBe('/test');
   });
 
-  it('T1: a standard result without a banner; missing texts say "being prepared"', () => {
+  it('T1: a standard result without a banner; the details open with the type and the goals', () => {
     setup('/test/result', 'demo', (s) => {
       finish(s, PERSONAS.T1);
     });
 
-    expect(screen.getByRole('heading', { name: t('profile.resultTitle') })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: t('profile.resultHeading') })).toBeInTheDocument();
     expect(screen.queryByText(t('profile.doctorBannerTitle'))).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: 'Жирна або схильна до жирності' }),
-    ).toBeInTheDocument();
-    // the summary: "the main thing now" follows the mode, morning and evening have their steps
     expect(screen.getByText(t('profile.priorityStandard'))).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Ранок/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Вечір/ })).toBeInTheDocument();
-    // the full texts (author's Figma texts) and the goals open in the details sheet
+
     fireEvent.click(screen.getByRole('button', { name: new RegExp(t('profile.priorityLabel')) }));
-    const sheet = within(screen.getByRole('dialog'));
+    expect(screen.getByRole('heading', { name: t('profile.detailsHeading') })).toBeInTheDocument();
     const oily = content.bundle.skinTypes.find((item) => item.baseType === 'oily');
-    expect(sheet.getByText(oily?.description ?? '')).toBeInTheDocument();
+    expect(screen.getByText(oily?.description ?? '')).toBeInTheDocument();
     expect(
-      sheet.getAllByRole('heading', { name: t('profile.recommendationsTitle') }).length,
-    ).toBeGreaterThanOrEqual(1);
-    expect(
-      sheet.getByText(optionLabel(questions, 'q3_goals', 'reduce_breakouts')),
+      screen.getByText(new RegExp(optionLabel(questions, 'q3_goals', 'reduce_breakouts'))),
     ).toBeInTheDocument();
   });
 
@@ -113,7 +111,7 @@ describe('ResultPage', () => {
     });
     expect(store.getState().profile).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: t('profile.confirm') }));
+    saveAsGuest();
     const profile = store.getState().profile;
     expect(profile?.revision).toBe(1);
     expect(profile?.id).toBe('profile-1');
@@ -122,7 +120,7 @@ describe('ResultPage', () => {
     expect(router.state.location.pathname).toBe('/care');
   });
 
-  it('"Confirm" opens the profile when the care question was already answered', () => {
+  it('"Confirm" opens the routine when the care question was already answered', () => {
     const { router } = setup('/test/result', 'demo', (s) => {
       finish(s, PERSONAS.T1);
       act(() =>
@@ -131,8 +129,8 @@ describe('ResultPage', () => {
           .actions.careSetup.set({ scenario: 'none', ownedCategories: [], builtForRevision: 1 }),
       );
     });
-    fireEvent.click(screen.getByRole('button', { name: t('profile.confirm') }));
-    expect(router.state.location.pathname).toBe('/profile');
+    saveAsGuest();
+    expect(router.state.location.pathname).toBe('/routine');
   });
 
   it('the profile is not saved until it is confirmed', () => {
@@ -147,7 +145,7 @@ describe('ResultPage', () => {
       saved(s, PERSONAS.T1);
       finish(s, PERSONAS.T2);
     });
-    fireEvent.click(screen.getByRole('button', { name: t('profile.confirm') }));
+    saveAsGuest();
 
     const profile = store.getState().profile;
     expect(profile?.id).toBe('saved-profile');
@@ -187,12 +185,12 @@ describe('ResultPage', () => {
     expect(screen.getByText(t('profile.noteTypeUnsureRetest'))).toBeInTheDocument();
   });
 
-  it('T5a: no separate doctor banner on the result (the main card says it)', () => {
+  it('T5a: the doctor banner stands on the result', () => {
     setup('/test/result', 'demo', (s) => {
       finish(s, PERSONAS.T5a);
     });
-    expect(screen.getByRole('heading', { name: t('profile.resultTitle') })).toBeInTheDocument();
-    expect(screen.queryByText(t('profile.doctorBannerTitle'))).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: t('profile.resultHeading') })).toBeInTheDocument();
+    expect(screen.getByText(t('profile.doctorBannerTitle'))).toBeInTheDocument();
   });
 
   it('T5b: only the emergency message and the number, until the user confirms', () => {
@@ -208,12 +206,14 @@ describe('ResultPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '112' })).toHaveAttribute('href', 'tel:112');
     expect(
-      screen.queryByRole('heading', { name: t('profile.resultTitle') }),
+      screen.queryByRole('heading', { name: t('profile.resultHeading') }),
     ).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: t('profile.confirm') })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: t('profile.nextRoutine') }),
+    ).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: t('profile.emergencyAck') }));
-    expect(screen.getByRole('heading', { name: t('profile.resultTitle') })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: t('profile.resultHeading') })).toBeInTheDocument();
   });
 
   it('T5b with only approved content: the number is still there, the text says "being prepared"', () => {
@@ -248,17 +248,14 @@ describe('ProfilePage', () => {
   it('without a profile: says so and offers the test', () => {
     setup('/profile');
     expect(screen.getByText(t('profile.empty'))).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: t('profile.startTest') })).toHaveAttribute(
-      'href',
-      '/test',
-    );
+    expect(screen.getByRole('button', { name: t('profile.startTest') })).toBeInTheDocument();
   });
 
   it('"Retake" clears the draft but keeps the saved profile until a new one is confirmed', () => {
     const { store, router } = setup('/profile');
     saved(store, PERSONAS.T1);
     finish(store, PERSONAS.T1);
-    fireEvent.click(screen.getByRole('button', { name: t('profile.retake') }));
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(t('profile.retakeLink')) }));
     expect(router.state.location.pathname).toBe('/test');
     expect(store.getState().testDraft.answers).toEqual({});
     expect(store.getState().profile?.baseType).toBe('oily');

@@ -1390,3 +1390,18 @@ WeekStrip, зв'язка зі щоденником), що зачіпає лог�
 - Поле вибору файлу лежить лише в межах своєї кнопки (раніше накривало весь екран).
 - Відео запускається явно (muted, playsinline, play()), щоб не було чорного кадру на iPhone; на справжньому iPhone ще не перевірено.
 - Склад шукається насамперед перед "Aqua/Water", інакше після останнього "Ingredients:".
+
+## Photo fills the "Склад" field; Polish added (2026-12-08)
+
+- Author: the photo is the automatic twin of the "Склад" text field. The picture is read as soon as it is taken or chosen (the "Розпізнати склад" button is gone), and the text opens on `/scan/paste` for checking. Replaces the "only by button" part of stage 11, point 12. A reader that sends the photo away still asks for the consent first.
+- Package: @tesseract.js-data/pol 1.0.0 (author agreed), same publisher as the English data. Reads `eng` + `pol`.
+- extractComposition stops at label text that follows the list (made in, directions, sposób użycia, producent and the like). A list of markers, not a guarantee: the person still checks the text.
+
+## PaddleOCR tried and taken out (2026-12-08)
+
+- Author tried it and asked for tesseract.js back. On a PC it read more of one test photo (20 of 27 against 2), but it was not accepted in use. Package, models and the worker security rule are removed.
+
+## Photo scanner paused; a local account with a password (2026-12-08)
+
+- Author: the photo reading is not good enough yet. `VITE_FEATURE_PHOTO_SCAN` is off by default and the screen says "Сканер у розробці". The code stays; typing the composition works.
+- Author asked for a simple local login and password with editing. Replaces "the password is never saved" (2026-11-26): one account per device, a salted PBKDF2-SHA256 hash under `skinbarrier:account`, outside the exported data. `/profile/account` edits name, email, password, or removes the account. Not a lock on the data, no recovery; "delete everything" removes it too.

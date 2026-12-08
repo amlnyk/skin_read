@@ -1,6 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { t } from '@/i18n';
+import { loadAccount } from '@/lib/account';
 import { useServices } from '@/lib/services';
 import { analyzeSavedProfile } from '@/logic/profile';
 import { useAppStore, useAppStoreApi } from '@/store';
@@ -12,7 +13,8 @@ import styles from './ProfilePage.module.css';
 // Figma 23 «Профіль»: the skin by the test, «Головне зараз», the components to look for and to
 // avoid, the local account and the ways to the test and the settings.
 export function ProfilePage() {
-  const { content } = useServices();
+  const { content, storage } = useServices();
+  const [account] = useState(() => loadAccount(storage));
   const store = useAppStoreApi();
   const profile = useAppStore((state) => state.profile);
   const answers = useAppStore((state) => state.testDraft.answers);
@@ -68,6 +70,14 @@ export function ProfilePage() {
         <p className={styles.text}>
           {email ? t('profile.accountText', { email }) : t('profile.guestText')}
         </p>
+        {email && account?.name ? (
+          <p className={styles.text}>{t('account.nameText', { name: account.name })}</p>
+        ) : null}
+        {email && account ? (
+          <Button fullWidth onClick={() => navigate('/profile/account')}>
+            {t('account.edit')}
+          </Button>
+        ) : null}
         {email ? (
           <Button
             fullWidth
@@ -78,7 +88,7 @@ export function ProfilePage() {
           </Button>
         ) : (
           <Button fullWidth variant="secondary" onClick={() => navigate('/login')}>
-            {t('profile.createAccount')}
+            {t(account ? 'login.submit' : 'profile.createAccount')}
           </Button>
         )}
       </Card>
