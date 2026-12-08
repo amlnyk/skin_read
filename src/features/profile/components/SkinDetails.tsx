@@ -30,7 +30,7 @@ export function SkinDetails({ profile, analysis, bundle, onClose, children }: Pr
 
   return (
     <main className={styles.page}>
-      <Header back={{ onClick: onClose, label: t('profile.back') }} label={t('profile.eyebrow')} />
+      <Header back={{ onClick: onClose, label: t('profile.back') }} />
       <h1 className="display-l">{t('profile.detailsHeading')}</h1>
 
       <div className={styles.priority}>

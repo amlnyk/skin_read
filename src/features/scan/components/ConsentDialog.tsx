@@ -18,7 +18,7 @@ const LINES: ReadonlyArray<{ icon: IconName; text: MessageKey }> = [
 export function ConsentDialog({ onAgree, onDecline }: Props) {
   return (
     <section className={styles.page} aria-labelledby="consent-title">
-      <Header back={{ onClick: onDecline, label: t('scan.back') }} label={t('scan.consentLabel')} />
+      <Header back={{ onClick: onDecline, label: t('scan.back') }} />
       <h1 id="consent-title" className="display-l">
         {t('scan.consentHeading')}
       </h1>

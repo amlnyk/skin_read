@@ -76,7 +76,7 @@ export function LoginPage() {
 
   return (
     <main className={styles.page}>
-      <Header back={{ onClick: goBack, label: t('onboarding.back') }} label={t('login.label')} />
+      <Header back={{ onClick: goBack, label: t('onboarding.back') }} />
       <h1 className={`${styles.hero} ${styles.title}`}>
         {t(signingIn ? 'login.title' : 'account.createTitle')}
       </h1>

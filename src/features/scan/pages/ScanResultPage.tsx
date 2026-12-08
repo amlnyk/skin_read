@@ -57,7 +57,7 @@ export function ScanResultPage() {
   if (!scan) {
     return (
       <section className={styles.page}>
-        <Header back={{ onClick: goBack, label: t('scan.back') }} label={t('scan.resultLabel')} />
+        <Header back={{ onClick: goBack, label: t('scan.back') }} />
         <EmptyState title={t('scan.notFound')} />
       </section>
     );
@@ -124,7 +124,7 @@ function ResultView({ scan }: { scan: ScanResult }) {
 
   return (
     <section className={styles.page}>
-      <Header back={{ onClick: goBack, label: t('scan.back') }} label={t('scan.resultLabel')} />
+      <Header back={{ onClick: goBack, label: t('scan.back') }} />
       <span className="caps">
         {`${t(`category.${product.category}`)} · ${shortDay(scan.checkedAt)}`}
       </span>

@@ -31,10 +31,7 @@ export function SettingsPage() {
 
   return (
     <section className={styles.page}>
-      <Header
-        back={{ onClick: goBack, label: t('settings.toProfile') }}
-        label={t('settings.label')}
-      />
+      <Header back={{ onClick: goBack, label: t('settings.toProfile') }} />
       <h1 className="display-l">{t('settings.title')}</h1>
 
       <Card title={t('settings.dataCard')} tone="ink">

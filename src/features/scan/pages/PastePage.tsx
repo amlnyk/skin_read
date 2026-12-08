@@ -32,10 +32,7 @@ export function PastePage() {
 
   return (
     <section className={styles.page}>
-      <Header
-        back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
-        label={t('scan.pasteLabel2')}
-      />
+      <Header back={{ onClick: () => navigate('/scan'), label: t('scan.back') }} />
       <h1 className="display-l">{t(reading ? 'scan.photoCheckHeading' : 'scan.pasteHeading')}</h1>
       <p className={styles.text}>{t(reading ? 'scan.reviewFromPhoto' : 'scan.pasteHint2')}</p>
       {typeof confidence === 'number' && confidence < LOW_CONFIDENCE ? (

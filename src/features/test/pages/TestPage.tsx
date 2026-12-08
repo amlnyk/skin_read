@@ -42,7 +42,7 @@ export function TestPage() {
   if (!current) {
     return (
       <main className={styles.page}>
-        <Header back={{ onClick: exit, label: t('test.exit') }} label={t('test.label')} />
+        <Header back={{ onClick: exit, label: t('test.exit') }} />
         <EmptyState title={t('test.empty')} />
       </main>
     );
@@ -56,7 +56,6 @@ export function TestPage() {
             ? { onClick: flow.back, label: t('test.back') }
             : { onClick: exit, label: t('test.exit') }
         }
-        label={t('test.label')}
       />
       <div className={styles.progress}>
         <span className="caps" aria-hidden="true">

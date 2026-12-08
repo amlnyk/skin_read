@@ -34,7 +34,7 @@ export function DataPage() {
 
   return (
     <section className={styles.page}>
-      <Header back={{ onClick: goBack, label: t('settings.back') }} label={t('settings.label')} />
+      <Header back={{ onClick: goBack, label: t('settings.back') }} />
       <h1 className="display-l">{t('settings.dataTitle')}</h1>
       <StoredList data={data} photoCount={photoCount} />
       <ExportSection />

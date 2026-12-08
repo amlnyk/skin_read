@@ -49,12 +49,7 @@ export function PhotoPage() {
     };
   }, [previewUrl]);
 
-  const header = (
-    <Header
-      back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
-      label={t('scan.photoLabel')}
-    />
-  );
+  const header = <Header back={{ onClick: () => navigate('/scan'), label: t('scan.back') }} />;
 
   if (!features.photoScan) {
     return (

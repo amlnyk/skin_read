@@ -20,7 +20,7 @@ export function ConsentsPage() {
 
   return (
     <section className={styles.page}>
-      <Header back={{ onClick: goBack, label: t('settings.back') }} label={t('settings.label')} />
+      <Header back={{ onClick: goBack, label: t('settings.back') }} />
       <h1 className="display-l">{t('settings.consentsTitle')}</h1>
       <p>{t('settings.consentsIntro')}</p>
 

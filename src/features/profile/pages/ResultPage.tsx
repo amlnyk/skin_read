@@ -103,7 +103,6 @@ export function ResultPage() {
   return (
     <div className={styles.screen}>
       <main className={styles.page}>
-        <span className="caps">{t('profile.eyebrow')}</span>
         <h1 className={`display-l ${styles.heading}`}>{t('profile.resultHeading')}</h1>
 
         {seeDoctor ? <DoctorBanner message={messageText(SAFETY_MESSAGE_IDS.seeDoctor)} /> : null}

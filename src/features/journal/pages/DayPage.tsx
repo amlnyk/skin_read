@@ -22,9 +22,7 @@ export function DayPage() {
 
   if (date === diary.today) return <Navigate to="/" replace />;
 
-  const header = (
-    <Header back={{ onClick: goBack, label: t('journal.back') }} label={t('diary.dayLabel')} />
-  );
+  const header = <Header back={{ onClick: goBack, label: t('journal.back') }} />;
 
   if (!isCalendarDay(date) || date > diary.today) {
     return (

@@ -17,7 +17,7 @@ export function ScanPage() {
   return (
     <section className={styles.page}>
       <div className={styles.top}>
-        <span className="caps">{t('scan.label')}</span>
+        <span />
         <IconButton
           icon="clock"
           label={t('scan.history')}

@@ -73,10 +73,7 @@ export function RoutineEditorPage() {
 
   return (
     <section className={styles.page}>
-      <Header
-        back={{ onClick: goBack, label: t('journal.back') }}
-        label={t('routineEditor.label')}
-      />
+      <Header back={{ onClick: goBack, label: t('journal.back') }} />
       <h1 className="display-l">{t('routineEditor.title')}</h1>
       <Segmented
         label={t('routineEditor.slotsLabel')}

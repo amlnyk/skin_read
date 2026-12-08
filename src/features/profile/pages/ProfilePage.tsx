@@ -36,7 +36,6 @@ export function ProfilePage() {
 
   return (
     <section className={styles.page}>
-      <span className="caps">{t('profile.pageLabel')}</span>
       <h1 className="display-l">{t('profile.myHeading')}</h1>
 
       {profile && summary ? (

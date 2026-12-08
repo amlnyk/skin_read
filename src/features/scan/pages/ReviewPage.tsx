@@ -65,10 +65,7 @@ export function ReviewPage() {
   if (input === null) {
     return (
       <section className={styles.page}>
-        <Header
-          back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
-          label={t('scan.reviewLabel')}
-        />
+        <Header back={{ onClick: () => navigate('/scan'), label: t('scan.back') }} />
         <EmptyState title={t('scan.reviewNoText')}>
           <Button onClick={() => navigate('/scan/paste')}>{t('scan.pasteCard')}</Button>
         </EmptyState>
@@ -125,7 +122,6 @@ function Review({ input }: { input: ReviewInput }) {
           onClick: () => (input.source === 'photo' ? navigate(-1) : navigate('/scan/paste')),
           label: t('scan.back'),
         }}
-        label={t('scan.reviewLabel')}
       />
       <h1 className="display-l">{t('scan.reviewHeading')}</h1>
       <p className={styles.text}>{t('scan.reviewCount', { count: items.length })}</p>

@@ -38,10 +38,7 @@ export function HistoryPage() {
 
   return (
     <section className={styles.page}>
-      <Header
-        back={{ onClick: () => navigate('/scan'), label: t('scan.back') }}
-        label={t('scan.historyLabel')}
-      />
+      <Header back={{ onClick: () => navigate('/scan'), label: t('scan.back') }} />
       <h1 className="display-l">{t('scan.historyHeading')}</h1>
 
       {sorted.length === 0 ? (

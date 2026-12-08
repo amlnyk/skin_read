@@ -74,10 +74,7 @@ function AccountForm({ account: saved }: { account: Account }) {
 
   return (
     <section className={styles.page}>
-      <Header
-        back={{ onClick: () => navigate('/profile'), label: t('onboarding.back') }}
-        label={t('account.label')}
-      />
+      <Header back={{ onClick: () => navigate('/profile'), label: t('onboarding.back') }} />
       <h1 className="display-l">{t('account.editTitle')}</h1>
       <TextInput
         label={t('account.name')}

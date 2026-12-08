@@ -41,10 +41,7 @@ export function CalendarPage() {
 
   return (
     <section className={styles.page}>
-      <Header
-        back={{ onClick: goBack, label: t('journal.back') }}
-        label={t('diary.calendarLabel')}
-      />
+      <Header back={{ onClick: goBack, label: t('journal.back') }} />
       <div className={styles.monthNav}>
         <IconButton
           icon="back"
