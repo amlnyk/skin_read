@@ -127,3 +127,20 @@ hr {
   line-height: 1.4;
   text-transform: uppercase;
 }
+
+/* A link that is the action of a screen looks like the outlined button. */
+a.button-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-height);
+  padding: var(--space-3) var(--space-5);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-button);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  text-decoration: none;
+}

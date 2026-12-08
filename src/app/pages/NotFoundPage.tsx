@@ -7,7 +7,7 @@ export function NotFoundPage() {
     <section className={styles.page}>
       <h1 className="display-l">{t('notFound.title')}</h1>
       <p>{t('notFound.text')}</p>
-      <Link to="/" className={styles.link}>
+      <Link to="/" className="button-link">
         {t('notFound.toHome')}
       </Link>
     </section>

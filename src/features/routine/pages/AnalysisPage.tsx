@@ -22,7 +22,9 @@ export function AnalysisPage() {
         {back}
         <h1 className="display-l">{t('analysis.title')}</h1>
         <p>{t('analysis.needsProfile')}</p>
-        <Link to="/test">{t('analysis.startTest')}</Link>
+        <Link to="/test" className="button-link">
+          {t('analysis.startTest')}
+        </Link>
       </section>
     );
   }
@@ -38,7 +40,9 @@ export function AnalysisPage() {
           <Link to="/care/products/new" className={styles.linkButton}>
             {t('analysis.emptyAdd')}
           </Link>
-          <Link to="/care/products">{t('analysis.emptyCollection')}</Link>
+          <Link to="/care/products" className="button-link">
+            {t('analysis.emptyCollection')}
+          </Link>
         </div>
       </section>
     );

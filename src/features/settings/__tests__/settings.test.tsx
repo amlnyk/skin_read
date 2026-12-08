@@ -69,21 +69,6 @@ describe('the settings start', () => {
     fireEvent.click(screen.getByRole('button', { name: t('settings.exportRow') }));
     expect(router.state.location.pathname).toBe('/profile/settings/data');
   });
-
-  it('the two journal switches are off by default and are saved when changed', async () => {
-    const { store } = open('/profile/settings');
-    const cycle = await screen.findByRole('switch', { name: new RegExp(t('settings.cycleField')) });
-    const shaving = screen.getByRole('switch', { name: new RegExp(t('settings.shavingField')) });
-    expect(cycle).not.toBeChecked();
-    expect(shaving).not.toBeChecked();
-
-    fireEvent.click(cycle);
-    fireEvent.click(shaving);
-    expect(store.getState().settings.cycleTrackingVisible).toBe(true);
-    expect(store.getState().settings.showShavingField).toBe(true);
-    fireEvent.click(cycle);
-    expect(store.getState().settings.cycleTrackingVisible).toBe(false);
-  });
 });
 
 describe('consents', () => {
@@ -151,7 +136,7 @@ describe('export', () => {
     fireEvent.click(await screen.findByRole('button', { name: t('settings.exportButton') }));
 
     const { name, text, mime } = lastDownload();
-    expect(name).toBe('skin-barrier-2026-01-05.json');
+    expect(name).toBe('skin-read-2026-01-05.json');
     expect(mime).toBe('application/json');
     expect(screen.getByText(t('settings.exportDone', { name }))).toBeInTheDocument();
 

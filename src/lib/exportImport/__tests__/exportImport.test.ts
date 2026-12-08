@@ -45,7 +45,7 @@ describe('export', () => {
   it('is readable JSON and the name carries the date', () => {
     const text = serializeExport(createExport(state, 3, NOW));
     expect(text).toContain('\n  "app": "skin-barrier"');
-    expect(exportFileName(NOW)).toBe('skin-barrier-2026-01-15.json');
+    expect(exportFileName(NOW)).toBe('skin-read-2026-01-15.json');
   });
 });
 

@@ -15,8 +15,8 @@ const pwa = VitePWA({
   injectRegister: false,
   includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
   manifest: {
-    name: 'Skinread',
-    short_name: 'Skinread',
+    name: 'Skin Read',
+    short_name: 'Skin Read',
     description: 'Освітній помічник із догляду за шкірою та аналізу складу засобів',
     lang: 'uk',
     start_url: '/',

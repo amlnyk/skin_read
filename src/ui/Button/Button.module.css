@@ -43,14 +43,10 @@
   color: var(--color-on-lavender);
 }
 
+/* the quiet action: outlined like "secondary", never bare underlined text */
 .text {
-  min-height: var(--tap-target);
-  padding: var(--space-2);
-  border-color: transparent;
-  background: transparent;
+  background: var(--color-paper);
   color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .fullWidth {

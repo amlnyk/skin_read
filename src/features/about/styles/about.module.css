@@ -6,13 +6,23 @@
   padding: 0;
 }
 
-.section {
-  display: grid;
-  gap: var(--space-2);
+/* long words ("Конфіденційність") must fit a narrow phone */
+.title {
+  line-height: var(--line-height-display-m);
+  font-size: var(--font-size-display-m);
+  overflow-wrap: anywhere;
 }
 
-.section h2 {
-  font-size: var(--font-size-md);
+.details summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  cursor: pointer;
+}
+
+.details[open] {
+  display: grid;
+  gap: var(--space-2);
 }
 
 .list {
@@ -25,12 +35,4 @@
 .links {
   display: grid;
   gap: var(--space-1);
-}
-
-.links a {
-  min-height: var(--tap-target);
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-ink);
-  font-weight: var(--font-weight-semibold);
 }

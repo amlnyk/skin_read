@@ -81,7 +81,7 @@
   /* display: Sofia Sans Extra Condensed Black, upper case */
   --font-size-display-xl: 5.25rem; /* 84 / 76 */
   --line-height-display-xl: 0.905;
-  --font-size-display-l: 3.5rem; /* 56 / 52 */
+  --font-size-display-l: 3.5rem;
   --line-height-display-l: 0.929;
   --font-size-display-m: 2.125rem; /* 34 / 34 */
   --line-height-display-m: 1;

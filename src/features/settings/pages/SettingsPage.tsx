@@ -10,7 +10,7 @@ import { useDeleteData } from '../hooks/useDeleteData';
 import styles from '../styles/settings.module.css';
 
 // Figma 24 «Налаштування і дані»: the data (export and deleting), privacy (the photo consent),
-// the optional diary fields and about the app. Every deletion asks first (24b).
+// and about the app. Every deletion asks first (24b).
 export function SettingsPage() {
   const goBack = useBack('/profile');
   const navigate = useNavigate();
@@ -81,19 +81,6 @@ export function SettingsPage() {
             onChange={setPhotoConsent}
           />
         </div>
-      </Card>
-
-      <Card title={t('settings.diaryCard')} tone="lavender">
-        <Toggle
-          label={t('settings.cycleField')}
-          checked={settings.cycleTrackingVisible}
-          onChange={(checked) => update({ cycleTrackingVisible: checked })}
-        />
-        <Toggle
-          label={t('settings.shavingField')}
-          checked={settings.showShavingField}
-          onChange={(checked) => update({ showShavingField: checked })}
-        />
       </Card>
 
       <Card title={t('settings.aboutCard')} tone="eucalyptus">

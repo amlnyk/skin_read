@@ -11,11 +11,13 @@ export function DisclaimerPage() {
   return (
     <section className={styles.page}>
       <Header back={{ onClick: goBack, label: t('common.back') }} />
-      <h1 className="display-l">{t('disclaimerPage.title')}</h1>
+      <h1 className={`display-l ${styles.title}`}>{t('disclaimerPage.title')}</h1>
       <MedicalDisclaimer text={disclaimer.text} />
       <p>{t('disclaimerPage.where')}</p>
       <nav className={styles.links} aria-label={t('about.moreLabel')}>
-        <Link to="/profile/about">{t('disclaimerPage.aboutLink')}</Link>
+        <Link to="/profile/about" className="button-link">
+          {t('disclaimerPage.aboutLink')}
+        </Link>
       </nav>
     </section>
   );

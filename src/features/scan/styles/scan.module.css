@@ -201,16 +201,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  justify-self: center;
-  min-height: var(--tap-target);
-  border: 0;
-  background: transparent;
+  justify-self: stretch;
+  min-height: var(--button-height);
+  padding: var(--space-3) var(--space-5);
+  border: var(--border-width) solid var(--color-ink);
+  border-radius: var(--radius-button);
+  background: var(--color-paper);
   color: var(--color-ink);
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-label);
-  text-decoration: underline;
-  text-transform: uppercase;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
 }
 

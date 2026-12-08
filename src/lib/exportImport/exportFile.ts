@@ -15,7 +15,7 @@ export function serializeExport(file: ExportFile): string {
   return JSON.stringify(file, null, 2);
 }
 
-/** `skin-barrier-2026-01-15.json` */
+/** `skin-read-2026-01-15.json` */
 export function exportFileName(nowMs: number): string {
-  return `${EXPORT_APP}-${new Date(nowMs).toISOString().slice(0, 10)}.json`;
+  return `skin-read-${new Date(nowMs).toISOString().slice(0, 10)}.json`;
 }

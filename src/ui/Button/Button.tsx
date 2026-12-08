@@ -7,7 +7,7 @@ type Props = {
   onClick?: () => void;
   /**
    * primary: ink fill (the main action); secondary: ink outline; accent: lavender fill for a
-   * strong but not main action ("Так, видалити все"); text: a quiet underlined action.
+   * strong but not main action ("Так, видалити все"); text: a quiet action, outlined like secondary.
    */
   variant?: 'primary' | 'secondary' | 'accent' | 'text';
   fullWidth?: boolean;
