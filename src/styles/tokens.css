@@ -130,7 +130,7 @@
   /* ── sizes ──────────────────────────────────────────────────────────── */
   --tap-target: 44px;
   --button-height: 52px;
-  --nav-height: 64px;
+  --nav-height: 52px;
   --content-width: 42rem;
   --screen-width: 393px; /* the Figma frame */
   --control-size: 24px;
